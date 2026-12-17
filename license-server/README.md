@@ -5,6 +5,7 @@
 ## 已实现接口
 
 - `GET /health`：健康检查。
+- `GET /admin`：开发者授权管理页面，可创建授权、查看绑定设备、解绑设备和撤销授权。
 - `POST /v1/license/activate`：邮箱 + 授权码 + 设备 ID 激活；默认每份授权最多 2 台设备。
 - `POST /v1/license/validate`：验证登录令牌、授权状态和设备状态。
 - `POST /v1/admin/licenses`：管理员创建授权，响应中只在创建时返回一次明文授权码。
@@ -12,7 +13,7 @@
 - `POST /v1/admin/licenses/:id/revoke`：撤销授权并停用全部设备。
 - `POST /v1/admin/licenses/:id/devices/:deviceId/unbind`：解绑指定设备。
 
-管理员接口使用 `Authorization: Bearer ADMIN_API_KEY`。数据库只保存授权码 SHA-256 摘要，不保存明文。客户端令牌使用 HMAC-SHA256 签名，12 小时过期；验证接口每次查询数据库，因此撤销和解绑可以即时生效。
+管理员接口使用 `Authorization: Bearer ADMIN_API_KEY`。数据库只保存授权码 SHA-256 摘要，不保存明文。客户端令牌使用 HMAC-SHA256 签名，30 天过期（客户端每次启动验证时续期）；验证接口每次查询数据库，因此撤销和解绑可以即时生效。
 
 ## 本地运行
 
