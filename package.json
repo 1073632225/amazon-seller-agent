@@ -9,7 +9,7 @@
     "start": "electron .",
     "dist:win": "electron-builder --win nsis portable",
     "check": "node --check main.cjs",
-    "release:win": "electron-builder --win nsis --x64 --publish always"
+    "release:win": "electron-builder --win nsis --x64 --publish never"
   },
   "devDependencies": {
     "electron": "^35.0.0",
