@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob: https: http:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self' https:; font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'">
-<title>亚马逊卖家智能体 桌面版 v2.2.1 · 选品/利润/运营一体化</title>
+<title>亚马逊卖家智能体 Windows 桌面版 · 选品/利润/运营一体化</title>
 <style>
 :root{
   --bg:#F3F5F7; --panel:#FFFFFF; --ink:#182420; --muted:#64716B; --faint:#98A29C;
@@ -549,7 +549,7 @@ button:focus-visible,a:focus-visible,.input:focus-visible{outline:3px solid rgba
       <a href="#/settings" data-route="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>费率与设置</a>
       <a href="#/guide" data-route="guide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>说明与改进</a>
     </nav>
-    <div class="side-foot">Windows 桌面版 v2.1.1<br>本机数据 · 自动恢复点<br>建议定期导出 JSON 备份</div>
+    <div class="side-foot">Windows 桌面版<br>本机数据 · 自动恢复点<br>建议定期导出 JSON 备份</div>
   </aside>
 
   <div class="main">
@@ -1560,11 +1560,11 @@ VIEWS.settings=function(){
   '<div class="module-actions"><span class="module-hint">设置项会在修改后自动暂存；点击保存可统一校验并写入本机，导出可备份费率和接口配置。</span><button class="btn primary" data-act="save-settings">保存全部设置</button><button class="btn" data-act="export-settings">导出设置备份</button></div>'+  '<div class="panel panel-pad" style="margin-bottom:16px">'+
     '<h3 style="margin:0 0 6px;font-size:15px">桌面版分发与授权状态</h3>'+
     '<div class="form-grid" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr))">'+
-      '<div><div class="t-src">应用版本</div><b>v2.2.1 · Windows 桌面版（支持自动更新）</b></div>'+
+      '<div><div class="t-src">应用版本</div><b>Windows 桌面版（支持自动更新）</b></div>'+
       '<div><div class="t-src">当前运行模式</div><b>本机独立运行</b></div>'+
       '<div><div class="t-src">授权状态</div><b>本地体验模式（未连接授权服务器）</b></div>'+
     '</div>'+
-    '<p class="t-src" style="margin:10px 0 0">更新机制：Windows 安装版启动后会自动检查新版本；发现更新时可选择下载，下载完成后重启安装。更新服务地址需由开发者在发布前配置。便携版暂不支持应用内自动安装更新。</p>'+
+    '<p class="t-src" style="margin:10px 0 0">更新机制：Windows 安装版联网后会自动检查 GitHub Releases 新版本；发现更新时可选择下载，下载完成后重启安装。离线状态下无法检查更新。便携版当前不支持应用内自动安装更新。</p>'+
     '<p class="t-src" style="margin:6px 0 0">授权说明：本版本尚未接入账号注册、在线许可证、付费订阅或设备绑定；自动更新不等于在线授权。</p>'+
   '</div>'+
   '<div class="panel panel-pad" style="margin-bottom:16px">'+
@@ -1581,7 +1581,7 @@ VIEWS.settings=function(){
 function numInput(kind,key,field,val,step){return '<td><input class="inline-num" type="number" step="'+step+'" data-'+kind+'="'+key+'" data-field="'+field+'" value="'+val+'"></td>';}
 
 VIEWS.guide=function(){
-  return '<div class="panel panel-pad" style="margin-bottom:14px"><h3 style="margin:0 0 6px">欢迎使用 v2.2.1 Windows 桌面版</h3><p class="t-src">首次使用：先录入一件商品，熟悉选品评分和定价；重要操作前导出 JSON。应用数据保存在当前 Windows 用户配置文件中，不会自动同步到其他电脑。</p><p class="t-src">卸载默认保留数据；更换电脑请先导出 JSON，在新电脑安装后通过「导入 JSON」恢复。</p></div><div class="module-actions"><span class="module-hint">本页为使用说明和功能边界；可使用浏览器打印功能保存为PDF。</span><button class="btn primary" data-act="guide-print">打印 / 保存使用说明</button></div>'+  '<div class="panel panel-pad" style="margin-bottom:16px">'+
+  return '<div class="panel panel-pad" style="margin-bottom:14px"><h3 style="margin:0 0 6px">欢迎使用亚马逊卖家智能体 Windows 桌面版</h3><p class="t-src">首次使用：先录入一件商品，熟悉选品评分和定价；重要操作前导出 JSON。应用数据保存在当前 Windows 用户配置文件中，不会自动同步到其他电脑。</p><p class="t-src">卸载默认保留数据；更换电脑请先导出 JSON，在新电脑安装后通过「导入 JSON」恢复。</p></div><div class="module-actions"><span class="module-hint">本页为使用说明和功能边界；可使用浏览器打印功能保存为PDF。</span><button class="btn primary" data-act="guide-print">打印 / 保存使用说明</button></div>'+  '<div class="panel panel-pad" style="margin-bottom:16px">'+
     '<h3 style="margin:0 0 10px;font-size:16px">运营增长模块</h3>'+
     '<ol class="help-list">'+
       '<li><b>经营看板</b>：KPI、选品漏斗、评分等级、单件利润 TOP5 与库存/广告/合规预警，点击预警直达处理页。</li>'+
