@@ -95,7 +95,8 @@ app.post('/v1/license/validate', asyncRoute(async (req, res) => {
   if (!result.rows[0] || result.rows[0].status !== 'active' || !result.rows[0].active)
     return res.status(403).json({ valid: false, error: '授权已撤销或此设备已解绑' });
   await pool.query('UPDATE license_devices SET last_seen=NOW() WHERE license_id=$1 AND device_id=$2', [session.licenseId, session.deviceId]);
-  res.json({ valid: true, email: session.email, expiresAt: new Date(session.exp).toISOString() });
+  const renewedToken = sign({ licenseId: String(session.licenseId), deviceId: session.deviceId, email: session.email, exp: Date.now() + 12 * 60 * 60 * 1000 });
+  res.json({ valid: true, email: session.email, token: renewedToken, expiresAt: new Date(Date.now() + 12 * 60 * 60 * 1000).toISOString() });
 }));
 app.post('/v1/admin/licenses', admin, asyncRoute(async (req, res) => {
   const email = String(req.body.email || '').trim().toLowerCase();
