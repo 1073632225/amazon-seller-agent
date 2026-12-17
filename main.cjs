@@ -1,0 +1,110 @@
+const { app, BrowserWindow, shell, dialog } = require('electron');
+const path = require('node:path');
+const { autoUpdater } = require('electron-updater');
+
+const APP_ID = 'com.selleragent.desktop';
+// 更新源使用 GitHub Releases；仓库 owner/repo 在 package.json 的 build.publish 中配置。
+app.setAppUserModelId(APP_ID);
+const gotLock = app.requestSingleInstanceLock();
+if (!gotLock) app.quit();
+else {
+  let mainWindow;
+  let updatePromptOpen = false;
+  let downloadedUpdate = false;
+
+  function createWindow() {
+    mainWindow = new BrowserWindow({
+      width: 1440, height: 940, minWidth: 980, minHeight: 680,
+      title: `亚马逊卖家智能体 v${app.getVersion()}`,
+      backgroundColor: '#07111f',
+      autoHideMenuBar: true,
+      webPreferences: {
+        nodeIntegration: false,
+        contextIsolation: true,
+        sandbox: true,
+        webSecurity: true,
+        spellcheck: true
+      }
+    });
+    mainWindow.loadFile(path.join(__dirname, 'app', 'index.html'));
+    mainWindow.webContents.setWindowOpenHandler(({ url }) => {
+      try { const u = new URL(url); if (u.protocol === 'https:' || u.protocol === 'http:') shell.openExternal(u.href); } catch (_) {}
+      return { action: 'deny' };
+    });
+    mainWindow.webContents.on('will-navigate', (event, url) => {
+      const expected = require('node:url').pathToFileURL(path.join(__dirname, 'app', 'index.html')).href;
+      if (url.split('#')[0] !== expected) event.preventDefault();
+    });
+    mainWindow.webContents.on('will-attach-webview', (event) => event.preventDefault());
+    mainWindow.on('closed', () => { mainWindow = null; });
+  }
+
+  function setupAutoUpdates() {
+    // 开发模式、macOS/Linux 不执行 Windows 安装包更新流程。
+    if (!app.isPackaged || process.platform !== 'win32') return;
+    autoUpdater.autoDownload = false;
+    autoUpdater.autoInstallOnAppQuit = true;
+    autoUpdater.allowDowngrade = false;
+    autoUpdater.logger = console;
+
+    autoUpdater.on('update-available', async (info) => {
+      if (updatePromptOpen) return;
+      updatePromptOpen = true;
+      try {
+        const result = await dialog.showMessageBox(mainWindow, {
+          type: 'info',
+          title: '发现新版本',
+          message: `发现亚马逊卖家智能体新版本 v${info.version}`,
+          detail: '现在下载更新吗？下载完成后可立即重启安装，也可以稍后安装。更新不会主动清除本机业务数据。',
+          buttons: ['立即下载', '暂不更新'],
+          defaultId: 0,
+          cancelId: 1,
+          noLink: true
+        });
+        if (result.response === 0) autoUpdater.downloadUpdate();
+      } finally { updatePromptOpen = false; }
+    });
+
+    autoUpdater.on('download-progress', (progress) => {
+      if (mainWindow && !mainWindow.isDestroyed()) {
+        mainWindow.setTitle(`亚马逊卖家智能体 v${app.getVersion()} · 更新下载 ${Math.round(progress.percent)}%`);
+      }
+    });
+
+    autoUpdater.on('update-downloaded', async (info) => {
+      downloadedUpdate = true;
+      const result = await dialog.showMessageBox(mainWindow, {
+        type: 'info',
+        title: '更新已下载完成',
+        message: `v${info.version} 已准备就绪`,
+        detail: '重启应用即可完成安装。请先保存当前正在编辑的内容。',
+        buttons: ['立即重启并安装', '稍后'],
+        defaultId: 0,
+        cancelId: 1,
+        noLink: true
+      });
+      if (result.response === 0) autoUpdater.quitAndInstall(false, true);
+    });
+
+    autoUpdater.on('error', (error) => {
+      console.error('[auto-update]', error);
+      // 启动时自动检查失败不打扰使用者；不影响软件正常使用。
+    });
+
+    const check = () => autoUpdater.checkForUpdates().catch((error) => console.error('[auto-update-check]', error));
+    setTimeout(check, 5000);
+    setInterval(check, 6 * 60 * 60 * 1000);
+
+    app.on('before-quit', () => {
+      if (downloadedUpdate) autoUpdater.autoInstallOnAppQuit = true;
+    });
+  }
+
+  app.whenReady().then(() => {
+    createWindow();
+    setupAutoUpdates();
+  });
+  app.on('second-instance', () => { if (mainWindow) { if (mainWindow.isMinimized()) mainWindow.restore(); mainWindow.focus(); } });
+  app.on('activate', () => { if (BrowserWindow.getAllWindows().length === 0) createWindow(); });
+  app.on('window-all-closed', () => { if (process.platform !== 'darwin') app.quit(); });
+}

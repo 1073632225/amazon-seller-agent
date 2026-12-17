@@ -1,0 +1,75 @@
+{
+  "name": "amazon-seller-agent",
+  "version": "2.2.1",
+  "description": "亚马逊卖家智能体 Windows 桌面版（GitHub Releases 自动更新）",
+  "main": "main.cjs",
+  "author": "Amazon Seller Agent",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win nsis portable",
+    "check": "node --check main.cjs",
+    "release:win": "electron-builder --win nsis --x64 --publish always"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.selleragent.desktop",
+    "productName": "亚马逊卖家智能体",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.cjs",
+      "app/**/*",
+      "package.json"
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "亚马逊卖家智能体-v${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "亚马逊卖家智能体",
+      "deleteAppDataOnUninstall": false,
+      "perMachine": false,
+      "runAfterFinish": true,
+      "allowElevation": true
+    },
+    "portable": {
+      "artifactName": "亚马逊卖家智能体-v${version}-便携版.${ext}"
+    },
+    "artifactName": "亚马逊卖家智能体-v${version}-${arch}.${ext}",
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "1073632225",
+        "repo": "amazon-seller-agent",
+        "releaseType": "release"
+      }
+    ]
+  },
+  "dependencies": {
+    "electron-updater": "^6.6.2"
+  }
+}
