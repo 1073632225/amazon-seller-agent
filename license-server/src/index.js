@@ -5,6 +5,7 @@ const cors = require('cors');
 const rateLimit = require('express-rate-limit');
 const { Pool } = require('pg');
 const crypto = require('node:crypto');
+const path = require('node:path');
 
 const required = ['DATABASE_URL', 'ADMIN_API_KEY', 'LICENSE_TOKEN_SECRET'];
 for (const key of required) if (!process.env[key]) throw new Error('Missing required environment variable: ' + key);
@@ -14,6 +15,7 @@ app.disable('x-powered-by');
 app.use(helmet());
 app.use(cors({ origin: (process.env.ALLOWED_ORIGINS || '').split(',').filter(Boolean) }));
 app.use(express.json({ limit: '32kb' }));
+app.use('/admin', express.static(path.join(__dirname, '..', 'public'), { index: 'admin.html', dotfiles: 'deny' }));
 app.use('/v1/', rateLimit({ windowMs: 60_000, limit: 120, standardHeaders: 'draft-7', legacyHeaders: false }));
 
 const sha = value => crypto.createHash('sha256').update(String(value)).digest('hex');
