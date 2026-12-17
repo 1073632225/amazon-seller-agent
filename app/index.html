@@ -576,7 +576,7 @@ button:focus-visible,a:focus-visible,.input:focus-visible{outline:3px solid rgba
 <script>
 /* ================= 常量与默认值 ================= */
 var DB_KEY='crossborder_agent_v1';
-var APP_VERSION='2.3.0';
+var APP_VERSION='2.3.1';
 var AUTO_BACKUP_PREFIX='seller_agent_auto_backup_v1_';
 var AUTO_BACKUP_KEEP=5;
 var SITES={
@@ -957,7 +957,7 @@ function licenseGateHtml(){
   var info=licenseState&&licenseState.license;
   var planName=info?({trial:'试用版',pro:'专业版',lifetime:'永久版'}[info.plan]||info.plan):'';
   return '<div style="max-width:720px;margin:7vh auto 0" class="panel panel-pad">'+
-    '<div style="font-size:12px;color:var(--brand);font-weight:800;letter-spacing:1px">LICENSE ACTIVATION · V2.3.0</div>'+
+    '<div style="font-size:12px;color:var(--brand);font-weight:800;letter-spacing:1px">LICENSE ACTIVATION · V2.3.1</div>'+
     '<h2 style="margin:8px 0 6px;font-size:24px">激活亚马逊卖家智能体</h2>'+
     '<p class="t-src" style="margin:0 0 18px">本软件采用离线数字签名授权。请将本机设备码发送给开发者，获取绑定本机的专属授权码。</p>'+
     '<div class="note" style="margin-bottom:16px"><b>本机设备码</b><div id="licenseDeviceCode" style="font-size:18px;font-weight:800;letter-spacing:1px;margin:7px 0;word-break:break-all">'+esc(code)+'</div><button class="btn sm" data-act="copy-license-device">复制设备码</button></div>'+
