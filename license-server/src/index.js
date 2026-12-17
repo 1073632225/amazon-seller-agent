@@ -48,12 +48,12 @@ async function init() {
   await pool.query(`
     CREATE TABLE IF NOT EXISTS licenses (
       id BIGSERIAL PRIMARY KEY, email TEXT NOT NULL, key_hash TEXT NOT NULL UNIQUE,
-      status TEXT NOT NULL DEFAULT 'active' CHECK (status IN ('active','revoked')),
+      status TEXT NOT NULL DEFAULT 'active' CHECK (status IN ('active','suspended','revoked')),
       max_devices INTEGER NOT NULL DEFAULT 2 CHECK (max_devices BETWEEN 1 AND 20),
       note TEXT NOT NULL DEFAULT '', created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
       revoked_at TIMESTAMPTZ
     );
-    CREATE TABLE IF NOT EXISTS license_devices (
+    ALTER TABLE licenses DROP CONSTRAINT IF EXISTS licenses_status_check;\n    ALTER TABLE licenses ADD CONSTRAINT licenses_status_check CHECK (status IN ('active','suspended','revoked'));\n    CREATE TABLE IF NOT EXISTS license_devices (
       id BIGSERIAL PRIMARY KEY, license_id BIGINT NOT NULL REFERENCES licenses(id),
       device_id TEXT NOT NULL, device_name TEXT NOT NULL DEFAULT '', active BOOLEAN NOT NULL DEFAULT TRUE,
       first_seen TIMESTAMPTZ NOT NULL DEFAULT NOW(), last_seen TIMESTAMPTZ NOT NULL DEFAULT NOW(),
@@ -168,6 +168,13 @@ app.get('/v1/admin/licenses', admin, asyncRoute(async (req, res) => {
     FROM licenses l LEFT JOIN license_devices d ON d.license_id=l.id
     GROUP BY l.id ORDER BY l.created_at DESC LIMIT 500`);
   res.json({ licenses: result.rows });
+}));
+app.post('/v1/admin/licenses/:id/status', admin, asyncRoute(async (req, res) => {
+  const status = String(req.body.status || '');
+  if (!['active', 'suspended'].includes(status)) return res.status(400).json({ error: '状态只能设置为 active 或 suspended' });
+  const result = await pool.query('UPDATE licenses SET status=$2 WHERE id=$1 AND status<>\'revoked\' RETURNING id,status', [req.params.id, status]);
+  if (!result.rowCount) return res.status(404).json({ error: '授权不存在或已永久撤销' });
+  res.json({ license: result.rows[0] });
 }));
 app.post('/v1/admin/licenses/:id/revoke', admin, asyncRoute(async (req, res) => {
   const result = await pool.query("UPDATE licenses SET status='revoked',revoked_at=NOW() WHERE id=$1 RETURNING id,status", [req.params.id]);
