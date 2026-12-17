@@ -15,7 +15,7 @@ function getDeviceCode() {
   return digest.match(/.{1,4}/g).join('-');
 }
 function verifyLicenseCode(value) {
-  const code = String(value || '').trim().replace(/\\s+/g, '');
+  const code = String(value || '').trim().replace(/\s+/g, '');
   const parts = code.split('.');
   if (parts.length !== 3 || parts[0] !== 'ASA1') throw new Error('授权码格式不正确');
   let payload;
@@ -58,7 +58,7 @@ ipcMain.handle('license:activate', (_event, value) => {
   fs.mkdirSync(dir, { recursive: true });
   const file = path.join(dir, 'license.json');
   const temp = file + '.tmp';
-  fs.writeFileSync(temp, JSON.stringify({ code: String(value).trim().replace(/\\s+/g, '') }, null, 2), { encoding: 'utf8', mode: 0o600 });
+  fs.writeFileSync(temp, JSON.stringify({ code: String(value).trim().replace(/\s+/g, '') }, null, 2), { encoding: 'utf8', mode: 0o600 });
   fs.renameSync(temp, file);
   return { licensed: true, license: { licenseId: payload.licenseId, plan: payload.plan, issuedAt: payload.issuedAt, expiresAt: payload.expiresAt || null } };
 });
