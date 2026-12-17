@@ -1,0 +1,60 @@
+name: Commercial licensing checks
+on:
+  pull_request:
+    branches:
+      - main
+concurrency:
+  group: commercial-license-ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  syntax-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check desktop and license API JavaScript
+        run: |
+          node --check main.cjs
+          node --check preload.cjs
+          node --check license-server/src/index.js
+          node --check license-server/worker/index.js
+          node --check license-server/public/admin.js
+      - name: Install desktop dependencies
+        run: npm install
+      - name: Run desktop checks
+        run: npm run check
+      - name: Install license API dependencies
+        working-directory: license-server
+        run: |
+          npm install
+          npm run check
+          cp wrangler.toml wrangler.ci.toml
+          sed -i 's/REPLACE_WITH_CLOUDFLARE_D1_DATABASE_ID/00000000-0000-0000-0000-000000000000/' wrangler.ci.toml
+          npx wrangler d1 migrations apply amazon-seller-agent-license --local --config wrangler.ci.toml
+          npx wrangler deploy --dry-run --config wrangler.ci.toml
+          rm -f wrangler.ci.toml
+
+  windows-package:
+    needs: syntax-check
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install desktop dependencies
+        run: npm install
+      - name: Build Windows installer without publishing
+        run: npm run release:win
+      - name: Upload test installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: v2.3.0-commercial-license-test-build
+          path: |
+            dist/*.exe
+            dist/latest.yml
+            dist/*.blockmap

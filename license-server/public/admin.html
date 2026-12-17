@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>卖家智能体 · 授权管理</title><link rel="stylesheet" href="/admin/admin.css"><script src="/admin/admin.js" defer></script></head>
+<body><div class="wrap">
+<h1>商业授权管理</h1><div class="muted">仅供软件开发者使用。管理员密钥只保存在当前页面内存中，不会写入浏览器存储。</div>
+<section class="panel"><div class="row"><div class="field"><label for="adminKey">管理员 API 密钥</label><input id="adminKey" type="password" autocomplete="off" placeholder="输入 ADMIN_API_KEY"></div><button id="loadBtn">连接并加载授权</button></div><div class="status" id="status"></div></section>
+<section class="panel"><h3>创建新授权</h3><div class="row">
+<div class="field"><label for="email">买家邮箱</label><input id="email" type="email" placeholder="buyer@example.com"></div>
+<div class="field small"><label for="maxDevices">设备数量上限</label><input id="maxDevices" type="number" min="1" max="20" value="2"></div>
+<div class="field"><label for="note">备注 / 订单号</label><input id="note" placeholder="可选"></div><button id="createBtn">创建授权</button></div><div id="newKey"></div></section>
+<section class="panel"><div class="row between"><h3>授权记录</h3><button class="secondary" id="refreshBtn">刷新列表</button></div><div id="records" class="muted">请先输入管理员密钥并连接。</div></section>
+</div></body></html>

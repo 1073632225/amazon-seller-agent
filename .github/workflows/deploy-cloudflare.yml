@@ -1,0 +1,66 @@
+name: Deploy license API to Cloudflare
+on:
+  workflow_dispatch:
+    inputs:
+      d1_database_id:
+        description: Cloudflare D1 database ID (UUID)
+        required: true
+        type: string
+      mail_from:
+        description: Verified Resend sender, e.g. Amazon Seller Agent <license@example.com>
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: cloudflare-license-deploy
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: license-server
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      ADMIN_API_KEY: ${{ secrets.ADMIN_API_KEY }}
+      LICENSE_TOKEN_SECRET: ${{ secrets.LICENSE_TOKEN_SECRET }}
+      RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+      D1_DATABASE_ID: ${{ inputs.d1_database_id }}
+      MAIL_FROM_INPUT: ${{ inputs.mail_from }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate deployment secrets and configure D1
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const id = process.env.D1_DATABASE_ID || '';
+          const mail = process.env.MAIL_FROM_INPUT || '';
+          if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)) throw new Error('D1 database ID must be a UUID');
+          if (!mail || !mail.includes('@') || /[\r\n]/.test(mail)) throw new Error('MAIL_FROM must be a valid single-line verified sender');
+          for (const key of ['CLOUDFLARE_API_TOKEN','CLOUDFLARE_ACCOUNT_ID','ADMIN_API_KEY','LICENSE_TOKEN_SECRET','RESEND_API_KEY']) {
+            if (!process.env[key]) throw new Error('Missing GitHub Actions secret: ' + key);
+          }
+          const path = 'wrangler.toml';
+          let config = fs.readFileSync(path, 'utf8');
+          config = config.replace('REPLACE_WITH_CLOUDFLARE_D1_DATABASE_ID', id);
+          config = config.replace(/^MAIL_FROM\s*=.*$/m, 'MAIL_FROM = ' + JSON.stringify(mail));
+          fs.writeFileSync(path, config);
+          NODE
+      - name: Install Wrangler
+        run: npm install --no-audit --no-fund
+      - name: Apply D1 migrations
+        run: npx wrangler d1 migrations apply amazon-seller-agent-license --remote
+      - name: Set Worker secrets
+        run: |
+          printf '%s' "$ADMIN_API_KEY" | npx wrangler secret put ADMIN_API_KEY
+          printf '%s' "$LICENSE_TOKEN_SECRET" | npx wrangler secret put LICENSE_TOKEN_SECRET
+          printf '%s' "$RESEND_API_KEY" | npx wrangler secret put RESEND_API_KEY
+      - name: Deploy Worker and admin assets
+        run: npx wrangler deploy

@@ -513,6 +513,17 @@ button:focus-visible,a:focus-visible,.input:focus-visible{outline:3px solid rgba
 @media(max-width:760px){.content{color:#172536!important}.modal{max-height:calc(100dvh - 20px)!important;overflow:auto!important}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
+
+/* 商业授权登录层 */
+.license-lock{position:fixed;inset:0;z-index:9999;background:rgba(10,24,35,.72);backdrop-filter:blur(7px);display:flex;align-items:center;justify-content:center;padding:18px}
+.license-card{width:min(460px,100%);background:#fff;border:1px solid #dce5eb;border-radius:18px;padding:28px;box-shadow:0 28px 90px rgba(0,0,0,.28)}
+.license-card h2{margin:0 0 7px;color:#172536;font-size:22px}.license-card p{margin:0 0 18px;color:#657585;font-size:13px;line-height:1.7}
+.license-card label{display:block;margin:12px 0 5px;color:#3c4e5e;font-weight:650;font-size:12px}
+.license-card input{width:100%;border:1px solid #d7e0e7;border-radius:9px;padding:11px 12px;font-size:14px;outline:none}
+.license-card input:focus{border-color:#176f80;box-shadow:0 0 0 3px rgba(23,111,128,.1)}
+.license-card button{width:100%;margin-top:16px;border:0;border-radius:9px;padding:12px;background:#176f80;color:#fff;font-weight:700;font-size:14px;cursor:pointer}
+.license-card button.secondary{background:#e8f0f3;color:#274253;margin-top:9px}.license-card button:disabled{opacity:.55;cursor:wait}.license-error{color:#b4433a;font-size:12px;min-height:20px;margin-top:9px;line-height:1.5}
+.license-meta{font-size:11px;color:#82909b;margin-top:15px;line-height:1.6;word-break:break-word}
 </style>
 </head>
 <body>
@@ -567,11 +578,29 @@ button:focus-visible,a:focus-visible,.input:focus-visible{outline:3px solid rgba
 
 <div class="modal-mask" id="modalMask"><div class="modal" id="modalBox"></div></div>
 <div id="toast"></div>
+<div class="license-lock" id="licenseLock" role="dialog" aria-modal="true" aria-labelledby="licenseTitle">
+  <form class="license-card" id="licenseForm">
+    <div style="width:42px;height:42px;border-radius:12px;background:#e6f3f1;color:#176f80;display:grid;place-items:center;font-size:21px;margin-bottom:16px">✓</div>
+    <h2 id="licenseTitle">商业授权验证</h2>
+    <p>本软件采用一人一授权机制。请输入购买时获得的邮箱和授权码，首次激活后将绑定当前设备。每份授权默认最多绑定 2 台设备。</p>
+    <label for="licenseEmail">购买邮箱</label>
+    <input id="licenseEmail" type="email" autocomplete="email" required placeholder="name@example.com">
+    <label for="licenseKey">商业授权码</label>
+    <input id="licenseKey" type="text" autocomplete="off" required placeholder="ASA-XXXXX-XXXXX-…">
+    <button id="licenseSendCode" class="secondary" type="button">发送邮箱验证码</button>
+    <label for="licenseCode">邮箱验证码</label>
+    <input id="licenseCode" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" required placeholder="输入收到的 6 位验证码">
+    <button id="licenseSubmit" type="submit">验证并激活</button>
+    <div class="license-error" id="licenseError" aria-live="polite"></div>
+    <div class="license-meta" id="licenseMeta">授权验证需要联网。授权服务尚未连接时，请联系开发者完成部署配置。</div>
+  </form>
+</div>
+
 
 <script>
 /* ================= 常量与默认值 ================= */
 var DB_KEY='crossborder_agent_v1';
-var APP_VERSION='2.1.1';
+var APP_VERSION='2.3.0';
 var AUTO_BACKUP_PREFIX='seller_agent_auto_backup_v1_';
 var AUTO_BACKUP_KEEP=5;
 var SITES={
@@ -2649,6 +2678,68 @@ function loadDemo(){
 load();
 if(!location.hash)location.hash='#/dashboard';
 go();
+
+
+/* ================= 商业授权门禁 ================= */
+(function(){
+  var lock=document.getElementById('licenseLock');
+  var form=document.getElementById('licenseForm');
+  var submit=document.getElementById('licenseSubmit');
+  var error=document.getElementById('licenseError');
+  var sendCode=document.getElementById('licenseSendCode');
+  var meta=document.getElementById('licenseMeta');
+  function showError(message){error.textContent=message||'授权验证失败，请检查网络或联系开发者。';}
+  function unlock(info){
+    lock.style.display='none';
+    var top=document.querySelector('.topbar');
+    if(top&&!document.getElementById('licenseAccount')){
+      var account=document.createElement('span');account.id='licenseAccount';account.style.cssText='font-size:11px;color:#476477;max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap';
+      account.textContent='授权：'+(info.email||'已验证')+' · '+(info.licenseId||'');top.insertBefore(account,top.querySelector('.top-spacer'));
+      if(!document.getElementById('licenseWatermark')){
+        var watermark=document.createElement('div');watermark.id='licenseWatermark';
+        watermark.style.cssText='position:fixed;right:12px;bottom:7px;z-index:10;pointer-events:none;color:#587080;opacity:.55;font-size:10px;background:rgba(255,255,255,.68);padding:3px 7px;border-radius:5px';
+        watermark.textContent='授权用户：'+(info.email||'')+' · 授权编号：'+(info.licenseId||'');document.body.appendChild(watermark);
+      }
+      var logout=document.createElement('button');logout.className='top-btn';logout.textContent='退出授权';logout.onclick=async function(){
+        if(!confirm('退出当前授权登录？下次使用需要重新输入授权码。'))return;
+        await window.sellerLicense.logout();location.reload();
+      };top.insertBefore(logout,top.querySelector('.top-spacer'));
+    }
+  }
+  async function check(){
+    if(!window.sellerLicense){showError('桌面授权模块未加载，请重新安装官方版本。');return;}
+    try{
+      var status=await window.sellerLicense.getStatus();
+      if(status.valid){unlock(status);return;}
+      if(status.configured===false){showError('授权服务尚未部署或客户端地址未配置。请联系开发者。');meta.textContent='请勿使用来源不明的授权服务器或安装包。';return;}
+      if(status.error)showError(status.error);
+      if(status.email)document.getElementById('licenseEmail').value=status.email;
+      if(status.licenseId)meta.textContent='授权编号：'+status.licenseId+'。当前设备需要重新验证。';
+    }catch(e){showError(e.message);}
+  }
+  sendCode.addEventListener('click',async function(){
+    error.textContent='';
+    var email=document.getElementById('licenseEmail').value;
+    var licenseKey=document.getElementById('licenseKey').value;
+    if(!email||!licenseKey){showError('请先填写购买邮箱和商业授权码。');return;}
+    sendCode.disabled=true;sendCode.textContent='正在发送…';
+    try{
+      var result=await window.sellerLicense.requestCode({email:email,licenseKey:licenseKey});
+      meta.textContent=result.message||'验证码已发送，请查收邮箱。';
+    }catch(e){showError(e.message);}
+    finally{sendCode.disabled=false;sendCode.textContent='发送邮箱验证码';}
+  });
+  form.addEventListener('submit',async function(event){
+    event.preventDefault();error.textContent='';submit.disabled=true;submit.textContent='正在验证…';
+    try{
+      var result=await window.sellerLicense.activate({email:document.getElementById('licenseEmail').value,licenseKey:document.getElementById('licenseKey').value,verificationCode:document.getElementById('licenseCode').value});
+      meta.textContent='授权编号：'+result.licenseId+'；设备上限：'+result.maxDevices+' 台。';
+      unlock(result);
+    }catch(e){showError(e.message);}
+    finally{submit.disabled=false;submit.textContent='验证并激活';}
+  });
+  check();
+})();
 </script>
 </body>
 </html>
