@@ -1,14 +1,14 @@
 {
   "name": "amazon-seller-agent",
-  "version": "2.2.3",
-  "description": "亚马逊卖家智能体 Windows 桌面版（GitHub Releases 自动更新）",
+  "version": "2.3.0",
+  "description": "亚马逊卖家智能体 Windows 桌面版（商业授权与自动更新）",
   "main": "main.cjs",
   "author": "Amazon Seller Agent",
   "license": "UNLICENSED",
   "scripts": {
     "start": "electron .",
     "dist:win": "electron-builder --win nsis portable",
-    "check": "node --check main.cjs",
+    "check": "node --check main.cjs && node --check preload.cjs && node --check license-server/src/index.js",
     "release:win": "electron-builder --win nsis --x64 --publish never"
   },
   "devDependencies": {
@@ -24,6 +24,7 @@
     },
     "files": [
       "main.cjs",
+      "preload.cjs",
       "app/**/*",
       "package.json"
     ],
