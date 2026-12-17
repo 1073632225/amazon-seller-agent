@@ -1,38 +1,22 @@
-# 商业授权服务（v2.3.0）
+# Cloudflare 授权服务（v2.3.0）
 
-这是独立部署的授权 API，不与桌面客户端捆绑运行。生产环境请使用 HTTPS、托管 PostgreSQL 和平台 Secret 管理。
+使用 Cloudflare Workers + D1 + Resend。客户端 API 路径保持兼容：/health、/v1/license/*、/v1/admin/licenses*。
 
-## 已实现接口
+## 部署步骤
+1. 在 Cloudflare 创建 Workers Free 项目和 D1 数据库。
+2. 在本目录运行 npm install，再运行 npm run db:create。
+3. 将创建命令返回的 database_id 填入 wrangler.toml。
+4. 运行 npm run db:migrate:remote。
+5. 用 wrangler secret put ADMIN_API_KEY、wrangler secret put LICENSE_TOKEN_SECRET、wrangler secret put RESEND_API_KEY 设置三个密钥。
+6. 将 wrangler.toml 中 MAIL_FROM 改为 Resend 已验证域名的发件地址，并完成 DNS 验证。
+7. 运行 npm run deploy；验证 /health、验证码邮件、激活、双设备上限、续期、解绑、暂停和撤销。
 
-- `GET /health`：健康检查。
-- `GET /admin`：开发者授权管理页面，可创建授权、查看绑定设备、解绑设备和撤销授权。
-- `POST /v1/license/request-code`：向授权绑定邮箱发送一次性验证码（10 分钟有效）。
-- `POST /v1/license/activate`：邮箱 + 授权码 + 邮箱验证码 + 设备 ID 激活；默认每份授权最多 2 台设备。
-- `POST /v1/license/validate`：验证登录令牌、授权状态和设备状态。
-- `POST /v1/admin/licenses`：管理员创建授权，响应中只在创建时返回一次明文授权码。
-- `GET /v1/admin/licenses`：查看授权与设备。
-- `POST /v1/admin/licenses/:id/status`：暂停或恢复授权（可逆）。
-- `POST /v1/admin/licenses/:id/revoke`：永久撤销授权并停用全部设备。
-- `POST /v1/admin/licenses/:id/devices/:deviceId/unbind`：解绑指定设备。
+本地：npm run check 检查语法；npm run dev 启动 Wrangler 本地环境。首次本地运行需执行本地 D1 migration。
 
-邮件验证码通过 Resend API 发送，部署时必须配置 `RESEND_API_KEY` 和已验证发件域名 `MAIL_FROM`。验证码使用服务端 HMAC 摘要存储，10 分钟有效，最多允许 5 次错误尝试；激活成功后立即作废。邮箱所有权验证增加了授权转交门槛，但无法阻止用户主动共享邮箱或授权码。\n\n管理员接口使用 `Authorization: Bearer ADMIN_API_KEY`。数据库只保存授权码 SHA-256 摘要，不保存明文。客户端令牌使用 HMAC-SHA256 签名，30 天过期（客户端每次启动验证时续期）；验证接口每次查询数据库，因此撤销和解绑可以即时生效。
+## 环境与安全
+ADMIN_API_KEY、LICENSE_TOKEN_SECRET、RESEND_API_KEY 必须使用 Worker Secrets，不可提交到 Git，也不可放入 Electron 客户端。ALLOWED_ORIGINS 可选配置为逗号分隔的浏览器来源；桌面端 file:// 的 null Origin 被允许。MAIL_FROM 必须属于 Resend 已验证域名。
 
-## 本地运行
+Workers Free 当前每日 100,000 次请求；D1 Free 当前每日 5,000,000 行读取、100,000 行写入、总计 5GB；Resend Free 当前每月 3,000 封、每日 100 封。超出免费额度时请求可能被拒绝或需要升级。免费服务不提供商业级 SLA；上线前请在账户中设置支出限制。
 
-1. 安装 Node.js 20+ 和 PostgreSQL。
-2. 在本目录执行 `npm install`。
-3. 复制 `.env.example` 为 `.env`，配置数据库连接和两个独立随机密钥。
-4. 在运行环境加载环境变量后执行 `npm start`。
-
-不要将 `.env`、管理员密钥、令牌签名密钥或数据库凭据提交到 Git。
-
-## 上线前必须完成
-
-- 部署到有 HTTPS 的服务器/容器平台并配置 PostgreSQL 备份。
-- 将桌面客户端的 `LICENSE_API_URL` 配置为真实 API 域名，然后重新构建安装包。
-- 限制管理员 API 的网络访问，定期轮换管理员密钥。
-- 完成真实 Windows 设备的激活、设备上限、解绑、撤销和断网测试。
-
-## 安全边界
-
-授权服务能提高转售门槛，但无法绝对阻止被修改的客户端绕过本地检查。不要把管理员密钥或签名密钥放入桌面客户端。真正敏感的商业逻辑应逐步迁移到服务端。
+## 迁移说明
+此 Worker 取代原 Express/PostgreSQL 入口。D1 使用 SQLite 语法；时间字段统一保存 Unix 毫秒。旧 PostgreSQL 数据若已有真实授权记录，必须先导出并转换导入 D1，不能直接切换而丢失授权数据。当前部署仍需完成 Cloudflare 账户授权、创建 D1、设置 Secrets 和真实 Resend 域名验证。
