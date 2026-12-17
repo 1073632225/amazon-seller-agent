@@ -522,7 +522,7 @@ button:focus-visible,a:focus-visible,.input:focus-visible{outline:3px solid rgba
 .license-card input{width:100%;border:1px solid #d7e0e7;border-radius:9px;padding:11px 12px;font-size:14px;outline:none}
 .license-card input:focus{border-color:#176f80;box-shadow:0 0 0 3px rgba(23,111,128,.1)}
 .license-card button{width:100%;margin-top:16px;border:0;border-radius:9px;padding:12px;background:#176f80;color:#fff;font-weight:700;font-size:14px;cursor:pointer}
-.license-card button:disabled{opacity:.55;cursor:wait}.license-error{color:#b4433a;font-size:12px;min-height:20px;margin-top:9px;line-height:1.5}
+.license-card button.secondary{background:#e8f0f3;color:#274253;margin-top:9px}.license-card button:disabled{opacity:.55;cursor:wait}.license-error{color:#b4433a;font-size:12px;min-height:20px;margin-top:9px;line-height:1.5}
 .license-meta{font-size:11px;color:#82909b;margin-top:15px;line-height:1.6;word-break:break-word}
 </style>
 </head>
@@ -587,6 +587,9 @@ button:focus-visible,a:focus-visible,.input:focus-visible{outline:3px solid rgba
     <input id="licenseEmail" type="email" autocomplete="email" required placeholder="name@example.com">
     <label for="licenseKey">商业授权码</label>
     <input id="licenseKey" type="text" autocomplete="off" required placeholder="ASA-XXXXX-XXXXX-…">
+    <button id="licenseSendCode" class="secondary" type="button">发送邮箱验证码</button>
+    <label for="licenseCode">邮箱验证码</label>
+    <input id="licenseCode" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" required placeholder="输入收到的 6 位验证码">
     <button id="licenseSubmit" type="submit">验证并激活</button>
     <div class="license-error" id="licenseError" aria-live="polite"></div>
     <div class="license-meta" id="licenseMeta">授权验证需要联网。授权服务尚未连接时，请联系开发者完成部署配置。</div>
@@ -2683,6 +2686,7 @@ go();
   var form=document.getElementById('licenseForm');
   var submit=document.getElementById('licenseSubmit');
   var error=document.getElementById('licenseError');
+  var sendCode=document.getElementById('licenseSendCode');
   var meta=document.getElementById('licenseMeta');
   function showError(message){error.textContent=message||'授权验证失败，请检查网络或联系开发者。';}
   function unlock(info){
@@ -2708,10 +2712,22 @@ go();
       if(status.licenseId)meta.textContent='授权编号：'+status.licenseId+'。当前设备需要重新验证。';
     }catch(e){showError(e.message);}
   }
+  sendCode.addEventListener('click',async function(){
+    error.textContent='';
+    var email=document.getElementById('licenseEmail').value;
+    var licenseKey=document.getElementById('licenseKey').value;
+    if(!email||!licenseKey){showError('请先填写购买邮箱和商业授权码。');return;}
+    sendCode.disabled=true;sendCode.textContent='正在发送…';
+    try{
+      var result=await window.sellerLicense.requestCode({email:email,licenseKey:licenseKey});
+      meta.textContent=result.message||'验证码已发送，请查收邮箱。';
+    }catch(e){showError(e.message);}
+    finally{sendCode.disabled=false;sendCode.textContent='发送邮箱验证码';}
+  });
   form.addEventListener('submit',async function(event){
     event.preventDefault();error.textContent='';submit.disabled=true;submit.textContent='正在验证…';
     try{
-      var result=await window.sellerLicense.activate({email:document.getElementById('licenseEmail').value,licenseKey:document.getElementById('licenseKey').value});
+      var result=await window.sellerLicense.activate({email:document.getElementById('licenseEmail').value,licenseKey:document.getElementById('licenseKey').value,verificationCode:document.getElementById('licenseCode').value});
       meta.textContent='授权编号：'+result.licenseId+'；设备上限：'+result.maxDevices+' 台。';
       unlock(result);
     }catch(e){showError(e.message);}
