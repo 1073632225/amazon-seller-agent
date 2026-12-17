@@ -79,11 +79,15 @@ app.post('/v1/license/activate', asyncRoute(async (req, res) => {
       if (count.rows[0].n >= lic.max_devices) { await client.query('ROLLBACK'); return res.status(403).json({ error: '设备绑定数量已达上限，请联系开发者解绑旧设备' }); }
       await client.query('INSERT INTO license_devices(license_id,device_id,device_name) VALUES($1,$2,$3)', [lic.id, deviceId, deviceName]);
     } else {
+      if (!existing.rows[0].active) {
+        const count = await client.query('SELECT COUNT(*)::int AS n FROM license_devices WHERE license_id=$1 AND active=TRUE', [lic.id]);
+        if (count.rows[0].n >= lic.max_devices) { await client.query('ROLLBACK'); return res.status(403).json({ error: '设备绑定数量已达上限，请先解绑其他设备' }); }
+      }
       await client.query('UPDATE license_devices SET active=TRUE,last_seen=NOW(),device_name=$3 WHERE license_id=$1 AND device_id=$2', [lic.id, deviceId, deviceName]);
     }
     await client.query('COMMIT');
-    const token = sign({ licenseId: String(lic.id), deviceId, email, exp: Date.now() + 12 * 60 * 60 * 1000 });
-    res.json({ token, email, licenseId: 'ASA-LIC-' + String(lic.id).padStart(6, '0'), maxDevices: lic.max_devices, expiresIn: 43200 });
+    const token = sign({ licenseId: String(lic.id), deviceId, email, exp: Date.now() + 30 * 24 * 60 * 60 * 1000 });
+    res.json({ token, email, licenseId: 'ASA-LIC-' + String(lic.id).padStart(6, '0'), maxDevices: lic.max_devices, expiresIn: 2592000 });
   } catch (e) { await client.query('ROLLBACK'); throw e; } finally { client.release(); }
 }));
 app.post('/v1/license/validate', asyncRoute(async (req, res) => {
@@ -95,7 +99,7 @@ app.post('/v1/license/validate', asyncRoute(async (req, res) => {
   if (!result.rows[0] || result.rows[0].status !== 'active' || !result.rows[0].active)
     return res.status(403).json({ valid: false, error: '授权已撤销或此设备已解绑' });
   await pool.query('UPDATE license_devices SET last_seen=NOW() WHERE license_id=$1 AND device_id=$2', [session.licenseId, session.deviceId]);
-  const renewedToken = sign({ licenseId: String(session.licenseId), deviceId: session.deviceId, email: session.email, exp: Date.now() + 12 * 60 * 60 * 1000 });
+  const renewedToken = sign({ licenseId: String(session.licenseId), deviceId: session.deviceId, email: session.email, exp: Date.now() + 30 * 24 * 60 * 60 * 1000 });
   res.json({ valid: true, email: session.email, token: renewedToken, expiresAt: new Date(Date.now() + 12 * 60 * 60 * 1000).toISOString() });
 }));
 app.post('/v1/admin/licenses', admin, asyncRoute(async (req, res) => {
