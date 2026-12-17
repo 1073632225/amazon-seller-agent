@@ -40,7 +40,7 @@ else {
   const licenseApiBase = () => {
     try {
       const config = JSON.parse(fs.readFileSync(path.join(__dirname, 'app', 'license-config.json'), 'utf8'));
-      const endpoint = String(config.apiBaseUrl || '').replace(/\\/+$/, '');
+      const endpoint = String(config.apiBaseUrl || '').replace(/\/+$/, '');
       if (!endpoint) return '';
       const parsed = new URL(endpoint);
       if (parsed.protocol !== 'https:' && !(parsed.protocol === 'http:' && ['localhost', '127.0.0.1'].includes(parsed.hostname))) return '';
