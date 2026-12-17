@@ -2694,8 +2694,13 @@ go();
     var top=document.querySelector('.topbar');
     if(top&&!document.getElementById('licenseAccount')){
       var account=document.createElement('span');account.id='licenseAccount';account.style.cssText='font-size:11px;color:#476477;max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap';
-      account.textContent='授权用户：'+(info.email||'已验证');top.insertBefore(account,top.querySelector('.top-spacer'));
-      var logout=document.createElement('button');logout.className='top-btn';logout.textContent='授权管理';logout.onclick=async function(){
+      account.textContent='授权：'+(info.email||'已验证')+' · '+(info.licenseId||'');top.insertBefore(account,top.querySelector('.top-spacer'));
+      if(!document.getElementById('licenseWatermark')){
+        var watermark=document.createElement('div');watermark.id='licenseWatermark';
+        watermark.style.cssText='position:fixed;right:12px;bottom:7px;z-index:10;pointer-events:none;color:#587080;opacity:.55;font-size:10px;background:rgba(255,255,255,.68);padding:3px 7px;border-radius:5px';
+        watermark.textContent='授权用户：'+(info.email||'')+' · 授权编号：'+(info.licenseId||'');document.body.appendChild(watermark);
+      }
+      var logout=document.createElement('button');logout.className='top-btn';logout.textContent='退出授权';logout.onclick=async function(){
         if(!confirm('退出当前授权登录？下次使用需要重新输入授权码。'))return;
         await window.sellerLicense.logout();location.reload();
       };top.insertBefore(logout,top.querySelector('.top-spacer'));
