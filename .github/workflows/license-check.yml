@@ -1,11 +1,11 @@
 name: Commercial licensing checks
 on:
-  push:
-    branches:
-      - feature/commercial-licensing-v2.3.0
   pull_request:
     branches:
       - main
+concurrency:
+  group: commercial-license-ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
