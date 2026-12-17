@@ -63,6 +63,8 @@ ipcMain.handle('license:activate', (_event, value) => {
   return { licensed: true, license: { licenseId: payload.licenseId, plan: payload.plan, issuedAt: payload.issuedAt, expiresAt: payload.expiresAt || null } };
 });
 
+ipcMain.handle('updates:get-info', () => ({ currentVersion: app.getVersion(), platform: process.platform, supported: app.isPackaged && process.platform === 'win32' }));
+
 ipcMain.handle('device:get-code', () => getDeviceCode());
 ipcMain.handle('device:copy-text', (_event, value) => {
   const text = String(value || '');
@@ -78,6 +80,11 @@ else {
   let mainWindow;
   let updatePromptOpen = false;
   let downloadedUpdate = false;
+  let updateCheckInProgress = false;
+
+  function sendUpdateStatus(status) {
+    if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send('updates:status', status);
+  }
 
   function createWindow() {
     mainWindow = new BrowserWindow({
@@ -115,7 +122,24 @@ else {
     autoUpdater.allowDowngrade = false;
     autoUpdater.logger = console;
 
+    ipcMain.handle('updates:check', async () => {
+      if (!app.isPackaged || process.platform !== 'win32') throw new Error('当前环境不支持在线更新，请使用 Windows 正式安装版。');
+      if (updateCheckInProgress) return { checking: true, currentVersion: app.getVersion() };
+      updateCheckInProgress = true;
+      sendUpdateStatus({ status: 'checking', currentVersion: app.getVersion(), message: '正在连接更新服务器…' });
+      try {
+        await autoUpdater.checkForUpdates();
+        return { checking: true, currentVersion: app.getVersion() };
+      } catch (error) {
+        updateCheckInProgress = false;
+        sendUpdateStatus({ status: 'error', currentVersion: app.getVersion(), message: error.message || '检查更新失败' });
+        throw error;
+      }
+    });
+
     autoUpdater.on('update-available', async (info) => {
+      updateCheckInProgress = false;
+      sendUpdateStatus({ status: 'available', currentVersion: app.getVersion(), latestVersion: info.version, message: `发现新版本 v${info.version}` });
       if (updatePromptOpen) return;
       updatePromptOpen = true;
       try {
@@ -133,7 +157,13 @@ else {
       } finally { updatePromptOpen = false; }
     });
 
+    autoUpdater.on('update-not-available', (info) => {
+      updateCheckInProgress = false;
+      sendUpdateStatus({ status: 'current', currentVersion: app.getVersion(), latestVersion: info.version || app.getVersion(), message: '当前已是最新版本' });
+    });
+
     autoUpdater.on('download-progress', (progress) => {
+      sendUpdateStatus({ status: 'downloading', currentVersion: app.getVersion(), percent: Math.round(progress.percent), message: `正在下载更新 ${Math.round(progress.percent)}%` });
       if (mainWindow && !mainWindow.isDestroyed()) {
         mainWindow.setTitle(`亚马逊卖家智能体 v${app.getVersion()} · 更新下载 ${Math.round(progress.percent)}%`);
       }
@@ -141,6 +171,7 @@ else {
 
     autoUpdater.on('update-downloaded', async (info) => {
       downloadedUpdate = true;
+      sendUpdateStatus({ status: 'downloaded', currentVersion: app.getVersion(), latestVersion: info.version, message: `v${info.version} 已下载完成，重启即可安装` });
       const result = await dialog.showMessageBox(mainWindow, {
         type: 'info',
         title: '更新已下载完成',
@@ -155,6 +186,8 @@ else {
     });
 
     autoUpdater.on('error', (error) => {
+      updateCheckInProgress = false;
+      sendUpdateStatus({ status: 'error', currentVersion: app.getVersion(), message: error.message || '更新服务暂时不可用' });
       console.error('[auto-update]', error);
       // 启动时自动检查失败不打扰使用者；不影响软件正常使用。
     });

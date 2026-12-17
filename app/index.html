@@ -547,6 +547,7 @@ button:focus-visible,a:focus-visible,.input:focus-visible{outline:3px solid rgba
       <div class="nav-group">交付与设置</div>
       <a href="#/export" data-route="export"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/></svg>导出对接</a>
       <a href="#/settings" data-route="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>费率与设置</a>
+      <a href="#/updates" data-route="updates"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 7v5h-5"/><path d="M4 17v-5h5"/><path d="M5.6 9a7 7 0 0 1 11.8-2L20 12M4 12l2.6 5a7 7 0 0 0 11.8-2"/></svg>检查更新</a>
       <a href="#/guide" data-route="guide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>说明与改进</a>
     </nav>
     <div class="side-foot">Windows 桌面版<br>本机数据 · 自动恢复点<br>建议定期导出 JSON 备份
@@ -576,7 +577,8 @@ button:focus-visible,a:focus-visible,.input:focus-visible{outline:3px solid rgba
 <script>
 /* ================= 常量与默认值 ================= */
 var DB_KEY='crossborder_agent_v1';
-var APP_VERSION='2.3.1';
+var APP_VERSION='2.3.2';
+var updateCenterState={currentVersion:APP_VERSION,latestVersion:'检查后显示',status:'idle',message:'尚未检查更新',percent:0};
 var AUTO_BACKUP_PREFIX='seller_agent_auto_backup_v1_';
 var AUTO_BACKUP_KEEP=5;
 var SITES={
@@ -969,7 +971,7 @@ function licenseGateHtml(){
 }
 
 /* ================= 路由 ================= */
-var ROUTES={dashboard:'经营看板',box:'采集箱',validate:'字段校验',price:'定价测算',score:'选品评分',compliance:'合规扫描',amzprofit:'亚马逊利润',amzlisting:'Listing优化',amzasin:'ASIN监控',amzcert:'美国合规',alibaba:'阿里国际站',logistics:'邮费测算',inventory:'库存补货',ads:'广告盈亏',reviews:'评论分析',export:'导出对接',settings:'费率与设置',guide:'说明与改进'};
+var ROUTES={dashboard:'经营看板',box:'采集箱',validate:'字段校验',price:'定价测算',score:'选品评分',compliance:'合规扫描',amzprofit:'亚马逊利润',amzlisting:'Listing优化',amzasin:'ASIN监控',amzcert:'美国合规',alibaba:'阿里国际站',logistics:'邮费测算',inventory:'库存补货',ads:'广告盈亏',reviews:'评论分析',export:'导出对接',settings:'费率与设置',guide:'说明与改进',updates:'检查更新'};
 function currentRoute(){var h=(location.hash||'#/dashboard').replace('#/','');return ROUTES[h]?h:'dashboard';}
 function go(){
   if(!licenseState){document.getElementById('main').innerHTML='<div class="panel panel-pad" style="max-width:720px;margin:12vh auto;text-align:center">正在检查本机授权状态…</div>';return;}
@@ -977,7 +979,7 @@ function go(){
   var r=currentRoute();
   document.querySelectorAll('#nav a').forEach(function(a){a.classList.toggle('active',a.dataset.route===r);});
   document.getElementById('crumb').firstChild.textContent=ROUTES[r];
-  var sub={dashboard:'核心指标与处理漏斗',box:'1688 / 货源商品录入与管理',validate:'原值 → 建议值，逐条确认',price:'全链路成本与建议售价',score:'六维加权选品评分',compliance:'侵权、认证、禁售与营销词扫描',amzprofit:'FBA全链路利润与保本售价',amzlisting:'标题/五点/后台词/主图检查',amzasin:'ASIN、BSR、评论与销量快照',amzcert:'FCC/FDA/CPC/UL/Prop65等认证',alibaba:'Alibaba.com 货源、MOQ、阶梯价与供应商',logistics:'按发货地、目的地和重量估算国内段运费',inventory:'可售天数、补货点与建议下单量',ads:'ACoS / ROAS / TACoS 与盈亏平衡广告费率',reviews:'评论情感、差评主题与客服回复模板',export:'CSV / JSON 对接妙手、TikTok 后台',settings:'站点汇率、佣金、费用与店铺',guide:'这套智能体做了什么、还缺什么'}[r];
+  var sub={dashboard:'核心指标与处理漏斗',box:'1688 / 货源商品录入与管理',validate:'原值 → 建议值，逐条确认',price:'全链路成本与建议售价',score:'六维加权选品评分',compliance:'侵权、认证、禁售与营销词扫描',amzprofit:'FBA全链路利润与保本售价',amzlisting:'标题/五点/后台词/主图检查',amzasin:'ASIN、BSR、评论与销量快照',amzcert:'FCC/FDA/CPC/UL/Prop65等认证',alibaba:'Alibaba.com 货源、MOQ、阶梯价与供应商',logistics:'按发货地、目的地和重量估算国内段运费',inventory:'可售天数、补货点与建议下单量',ads:'ACoS / ROAS / TACoS 与盈亏平衡广告费率',reviews:'评论情感、差评主题与客服回复模板',export:'CSV / JSON 对接妙手、TikTok 后台',settings:'站点汇率、佣金、费用与店铺',guide:'这套智能体做了什么、还缺什么',updates:'查看当前版本、检查新版本并获取更新'}[r];
   document.getElementById('crumbSub').textContent=sub;
   var fn=VIEWS[r];
   var beginnerTips={
@@ -998,6 +1000,7 @@ function go(){
     export:'先导出JSON备份，再导出CSV供其他工具使用。',
     settings:'先设置各站点汇率、佣金和费用参数；测算结果取决于这些输入。',
     guide:'按「录入商品→字段校验→定价/FBA→合规→运营」顺序使用。',
+    updates:'点击「立即检查更新」可查询最新版本；发现更新后按弹窗提示下载并安装。',
   };
   document.getElementById('main').innerHTML=(r==='dashboard'?taskHome():'')+(fn?fn():'')+'<div class="note" style="margin-top:14px"><b>新手提示：</b>'+((beginnerTips[r])||'按页面说明填写必要信息后执行测算。')+'</div>';
   window.scrollTo(0,0);
@@ -1006,6 +1009,49 @@ window.addEventListener('hashchange',go);
 
 /* ================= 视图 ================= */
 var VIEWS={};
+
+function updateCenterRender(){
+  var cur=document.getElementById('updateCurrentVersion');
+  var latest=document.getElementById('updateLatestVersion');
+  var status=document.getElementById('updateStatus');
+  var msg=document.getElementById('updateMessage');
+  var btn=document.getElementById('updateCheckButton');
+  var bar=document.getElementById('updateProgress');
+  if(cur)cur.textContent='v'+(updateCenterState.currentVersion||APP_VERSION);
+  if(latest)latest.textContent=updateCenterState.latestVersion||'检查后显示';
+  if(status)status.textContent=({idle:'尚未检查',checking:'正在检查',current:'已是最新版本',available:'发现新版本',downloading:'正在下载',downloaded:'下载完成',error:'检查失败'})[updateCenterState.status]||'等待检查';
+  if(msg)msg.textContent=updateCenterState.message||'';
+  if(btn){btn.disabled=updateCenterState.status==='checking'||updateCenterState.status==='downloading';btn.textContent=btn.disabled?'正在检查…':'立即检查更新';}
+  if(bar){bar.style.width=(updateCenterState.status==='downloading'?updateCenterState.percent:0)+'%';}
+}
+function refreshUpdateInfo(){
+  if(!window.deviceAPI||!window.deviceAPI.getUpdateInfo)return;
+  window.deviceAPI.getUpdateInfo().then(function(info){
+    updateCenterState.currentVersion=info.currentVersion||APP_VERSION;
+    updateCenterState.supported=!!info.supported;
+    if(!info.supported&&updateCenterState.status==='idle')updateCenterState.message='当前环境不支持在线更新，请使用 Windows 正式安装版。';
+    updateCenterRender();
+  }).catch(function(){});
+}
+function updateCenterHtml(){
+  setTimeout(refreshUpdateInfo,0);
+  return '<div class="grid cards" style="margin-bottom:16px">'+
+    '<div class="card"><div class="stat"><div class="k">当前安装版本</div><div class="v num" id="updateCurrentVersion">v'+esc(updateCenterState.currentVersion)+'</div><div class="sub">本机正在运行的版本</div></div></div>'+
+    '<div class="card"><div class="stat"><div class="k">最新发布版本</div><div class="v num" id="updateLatestVersion">'+esc(updateCenterState.latestVersion)+'</div><div class="sub">从官方更新服务器获取</div></div></div>'+
+    '<div class="card"><div class="stat"><div class="k">更新状态</div><div class="v" style="font-size:20px" id="updateStatus">尚未检查</div><div class="sub">不会清除本机业务数据</div></div></div>'+
+  '</div>'+
+  '<div class="panel panel-pad">'+
+    '<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><div style="width:42px;height:42px;border-radius:12px;background:var(--brand-w);color:var(--brand);display:grid;place-items:center;font-size:21px">↻</div><div style="flex:1;min-width:220px"><h3 style="margin:0;font-size:16px">软件版本与更新</h3><div class="t-src">手动检查官方发布版本，及时获取功能优化和问题修复。</div></div><button class="btn primary" id="updateCheckButton" data-act="updates-check">立即检查更新</button></div>'+
+    '<div class="progress" style="margin-top:20px"><i id="updateProgress" style="width:0%;transition:width .2s"></i></div>'+
+    '<div id="updateMessage" class="note" style="margin-top:14px">'+esc(updateCenterState.message)+'</div>'+
+    '<div class="note warn" style="margin-top:12px">发现新版本后，软件会弹出下载确认窗口；下载完成后可选择立即重启安装或稍后安装。更新过程中请保持网络连接。</div>'+
+  '</div>'+
+  '<div class="section-head"><h2>更新说明</h2></div>'+
+  '<div class="panel panel-pad"><div style="font-weight:700;margin-bottom:6px">官方更新渠道</div><div class="t-src">更新包由开发者通过软件官方发布渠道提供。请勿安装来源不明的第三方修改版本。</div></div>';
+}
+
+
+VIEWS.updates=function(){return updateCenterHtml();};
 
 VIEWS.dashboard=function(){
   var ps=S.products;
@@ -2342,6 +2388,14 @@ function saveSettingsFromForm(){
 document.addEventListener('click',function(e){
   var el=e.target.closest('[data-act]');if(!el)return;
   var act=el.dataset.act,id=el.dataset.id;
+  if(act==='updates-check'){
+    if(!window.deviceAPI||!window.deviceAPI.checkForUpdates){toast('当前版本不支持手动检查更新');return;}
+    updateCenterState.status='checking';updateCenterState.message='正在连接官方更新服务器…';updateCenterRender();
+    window.deviceAPI.checkForUpdates().catch(function(err){
+      updateCenterState.status='error';updateCenterState.message=(err&&err.message)||'检查更新失败，请稍后重试';updateCenterRender();
+    });
+    return;
+  }
   if(act==='copy-license-device'){var dc=(licenseState&&licenseState.deviceCode)||'';if(window.deviceAPI&&dc){window.deviceAPI.copyText(dc).then(function(){toast('设备码已复制');}).catch(function(){toast('复制失败，请手动复制');});}return;}
   if(act==='activate-license'){var input=document.getElementById('licenseCodeInput'),msg=document.getElementById('licenseMessage'),value=input?input.value.trim():'';if(!value){if(msg)msg.textContent='请先粘贴授权码';return;}if(msg)msg.textContent='正在验证…';window.deviceAPI.activateLicense(value).then(function(result){licenseState={licensed:true,deviceCode:licenseState.deviceCode,license:result.license};go();toast('激活成功，欢迎使用');}).catch(function(err){if(msg)msg.textContent=(err&&err.message)||'激活失败，请检查授权码';});return;}
   if(act==='close-modal'||act==='hide-modal'){hideModal();return;}
@@ -2678,6 +2732,16 @@ if(!window.deviceAPI||typeof window.deviceAPI.getDeviceCode!=='function'){if(out
 window.deviceAPI.getDeviceCode().then(function(code){currentCode=String(code||'');if(out)out.textContent=currentCode||'获取失败';if(status)status.textContent=currentCode?'设备码已就绪':'未能生成设备码';}).catch(function(err){if(out)out.textContent='获取失败';if(status)status.textContent='请重启软件后重试';console.error('[device-code]',err);});
 if(copy)copy.addEventListener('click',function(){if(!currentCode)return;window.deviceAPI.copyText(currentCode).then(function(){if(status)status.textContent='已复制，可发送给开发者申请授权';}).catch(function(){if(status)status.textContent='复制失败，请手动选中设备码';});});
 })();
+if(window.deviceAPI&&typeof window.deviceAPI.onUpdateStatus==='function'){
+  window.deviceAPI.onUpdateStatus(function(status){
+    updateCenterState.status=status.status||'idle';
+    updateCenterState.currentVersion=status.currentVersion||updateCenterState.currentVersion;
+    if(status.latestVersion)updateCenterState.latestVersion=status.latestVersion;
+    if(status.percent!=null)updateCenterState.percent=status.percent;
+    updateCenterState.message=status.message||'';
+    updateCenterRender();
+  });
+}
 /* ================= 初始化 ================= */
 load();
 if(!location.hash)location.hash='#/dashboard';
