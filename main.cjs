@@ -1,4 +1,4 @@
-const { app, BrowserWindow, shell, dialog, ipcMain } = require('electron');
+const { app, BrowserWindow, shell, dialog, ipcMain, clipboard } = require('electron');
 const crypto = require('node:crypto');
 const { machineIdSync } = require('node-machine-id');
 const path = require('node:path');
@@ -9,6 +9,12 @@ ipcMain.handle('device:get-code', () => {
   const rawMachineId = machineIdSync(true);
   const digest = crypto.createHash('sha256').update(String(rawMachineId)).digest('hex').toUpperCase().slice(0, 20);
   return digest.match(/.{1,4}/g).join('-');
+});
+ipcMain.handle('device:copy-text', (_event, value) => {
+  const text = String(value || '');
+  if (!text) throw new Error('没有可复制的内容');
+  clipboard.writeText(text);
+  return true;
 });
 // 更新源使用 GitHub Releases；仓库 owner/repo 在 package.json 的 build.publish 中配置。
 app.setAppUserModelId(APP_ID);
