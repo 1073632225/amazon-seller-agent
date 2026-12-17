@@ -71,10 +71,17 @@ else {
       return { configured: true, valid: false, email: saved.email, licenseId: saved.licenseId, error: error.message };
     }
   });
+  ipcMain.handle('license:requestCode', async (_event, input) => {
+    return await licenseRequest('/v1/license/request-code', {
+      email: String(input?.email || '').trim(),
+      licenseKey: String(input?.licenseKey || '').trim()
+    });
+  });
   ipcMain.handle('license:activate', async (_event, input) => {
     const result = await licenseRequest('/v1/license/activate', {
       email: String(input?.email || '').trim(),
       licenseKey: String(input?.licenseKey || '').trim(),
+      verificationCode: String(input?.verificationCode || '').trim(),
       deviceId: deviceId(),
       deviceName: os.hostname()
     });
