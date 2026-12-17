@@ -19,6 +19,7 @@ app.use('/admin', express.static(path.join(__dirname, '..', 'public'), { index: 
 app.use('/v1/', rateLimit({ windowMs: 60_000, limit: 120, standardHeaders: 'draft-7', legacyHeaders: false }));
 
 const sha = value => crypto.createHash('sha256').update(String(value)).digest('hex');
+const codeDigest = (email, keyHash, code) => crypto.createHmac('sha256', process.env.LICENSE_TOKEN_SECRET).update(email + ':' + keyHash + ':' + code).digest('hex');
 const randomKey = () => 'ASA-' + crypto.randomBytes(20).toString('hex').toUpperCase().match(/.{1,5}/g).join('-');
 const sign = payload => {
   const body = Buffer.from(JSON.stringify(payload)).toString('base64url');
@@ -82,7 +83,7 @@ app.post('/v1/license/request-code', codeLimiter, asyncRoute(async (req, res) =>
   await pool.query(`INSERT INTO license_email_codes(email,key_hash,code_hash,expires_at,attempts)
     VALUES($1,$2,$3,NOW()+INTERVAL '10 minutes',0)
     ON CONFLICT(email,key_hash) DO UPDATE SET code_hash=EXCLUDED.code_hash,expires_at=EXCLUDED.expires_at,attempts=0,created_at=NOW()`,
-    [email, keyHash, sha(email + ':' + keyHash + ':' + code)]);
+    [email, keyHash, codeDigest(email, keyHash, code)]);
   const sent = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { Authorization: 'Bearer ' + process.env.RESEND_API_KEY, 'Content-Type': 'application/json' },
@@ -116,7 +117,7 @@ app.post('/v1/license/activate', asyncRoute(async (req, res) => {
       await client.query('COMMIT');
       return res.status(403).json({ error: '验证码已过期或无效，请重新获取' });
     }
-    if (emailCode.rows[0].code_hash !== sha(email + ':' + sha(licenseKey) + ':' + verificationCode)) {
+    if (emailCode.rows[0].code_hash !== codeDigest(email, sha(licenseKey), verificationCode)) {
       await client.query('UPDATE license_email_codes SET attempts=attempts+1 WHERE email=$1 AND key_hash=$2', [email, sha(licenseKey)]);
       await client.query('COMMIT');
       return res.status(403).json({ error: '邮箱验证码不正确' });
