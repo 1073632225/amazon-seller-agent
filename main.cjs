@@ -1,8 +1,15 @@
-const { app, BrowserWindow, shell, dialog } = require('electron');
+const { app, BrowserWindow, shell, dialog, ipcMain } = require('electron');
+const crypto = require('node:crypto');
+const { machineIdSync } = require('node-machine-id');
 const path = require('node:path');
 const { autoUpdater } = require('electron-updater');
 
 const APP_ID = 'com.selleragent.desktop';
+ipcMain.handle('device:get-code', () => {
+  const rawMachineId = machineIdSync(true);
+  const digest = crypto.createHash('sha256').update(String(rawMachineId)).digest('hex').toUpperCase().slice(0, 20);
+  return digest.match(/.{1,4}/g).join('-');
+});
 // 更新源使用 GitHub Releases；仓库 owner/repo 在 package.json 的 build.publish 中配置。
 app.setAppUserModelId(APP_ID);
 const gotLock = app.requestSingleInstanceLock();
@@ -19,6 +26,7 @@ else {
       backgroundColor: '#07111f',
       autoHideMenuBar: true,
       webPreferences: {
+        preload: path.join(__dirname, 'preload.cjs'),
         nodeIntegration: false,
         contextIsolation: true,
         sandbox: true,
