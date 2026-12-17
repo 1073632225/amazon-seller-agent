@@ -61,6 +61,7 @@ else {
     if (!saved) return { configured: !!licenseApiBase() && !licenseApiBase().includes('example.com'), valid: false };
     try {
       const result = await licenseRequest('/v1/license/validate', {}, saved.token);
+      if (result.token) writeLicense({ ...saved, token: result.token });
       return { configured: true, valid: !!result.valid, email: saved.email, licenseId: saved.licenseId, deviceId: saved.deviceId, expiresAt: result.expiresAt };
     } catch (error) {
       return { configured: true, valid: false, email: saved.email, licenseId: saved.licenseId, error: error.message };
