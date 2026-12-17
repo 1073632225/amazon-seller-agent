@@ -21,6 +21,7 @@ jobs:
           node --check main.cjs
           node --check preload.cjs
           node --check license-server/src/index.js
+          node --check license-server/public/admin.js
       - name: Install desktop dependencies
         run: npm install
       - name: Run desktop checks
