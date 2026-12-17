@@ -1,15 +1,69 @@
 const { app, BrowserWindow, shell, dialog, ipcMain, clipboard } = require('electron');
+const fs = require('node:fs');
 const crypto = require('node:crypto');
 const { machineIdSync } = require('node-machine-id');
 const path = require('node:path');
 const { autoUpdater } = require('electron-updater');
 
 const APP_ID = 'com.selleragent.desktop';
-ipcMain.handle('device:get-code', () => {
+
+const LICENSE_PUBLIC_KEY = "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAYKlTLoMAwYIiuwJX12je7xiouOYQNeZvMmyVuYfRFz8=\n-----END PUBLIC KEY-----";
+const LICENSE_PRODUCT = 'amazon-seller-agent';
+function getDeviceCode() {
   const rawMachineId = machineIdSync(true);
   const digest = crypto.createHash('sha256').update(String(rawMachineId)).digest('hex').toUpperCase().slice(0, 20);
   return digest.match(/.{1,4}/g).join('-');
+}
+function verifyLicenseCode(value) {
+  const code = String(value || '').trim().replace(/\\s+/g, '');
+  const parts = code.split('.');
+  if (parts.length !== 3 || parts[0] !== 'ASA1') throw new Error('授权码格式不正确');
+  let payload;
+  try {
+    const payloadBytes = Buffer.from(parts[1], 'base64url');
+    payload = JSON.parse(payloadBytes.toString('utf8'));
+    const signature = Buffer.from(parts[2], 'base64url');
+    if (!crypto.verify(null, Buffer.from(parts[1]), LICENSE_PUBLIC_KEY, signature)) throw new Error('签名不匹配');
+  } catch (_) { throw new Error('授权码无效或签名验证失败'); }
+  if (!payload || payload.v !== 1 || payload.product !== LICENSE_PRODUCT) throw new Error('授权码不适用于本软件');
+  if (!['trial', 'pro', 'lifetime'].includes(payload.plan)) throw new Error('授权套餐无效');
+  if (String(payload.deviceCode || '').toUpperCase() !== getDeviceCode()) throw new Error('此授权码绑定了另一台电脑');
+  if (!payload.licenseId || !payload.issuedAt) throw new Error('授权信息不完整');
+  const issued = Date.parse(payload.issuedAt);
+  if (!Number.isFinite(issued) || issued > Date.now() + 5 * 60 * 1000) throw new Error('授权签发时间无效');
+  if (payload.expiresAt) {
+    const expires = Date.parse(payload.expiresAt);
+    if (!Number.isFinite(expires) || Date.now() > expires) throw new Error('授权已到期');
+  } else if (payload.plan !== 'lifetime') {
+    throw new Error('授权期限信息缺失');
+  }
+  return payload;
+}
+function readStoredLicense() {
+  try {
+    const file = path.join(app.getPath('userData'), 'license.json');
+    const saved = JSON.parse(fs.readFileSync(file, 'utf8'));
+    return verifyLicenseCode(saved.code);
+  } catch (_) { return null; }
+}
+ipcMain.handle('license:get-status', () => {
+  const payload = readStoredLicense();
+  return { licensed: !!payload, deviceCode: getDeviceCode(), license: payload ? {
+    licenseId: payload.licenseId, plan: payload.plan, issuedAt: payload.issuedAt, expiresAt: payload.expiresAt || null
+  } : null };
 });
+ipcMain.handle('license:activate', (_event, value) => {
+  const payload = verifyLicenseCode(value);
+  const dir = app.getPath('userData');
+  fs.mkdirSync(dir, { recursive: true });
+  const file = path.join(dir, 'license.json');
+  const temp = file + '.tmp';
+  fs.writeFileSync(temp, JSON.stringify({ code: String(value).trim().replace(/\\s+/g, '') }, null, 2), { encoding: 'utf8', mode: 0o600 });
+  fs.renameSync(temp, file);
+  return { licensed: true, license: { licenseId: payload.licenseId, plan: payload.plan, issuedAt: payload.issuedAt, expiresAt: payload.expiresAt || null } };
+});
+
+ipcMain.handle('device:get-code', () => getDeviceCode());
 ipcMain.handle('device:copy-text', (_event, value) => {
   const text = String(value || '');
   if (!text) throw new Error('没有可复制的内容');
