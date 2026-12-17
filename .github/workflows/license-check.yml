@@ -28,3 +28,24 @@ jobs:
       - name: Install license API dependencies
         working-directory: license-server
         run: npm install
+
+  windows-package:
+    needs: syntax-check
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install desktop dependencies
+        run: npm install
+      - name: Build Windows installer without publishing
+        run: npm run release:win
+      - name: Upload test installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: v2.3.0-commercial-license-test-build
+          path: |
+            dist/*.exe
+            dist/latest.yml
+            dist/*.blockmap
