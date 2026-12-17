@@ -1,0 +1,30 @@
+name: Commercial licensing checks
+on:
+  push:
+    branches:
+      - feature/commercial-licensing-v2.3.0
+  pull_request:
+    branches:
+      - main
+permissions:
+  contents: read
+jobs:
+  syntax-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check desktop and license API JavaScript
+        run: |
+          node --check main.cjs
+          node --check preload.cjs
+          node --check license-server/src/index.js
+      - name: Install desktop dependencies
+        run: npm install
+      - name: Run desktop checks
+        run: npm run check
+      - name: Install license API dependencies
+        working-directory: license-server
+        run: npm install
