@@ -576,7 +576,7 @@ button:focus-visible,a:focus-visible,.input:focus-visible{outline:3px solid rgba
 <script>
 /* ================= 常量与默认值 ================= */
 var DB_KEY='crossborder_agent_v1';
-var APP_VERSION='2.1.1';
+var APP_VERSION='2.3.0';
 var AUTO_BACKUP_PREFIX='seller_agent_auto_backup_v1_';
 var AUTO_BACKUP_KEEP=5;
 var SITES={
@@ -950,10 +950,30 @@ function logisticsQuote(){
  S.logistics.lastQuote={from:from,fromCity:v('shipFromCity'),fromDistrict:v('shipFromDistrict'),to:to,toCity:v('shipToCity'),toDistrict:v('shipToDistrict'),weightKg:kg,volumeWeight:vol,chargeWeight:cw,results:results};save();
 }
 
+/* ================= 授权状态 ================= */
+var licenseState=null;
+function licenseGateHtml(){
+  var code=(licenseState&&licenseState.deviceCode)||'正在获取设备码…';
+  var info=licenseState&&licenseState.license;
+  var planName=info?({trial:'试用版',pro:'专业版',lifetime:'永久版'}[info.plan]||info.plan):'';
+  return '<div style="max-width:720px;margin:7vh auto 0" class="panel panel-pad">'+
+    '<div style="font-size:12px;color:var(--brand);font-weight:800;letter-spacing:1px">LICENSE ACTIVATION · V2.3.0</div>'+
+    '<h2 style="margin:8px 0 6px;font-size:24px">激活亚马逊卖家智能体</h2>'+
+    '<p class="t-src" style="margin:0 0 18px">本软件采用离线数字签名授权。请将本机设备码发送给开发者，获取绑定本机的专属授权码。</p>'+
+    '<div class="note" style="margin-bottom:16px"><b>本机设备码</b><div id="licenseDeviceCode" style="font-size:18px;font-weight:800;letter-spacing:1px;margin:7px 0;word-break:break-all">'+esc(code)+'</div><button class="btn sm" data-act="copy-license-device">复制设备码</button></div>'+
+    (info?'<div class="note" style="margin-bottom:16px">当前授权：<b>'+esc(planName)+'</b>　授权编号：'+esc(info.licenseId)+(info.expiresAt?'　到期：'+esc(info.expiresAt):'　永久有效')+'</div>':'')+
+    '<label class="fld" for="licenseCodeInput">专属授权码</label><textarea class="input" id="licenseCodeInput" rows="4" placeholder="请粘贴开发者发送的授权码"></textarea>'+
+    '<div style="display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap"><button class="btn primary" data-act="activate-license">验证并激活</button><span id="licenseMessage" class="t-src">授权验证在本机完成，无需联网。</span></div>'+
+    '<div class="note warn" style="margin-top:18px">授权码与设备码绑定，不能直接用于其他电脑。更换电脑需要为新设备重新签发授权码。</div>'+
+    '</div>';
+}
+
 /* ================= 路由 ================= */
 var ROUTES={dashboard:'经营看板',box:'采集箱',validate:'字段校验',price:'定价测算',score:'选品评分',compliance:'合规扫描',amzprofit:'亚马逊利润',amzlisting:'Listing优化',amzasin:'ASIN监控',amzcert:'美国合规',alibaba:'阿里国际站',logistics:'邮费测算',inventory:'库存补货',ads:'广告盈亏',reviews:'评论分析',export:'导出对接',settings:'费率与设置',guide:'说明与改进'};
 function currentRoute(){var h=(location.hash||'#/dashboard').replace('#/','');return ROUTES[h]?h:'dashboard';}
 function go(){
+  if(!licenseState){document.getElementById('main').innerHTML='<div class="panel panel-pad" style="max-width:720px;margin:12vh auto;text-align:center">正在检查本机授权状态…</div>';return;}
+  if(!licenseState.licensed){document.querySelectorAll('#nav a').forEach(function(a){a.classList.remove('active');});document.getElementById('crumb').firstChild.textContent='软件激活';document.getElementById('crumbSub').textContent='首次使用需要激活';document.getElementById('main').innerHTML=licenseGateHtml();return;}
   var r=currentRoute();
   document.querySelectorAll('#nav a').forEach(function(a){a.classList.toggle('active',a.dataset.route===r);});
   document.getElementById('crumb').firstChild.textContent=ROUTES[r];
@@ -2322,6 +2342,8 @@ function saveSettingsFromForm(){
 document.addEventListener('click',function(e){
   var el=e.target.closest('[data-act]');if(!el)return;
   var act=el.dataset.act,id=el.dataset.id;
+  if(act==='copy-license-device'){var dc=(licenseState&&licenseState.deviceCode)||'';if(window.deviceAPI&&dc){window.deviceAPI.copyText(dc).then(function(){toast('设备码已复制');}).catch(function(){toast('复制失败，请手动复制');});}return;}
+  if(act==='activate-license'){var input=document.getElementById('licenseCodeInput'),msg=document.getElementById('licenseMessage'),value=input?input.value.trim():'';if(!value){if(msg)msg.textContent='请先粘贴授权码';return;}if(msg)msg.textContent='正在验证…';window.deviceAPI.activateLicense(value).then(function(result){licenseState={licensed:true,deviceCode:licenseState.deviceCode,license:result.license};go();toast('激活成功，欢迎使用');}).catch(function(err){if(msg)msg.textContent=(err&&err.message)||'激活失败，请检查授权码';});return;}
   if(act==='close-modal'||act==='hide-modal'){hideModal();return;}
   if(act==='dashboard-search'){var dq=(document.getElementById('dashSearch')||{}).value||'';if(!dq.trim()){toast('请输入要查询的商品关键词');return;}boxFilter.q=dq.trim();location.hash='#/box';if(currentRoute()==='box')go();return;}
   if(act==='dashboard-export'){exportDashboardReport();return;}
@@ -2660,6 +2682,9 @@ if(copy)copy.addEventListener('click',function(){if(!currentCode)return;window.d
 load();
 if(!location.hash)location.hash='#/dashboard';
 go();
+if(window.deviceAPI&&typeof window.deviceAPI.getLicenseStatus==='function'){
+  window.deviceAPI.getLicenseStatus().then(function(state){licenseState=state;go();}).catch(function(err){licenseState={licensed:false,deviceCode:'设备码获取失败'};go();console.error('[license-status]',err);});
+}else{licenseState={licensed:false,deviceCode:'请使用 Windows 安装版'};go();}
 </script>
 </body>
 </html>
