@@ -100,8 +100,9 @@ app.post('/v1/license/activate', asyncRoute(async (req, res) => {
   const email = String(req.body.email || '').trim().toLowerCase();
   const licenseKey = String(req.body.licenseKey || '').trim().toUpperCase();
   const deviceId = String(req.body.deviceId || '').trim();
-  const deviceName = String(req.body.deviceName || '').trim().slice(0, 120);\n  const verificationCode = String(req.body.verificationCode || '').trim();
-  if (!/^\S+@\S+\.\S+$/.test(email) || !/^ASA-(?:[A-F0-9]{5}-){7}[A-F0-9]{5}$/.test(licenseKey) || deviceId.length < 12 || deviceId.length > 160 || !/^\\d{6}$/.test(verificationCode))
+  const deviceName = String(req.body.deviceName || '').trim().slice(0, 120);
+  const verificationCode = String(req.body.verificationCode || '').trim();
+  if (!/^\S+@\S+\.\S+$/.test(email) || !/^ASA-(?:[A-F0-9]{5}-){7}[A-F0-9]{5}$/.test(licenseKey) || deviceId.length < 12 || deviceId.length > 160 || !/^\d{6}$/.test(verificationCode))
     return res.status(400).json({ error: '邮箱、授权码或设备信息格式不正确' });
   const client = await pool.connect();
   try {
