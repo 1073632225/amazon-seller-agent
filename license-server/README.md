@@ -6,14 +6,15 @@
 
 - `GET /health`：健康检查。
 - `GET /admin`：开发者授权管理页面，可创建授权、查看绑定设备、解绑设备和撤销授权。
-- `POST /v1/license/activate`：邮箱 + 授权码 + 设备 ID 激活；默认每份授权最多 2 台设备。
+- `POST /v1/license/request-code`：向授权绑定邮箱发送一次性验证码（10 分钟有效）。
+- `POST /v1/license/activate`：邮箱 + 授权码 + 邮箱验证码 + 设备 ID 激活；默认每份授权最多 2 台设备。
 - `POST /v1/license/validate`：验证登录令牌、授权状态和设备状态。
 - `POST /v1/admin/licenses`：管理员创建授权，响应中只在创建时返回一次明文授权码。
 - `GET /v1/admin/licenses`：查看授权与设备。
 - `POST /v1/admin/licenses/:id/revoke`：撤销授权并停用全部设备。
 - `POST /v1/admin/licenses/:id/devices/:deviceId/unbind`：解绑指定设备。
 
-管理员接口使用 `Authorization: Bearer ADMIN_API_KEY`。数据库只保存授权码 SHA-256 摘要，不保存明文。客户端令牌使用 HMAC-SHA256 签名，30 天过期（客户端每次启动验证时续期）；验证接口每次查询数据库，因此撤销和解绑可以即时生效。
+邮件验证码通过 Resend API 发送，部署时必须配置 `RESEND_API_KEY` 和已验证发件域名 `MAIL_FROM`。验证码使用服务端 HMAC 摘要存储，10 分钟有效，最多允许 5 次错误尝试；激活成功后立即作废。邮箱所有权验证增加了授权转交门槛，但无法阻止用户主动共享邮箱或授权码。\n\n管理员接口使用 `Authorization: Bearer ADMIN_API_KEY`。数据库只保存授权码 SHA-256 摘要，不保存明文。客户端令牌使用 HMAC-SHA256 签名，30 天过期（客户端每次启动验证时续期）；验证接口每次查询数据库，因此撤销和解绑可以即时生效。
 
 ## 本地运行
 
