@@ -22,17 +22,17 @@ jobs:
       run:
         working-directory: license-server
     env:
-      CLOUDFLARE_API_TOKEN: \${{ secrets.CLOUDFLARE_API_TOKEN }}
-      CLOUDFLARE_ACCOUNT_ID: \${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-      ADMIN_API_KEY: \${{ secrets.ADMIN_API_KEY }}
-      LICENSE_TOKEN_SECRET: \${{ secrets.LICENSE_TOKEN_SECRET }}
-      RESEND_API_KEY: \${{ secrets.RESEND_API_KEY }}
-      D1_DATABASE_ID: \${{ inputs.d1_database_id }}
-      MAIL_FROM_INPUT: \${{ inputs.mail_from }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      ADMIN_API_KEY: ${{ secrets.ADMIN_API_KEY }}
+      LICENSE_TOKEN_SECRET: ${{ secrets.LICENSE_TOKEN_SECRET }}
+      RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+      D1_DATABASE_ID: ${{ inputs.d1_database_id }}
+      MAIL_FROM_INPUT: ${{ inputs.mail_from }}
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: \${{ github.ref }}
+          ref: ${{ github.ref }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
