@@ -8,7 +8,7 @@
   "scripts": {
     "start": "electron .",
     "dist:win": "electron-builder --win nsis portable",
-    "check": "node --check main.cjs && node --check preload.cjs && node --check license-server/src/index.js",
+    "check": "node --check main.cjs && node --check preload.cjs && node --check license-server/src/index.js && node --check license-server/public/admin.js",
     "release:win": "electron-builder --win nsis --x64 --publish never"
   },
   "devDependencies": {
