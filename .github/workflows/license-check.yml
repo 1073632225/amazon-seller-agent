@@ -21,6 +21,7 @@ jobs:
           node --check main.cjs
           node --check preload.cjs
           node --check license-server/src/index.js
+          node --check license-server/worker/index.js
           node --check license-server/public/admin.js
       - name: Install desktop dependencies
         run: npm install
@@ -28,7 +29,9 @@ jobs:
         run: npm run check
       - name: Install license API dependencies
         working-directory: license-server
-        run: npm install
+        run: |
+          npm install
+          npm run check
 
   windows-package:
     needs: syntax-check
