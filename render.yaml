@@ -11,7 +11,7 @@ services:
     runtime: node
     plan: starter
     region: oregon
-    branch: main
+    branch: feature/commercial-licensing-v2.3.0
     rootDir: license-server
     buildCommand: npm install
     startCommand: npm start
