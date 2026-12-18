@@ -127,9 +127,9 @@ function saveAIConfig(input) {
   return getAIConfig();
 }
 function aiChatEndpoint(baseUrl, provider) {
-  const base = String(baseUrl || '').replace(/\\/+$/, '');
+  const base = String(baseUrl || '').replace(/\/+$/, '');
   if (provider === 'ollama') return base + '/v1/chat/completions';
-  return /\\/chat\\/completions$/i.test(base) ? base : base + '/chat/completions';
+  return /\/chat\/completions$/i.test(base) ? base : base + '/chat/completions';
 }
 async function requestAI(userText, contextText, history) {
   const config = getAIConfig();
