@@ -112,7 +112,7 @@ function saveAIConfig(input) {
   } else if (String(value.apiKey || '').trim()) {
     if (!safeStorage.isEncryptionAvailable()) throw new Error('本机加密服务不可用，无法安全保存 API Key。');
     next.encryptedApiKey = safeStorage.encryptString(String(value.apiKey).trim()).toString('base64');
-  } else if (previous.encryptedApiKey) {
+  } else if (provider !== 'ollama' && previous.encryptedApiKey) {
     next.encryptedApiKey = previous.encryptedApiKey;
   }
   fs.mkdirSync(app.getPath('userData'), { recursive: true });
