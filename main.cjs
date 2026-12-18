@@ -71,6 +71,7 @@ const AI_PROVIDERS = {
   deepseek: { name: 'DeepSeek', baseUrl: 'https://api.deepseek.com', defaultModel: 'deepseek-chat', free: false },
   qwen: { name: '阿里云百炼 / 通义千问', baseUrl: 'https://dashscope.aliyuncs.com/compatible-mode/v1', defaultModel: 'qwen-plus', free: false },
   siliconflow: { name: '硅基流动（免费模型优先）', baseUrl: 'https://api.siliconflow.cn/v1', defaultModel: 'THUDM/GLM-Z1-9B-0414', free: true },
+  ollama: { name: 'Ollama 本地免费 AI', baseUrl: 'http://127.0.0.1:11434', defaultModel: 'qwen2.5:3b', free: true },
   custom: { name: '自定义 OpenAI 兼容接口', baseUrl: 'https://', defaultModel: '', free: false }
 };
 function aiConfigPath() { return path.join(app.getPath('userData'), 'ai-provider.json'); }
@@ -104,7 +105,11 @@ function saveAIConfig(input) {
   const model = String(value.model || meta.defaultModel).trim();
   const baseUrl = String(value.baseUrl || meta.baseUrl).trim().replace(/\/+$/, '');
   if (!model || model.length > 180) throw new Error('请填写有效的模型名称。');
-  if (!/^https:\/\/[^\s]+$/i.test(baseUrl)) throw new Error('API 地址必须使用 HTTPS。');
+  if (provider === 'ollama') {
+    let localUrl;
+    try { localUrl = new URL(baseUrl); } catch (_) { throw new Error('Ollama 地址格式不正确。'); }
+    if (localUrl.protocol !== 'http:' || !['127.0.0.1', 'localhost', '[::1]'].includes(localUrl.hostname)) throw new Error('Ollama 仅允许连接本机地址（127.0.0.1）。');
+  } else if (!/^https:\/\/[^\s]+$/i.test(baseUrl)) throw new Error('云端 API 地址必须使用 HTTPS。');
   const previous = readAIConfigRaw();
   const next = { provider, model, baseUrl, updatedAt: new Date().toISOString() };
   if (value.clearApiKey === true) {
@@ -127,8 +132,9 @@ function aiChatEndpoint(baseUrl) {
 }
 async function requestAI(userText, contextText, history) {
   const config = getAIConfig();
-  const apiKey = getAIKey();
-  if (!apiKey) throw new Error('请先填写 API Key 并保存。');
+  const isOllama = config.provider === 'ollama';
+  const apiKey = isOllama ? '' : getAIKey();
+  if (!isOllama && !apiKey) throw new Error('请先填写 API Key 并保存。');
   if (!String(userText || '').trim()) throw new Error('请输入要咨询的内容。');
   const system = '你是亚马逊跨境电商运营助手。请用简体中文回答，结构清晰、可执行；涉及平台政策、费用、销量或法规时，明确说明需要以最新官方信息核实，不要编造数据。若用户提供商品信息，围绕选品、Listing、利润、合规和运营给出建议。';
   const userContent = (contextText ? '【用户提供的商品/业务背景】\n' + String(contextText).slice(0, 10000) + '\n\n' : '') + String(userText).slice(0, 12000);
@@ -137,7 +143,7 @@ async function requestAI(userText, contextText, history) {
   try {
     response = await fetch(aiChatEndpoint(config.baseUrl), {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiKey },
+      headers: isOllama ? { 'Content-Type': 'application/json' } : { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiKey },
       body: JSON.stringify({ model: config.model, messages: [{ role: 'system', content: system }, ...priorMessages, { role: 'user', content: userContent }], temperature: 0.4, max_tokens: 1800 }),
       signal: AbortSignal.timeout(60000)
     });
