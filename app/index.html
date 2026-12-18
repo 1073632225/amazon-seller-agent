@@ -1012,6 +1012,13 @@ window.addEventListener('hashchange',go);
 /* ================= 视图 ================= */
 var VIEWS={};
 VIEWS.ai=aiAssistantHtml;
+document.addEventListener('change',function(e){
+  if(!e.target||e.target.id!=='aiProvider')return;
+  var defaults={glm:{model:'glm-4.7-flash',url:'https://open.bigmodel.cn/api/paas/v4'},deepseek:{model:'deepseek-chat',url:'https://api.deepseek.com'},qwen:{model:'qwen-plus',url:'https://dashscope.aliyuncs.com/compatible-mode/v1'},siliconflow:{model:'Qwen/Qwen2.5-7B-Instruct',url:'https://api.siliconflow.cn/v1'},custom:{model:'',url:'https://'}};
+  var d=defaults[e.target.value]||defaults.custom;
+  var model=document.getElementById('aiModel'),url=document.getElementById('aiBaseUrl');
+  if(model)model.value=d.model;if(url)url.value=d.url;
+});
 
 
 /* ================= 多模型 AI 助手 ================= */
@@ -2442,6 +2449,26 @@ function saveSettingsFromForm(){
 document.addEventListener('click',function(e){
   var el=e.target.closest('[data-act]');if(!el)return;
   var act=el.dataset.act,id=el.dataset.id;
+  if(act==='ai-save'){saveAIConfigFromForm(false).then(function(c){toast(c.hasApiKey?'AI 配置已保存':'配置已保存，请填写 API Key');}).catch(function(err){toast(err.message||'保存失败');});return;}
+  if(act==='ai-clear-key'){if(!confirm('确认清除本机保存的 AI API Key？'))return;saveAIConfigFromForm(true).then(function(){toast('已清除本机保存的 API Key');refreshAIConfig();}).catch(function(err){toast(err.message||'清除失败');});return;}
+  if(act==='ai-test'){
+    var status=document.getElementById('aiConfigStatus');if(status)status.textContent='正在保存配置并测试连接…';
+    saveAIConfigFromForm(false).then(function(){return window.deviceAPI.testAIConnection();}).then(function(result){if(status)status.textContent='连接成功：'+(result.reply||'模型已响应');toast('AI 模型连接成功');}).catch(function(err){if(status)status.textContent='连接失败：'+(err.message||'请检查配置');toast('模型连接失败');});return;
+  }
+  if(act==='ai-send'){
+    var prompt=(document.getElementById('aiPrompt')||{}).value||'';if(!prompt.trim()){toast('请先输入问题');return;}
+    var context='';var productId=(document.getElementById('aiProductContext')||{}).value||'';
+    if(productId){var ap=find(productId);if(ap)context=JSON.stringify({titleCn:ap.titleCn,titleEn:ap.titleEn,category:ap.category,site:ap.site,cost:ap.cost,priceUsd:ap.priceUsd,weight:ap.weight,asin:ap.asin,brand:ap.brand,bullets:ap.bullets,backendTerms:ap.backendTerms,reviewText:ap.reviewText,stock:ap.stock},null,2);}
+    saveAIConfigFromForm(false).then(function(){
+      aiAssistantState.busy=true;aiAssistantState.history.push({role:'user',content:prompt.trim()});go();
+      var chatStatus=document.getElementById('aiChatStatus');if(chatStatus)chatStatus.textContent='正在请求模型…';
+      return window.deviceAPI.chatWithAI({message:prompt.trim(),context:context});
+    }).then(function(result){aiAssistantState.history.push({role:'assistant',content:result.reply||'模型没有返回内容。'});})
+    .catch(function(err){aiAssistantState.history.push({role:'assistant',content:'请求失败：'+(err.message||'未知错误')});})
+    .then(function(){aiAssistantState.busy=false;go();var box=document.getElementById('aiHistory');if(box)box.scrollTop=box.scrollHeight;});
+    return;
+  }
+  if(act==='ai-clear-chat'){aiAssistantState.history=[];go();return;}
   if(act==='updates-check'){
     if(!window.deviceAPI||!window.deviceAPI.checkForUpdates){toast('当前版本不支持手动检查更新');return;}
     updateCenterState.status='checking';updateCenterState.message='正在连接官方更新服务器…';updateCenterRender();
