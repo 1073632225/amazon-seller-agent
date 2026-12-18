@@ -44,3 +44,10 @@ jobs:
         run: |
           if (-not (Test-Path "dist/amazon-seller-agent-v2.4.0-x64.exe")) { throw "Windows installer was not generated" }
           Get-Item "dist/amazon-seller-agent-v2.4.0-x64.exe" | Select-Object Name,Length
+      - name: Upload Windows installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: amazon-seller-agent-v2.4.0-windows
+          path: dist/amazon-seller-agent-v2.4.0-x64.exe
+          if-no-files-found: error
+          retention-days: 14
