@@ -1050,7 +1050,7 @@ function moduleAISuggestion(route){
 }
 function moduleAIHtml(route){
   if(route==='ai'||route==='updates')return '';
-  var reply=moduleAIState.reply?'<div class="panel panel-pad" style="margin-top:10px;background:rgba(30,150,120,.08);white-space:pre-wrap"><b>AI 分析结果</b><div style="margin-top:8px">'+esc(moduleAIState.reply)+'</div></div>':'';
+  var reply=moduleAIState.reply&&moduleAIState.lastRoute===route?'<div class="panel panel-pad" style="margin-top:10px;background:rgba(30,150,120,.08);white-space:pre-wrap"><b>AI 分析结果</b><div style="margin-top:8px">'+esc(moduleAIState.reply)+'</div></div>':'';
   return '<section class="panel panel-pad ai-glow" style="margin-top:16px;border:1px solid var(--line)">'+
     '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><div style="flex:1;min-width:220px"><h3 style="margin:0 0 4px;font-size:16px">✨ AI 辅助 · '+esc(ROUTES[route]||'当前页面')+'</h3><div class="t-src">AI 将结合当前页面可见数据和商品资料进行分析；建议仅供参考，不会自动修改你的商品数据或计算结果。</div></div><span class="tag-soft">当前模块上下文</span></div>'+
     '<textarea id="moduleAIPrompt" rows="2" style="width:100%;margin-top:12px" placeholder="'+esc(moduleAISuggestion(route))+'"></textarea>'+
@@ -2492,14 +2492,15 @@ function saveSettingsFromForm(){
 document.addEventListener('click',function(e){
   var el=e.target.closest('[data-act]');if(!el)return;
   var act=el.dataset.act,id=el.dataset.id;
-  if(act==='module-ai-clear'){moduleAIState.reply='';moduleAIState.history=[];go();return;}
+  if(act==='module-ai-clear'){moduleAIState.reply='';moduleAIState.history=[];moduleAIState.lastRoute='';go();return;}
   if(act==='module-ai-send'){
     if(moduleAIState.busy)return;
     var route=currentRoute(),prompt=(document.getElementById('moduleAIPrompt')||{}).value||'';
     if(!prompt.trim())prompt=moduleAISuggestion(route);
     if(!window.deviceAPI||!window.deviceAPI.chatWithAI){toast('请使用 Windows 桌面安装版并先配置 AI 模型');return;}
+    var context=buildModuleAIContext(route),history=moduleAIState.history.slice(-8);
     moduleAIState.busy=true;moduleAIState.lastRoute=route;go();
-    window.deviceAPI.chatWithAI({message:prompt,context:buildModuleAIContext(route),history:moduleAIState.history.slice(-8)})
+    window.deviceAPI.chatWithAI({message:prompt,context:context,history:history})
       .then(function(result){
         var answer=result.reply||'模型没有返回内容。';
         moduleAIState.history.push({role:'user',content:prompt},{role:'assistant',content:answer});
