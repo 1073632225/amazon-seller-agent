@@ -1022,7 +1022,7 @@ document.addEventListener('change',function(e){
 
 
 /* ================= 多模型 AI 助手 ================= */
-var aiAssistantState={provider:'siliconflow',model:'THUDM/GLM-Z1-9B-0414',baseUrl:'https://api.siliconflow.cn/v1',hasApiKey:false,providers:[],history:[],busy:false};
+var aiAssistantState={provider:'ollama',model:'qwen2.5:3b',baseUrl:'http://127.0.0.1:11434',hasApiKey:false,providers:[],history:[],busy:false};
 
 var moduleAIState={busy:false,reply:'',history:[],lastRoute:''};
 function moduleAISuggestion(route){
@@ -1072,18 +1072,20 @@ function aiAssistantHtml(){
     ['glm','智谱 GLM · 手动填写当前模型ID'],
     ['deepseek','DeepSeek · 付费模型'],
     ['qwen','阿里云百炼 / 通义千问'],
-    ['siliconflow','硅基流动 · 免费模型优先'],
-    ['custom','自定义 OpenAI 兼容接口']
+    ['siliconflow','硅基流动 · 云端模型'],
+    ['custom','自定义 OpenAI 兼容接口'],
+    ['ollama','本地免费 AI · Ollama（无需 API Key）']
   ].map(function(x){return '<option value="'+x[0]+'"'+(aiAssistantState.provider===x[0]?' selected':'')+'>'+x[1]+'</option>';}).join('');
   var products='<option value="">不附带商品背景</option>'+S.products.map(function(p){return '<option value="'+esc(p.id)+'">'+esc(p.titleEn||p.titleCn||'未命名商品')+'</option>';}).join('');
   var history=aiAssistantState.history.map(function(m){return '<div class="panel panel-pad" style="margin:8px 0;background:'+(m.role==='user'?'rgba(25,100,130,.16)':'rgba(30,150,120,.10)')+'"><b>'+(m.role==='user'?'你':'AI 助手')+'</b><div style="white-space:pre-wrap;margin-top:6px">'+esc(m.content)+'</div></div>';}).join('');
-  return '<div class="panel panel-pad ai-glow" style="margin-bottom:14px"><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><div style="flex:1"><h3 style="margin:0 0 5px;font-size:17px">多模型 AI 助手</h3><div class="t-src">免费模型优先，也可切换 DeepSeek、通义千问、硅基流动或自定义接口。API Key 仅保存在本机加密文件中。</div></div><span class="badge b-g">本机加密保存</span></div></div>'+
-  '<div class="panel panel-pad" style="margin-bottom:14px"><h3 style="margin:0 0 6px">① 模型连接设置</h3><p class="t-src" style="margin:0 0 14px">默认推荐硅基流动免费模型 THUDM/GLM-Z1-9B-0414；免费模型需按平台要求完成实名认证，并受速率限制。其他平台的模型价格和额度以服务商控制台为准。</p>'+
+  return '<div class="panel panel-pad ai-glow" style="margin-bottom:14px"><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><div style="flex:1"><h3 style="margin:0 0 5px;font-size:17px">多模型 AI 助手</h3><div class="t-src">默认使用本地免费 AI，无需 API Key；也可切换云端模型。云端 API Key 仅保存在本机加密文件中。</div></div><span class="badge b-g">本机加密保存</span></div></div>'+
+  '<div class="panel panel-pad" style="margin-bottom:14px"><h3 style="margin:0 0 6px">① 模型连接设置</h3><p class="t-src" style="margin:0 0 14px">本地模式使用 Ollama 在本机运行模型，不向第三方发送商品资料，也不需要 API Key。首次使用需安装 Ollama 并下载模型；云端模型费用以服务商为准。</p>'+
   '<div class="form-grid">'+
   '<div><label class="fld">AI 服务商</label><select class="input" id="aiProvider">'+providerOptions+'</select></div>'+
   '<div><label class="fld">模型名称</label><input class="input" id="aiModel" value="'+esc(aiAssistantState.model)+'" placeholder="例如 glm-4.7-flash"></div>'+
-  '<div style="grid-column:1/-1"><label class="fld">API 地址（HTTPS）</label><input class="input" id="aiBaseUrl" value="'+esc(aiAssistantState.baseUrl)+'" placeholder="https://api.example.com/v1"></div>'+
-  '<div style="grid-column:1/-1"><label class="fld">API Key</label><input class="input" id="aiApiKey" type="password" autocomplete="off" placeholder="'+(aiAssistantState.hasApiKey?'已保存密钥；留空则继续使用原密钥':'粘贴服务商提供的 API Key')+'"><div class="t-src" style="margin-top:5px">'+(aiAssistantState.hasApiKey?'已保存本机加密密钥。':'尚未保存 API Key。')+' 不要把 API Key 发给开发者或其他买家。</div></div>'+
+  '<div style="grid-column:1/-1"><label class="fld">服务地址</label><input class="input" id="aiBaseUrl" value="'+esc(aiAssistantState.baseUrl)+'" placeholder="云端 HTTPS 地址 / 本地 Ollama 地址"></div>'+
+  '<div id="aiCloudApiFields" style="grid-column:1/-1"><label class="fld">API Key（仅云端模式需要）</label><input class="input" id="aiApiKey" type="password" autocomplete="off" placeholder="'+(aiAssistantState.hasApiKey?'已保存密钥；留空则继续使用原密钥':'粘贴服务商提供的 API Key')+'"><div class="t-src" style="margin-top:5px">'+(aiAssistantState.hasApiKey?'已保存本机加密密钥。':'尚未保存 API Key。')+' 不要把 API Key 发给开发者或其他买家。</div></div>'+
+  '<div id="aiOllamaHelp" style="grid-column:1/-1;padding:12px;border:1px solid var(--line);border-radius:12px;background:rgba(25,100,130,.08)"><b>本地免费模式设置</b><div class="t-src" style="margin:6px 0">① 安装 Ollama；② 在 Windows 终端运行下面命令下载模型（首次约需数 GB，耗时取决于网速）；③ 保持 Ollama 在后台运行后测试连接。</div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><code>ollama run qwen2.5:3b</code><button class="btn" data-act="ai-copy-ollama-command">复制安装命令</button><button class="btn" data-act="ai-open-ollama">打开 Ollama 下载页</button></div><div class="t-src" style="margin-top:6px">本地地址：http://127.0.0.1:11434 · 不需要 API Key · 模型文件保存在本机。</div></div>'+
   '</div><div class="toolbar" style="margin-top:14px"><button class="btn primary" data-act="ai-save">保存配置</button><button class="btn" data-act="ai-test">测试模型连接</button><button class="btn danger" data-act="ai-clear-key">清除已保存 Key</button><span id="aiConfigStatus" class="t-src">配置保存在当前 Windows 用户账户中</span></div></div>'+
   '<div class="panel panel-pad"><h3 style="margin:0 0 6px">② 亚马逊运营 AI 助手</h3><p class="t-src" style="margin:0 0 12px">可咨询选品判断、Listing 英文优化、评论归纳、广告诊断和运营方案。AI 建议不替代亚马逊官方政策、实际费用和专业合规核验。</p>'+
   '<div id="aiHistory" style="max-height:420px;overflow:auto;margin-bottom:12px">'+(history||'<div class="empty" style="padding:20px;text-align:center">连接模型后，可以在这里开始提问。</div>')+'</div>'+
@@ -1094,12 +1096,19 @@ function aiAssistantHtml(){
 function refreshAIConfig(){
   if(!window.deviceAPI||!window.deviceAPI.getAIConfig)return;
   window.deviceAPI.getAIConfig().then(function(c){
-    aiAssistantState.provider=c.provider||'siliconflow';aiAssistantState.model=c.model||'THUDM/GLM-Z1-9B-0414';aiAssistantState.baseUrl=c.baseUrl||'https://api.siliconflow.cn/v1';aiAssistantState.hasApiKey=!!c.hasApiKey;aiAssistantState.providers=c.providers||[];
+    aiAssistantState.provider=c.provider||'ollama';aiAssistantState.model=c.model||'qwen2.5:3b';aiAssistantState.baseUrl=c.baseUrl||'http://127.0.0.1:11434';aiAssistantState.hasApiKey=!!c.hasApiKey;aiAssistantState.providers=c.providers||[];
     var p=document.getElementById('aiProvider'),m=document.getElementById('aiModel'),u=document.getElementById('aiBaseUrl'),k=document.getElementById('aiApiKey');
     if(p)p.value=aiAssistantState.provider;if(m)m.value=aiAssistantState.model;if(u)u.value=aiAssistantState.baseUrl;
     if(k)k.placeholder=aiAssistantState.hasApiKey?'已保存密钥；留空则继续使用原密钥':'粘贴服务商提供的 API Key';
-    var s=document.getElementById('aiConfigStatus');if(s)s.textContent=aiAssistantState.hasApiKey?'已保存本机加密密钥':'尚未保存 API Key';
+    syncAIProviderFields();var s=document.getElementById('aiConfigStatus');if(s)s.textContent=aiAssistantState.provider==='ollama'?'本地免费模式：无需 API Key':(aiAssistantState.hasApiKey?'已保存本机加密密钥':'尚未保存 API Key');
   }).catch(function(e){var s=document.getElementById('aiConfigStatus');if(s)s.textContent='读取配置失败：'+(e.message||'未知错误');});
+}
+function syncAIProviderFields(){
+  var local=(document.getElementById('aiProvider')||{}).value==='ollama';
+  var cloud=document.getElementById('aiCloudApiFields'),help=document.getElementById('aiOllamaHelp'),url=document.getElementById('aiBaseUrl');
+  if(cloud)cloud.style.display=local?'none':'block';if(help)help.style.display=local?'block':'none';
+  if(url&&local)url.value='http://127.0.0.1:11434';
+  if(url&&!local&&url.value==='http://127.0.0.1:11434')url.value='';
 }
 function collectAIConfig(clearKey){
   return {provider:(document.getElementById('aiProvider')||{}).value||'siliconflow',model:(document.getElementById('aiModel')||{}).value||'',baseUrl:(document.getElementById('aiBaseUrl')||{}).value||'',apiKey:(document.getElementById('aiApiKey')||{}).value||'',clearApiKey:!!clearKey};
@@ -1109,7 +1118,7 @@ function saveAIConfigFromForm(clearKey){
   return window.deviceAPI.saveAIConfig(collectAIConfig(clearKey)).then(function(c){
     aiAssistantState.provider=c.provider;aiAssistantState.model=c.model;aiAssistantState.baseUrl=c.baseUrl;aiAssistantState.hasApiKey=!!c.hasApiKey;
     var k=document.getElementById('aiApiKey');if(k)k.value='';
-    var s=document.getElementById('aiConfigStatus');if(s)s.textContent=c.hasApiKey?'配置已保存，API Key 已加密保存在本机':'配置已保存，请填写 API Key';
+    syncAIProviderFields();var s=document.getElementById('aiConfigStatus');if(s)s.textContent=c.provider==='ollama'?'本地免费模式配置已保存，无需 API Key':(c.hasApiKey?'配置已保存，API Key 已加密保存在本机':'配置已保存，请填写 API Key');
     return c;
   });
 }
@@ -2489,6 +2498,7 @@ function saveSettingsFromForm(){
 }
 
 /* ================= 事件 ================= */
+document.addEventListener('change',function(e){if(e.target&&e.target.id==='aiProvider'){var id=e.target.value;var model=document.getElementById('aiModel'),url=document.getElementById('aiBaseUrl');if(id==='ollama'){if(model)model.value='qwen2.5:3b';if(url)url.value='http://127.0.0.1:11434';}else if(url&&url.value==='http://127.0.0.1:11434'){var defaults={siliconflow:'https://api.siliconflow.cn/v1',deepseek:'https://api.deepseek.com',qwen:'https://dashscope.aliyuncs.com/compatible-mode/v1',glm:'https://open.bigmodel.cn/api/paas/v4',custom:'https://'};url.value=defaults[id]||'https://';}syncAIProviderFields();}});
 document.addEventListener('click',function(e){
   var el=e.target.closest('[data-act]');if(!el)return;
   var act=el.dataset.act,id=el.dataset.id;
@@ -2509,7 +2519,9 @@ document.addEventListener('click',function(e){
       .then(function(){moduleAIState.busy=false;go();});
     return;
   }
-  if(act==='ai-save'){saveAIConfigFromForm(false).then(function(c){toast(c.hasApiKey?'AI 配置已保存':'配置已保存，请填写 API Key');}).catch(function(err){toast(err.message||'保存失败');});return;}
+  if(act==='ai-open-ollama'){window.deviceAPI.openOllamaDownload().catch(function(err){toast(err.message||'无法打开下载页面');});return;}
+  if(act==='ai-copy-ollama-command'){window.deviceAPI.copyText('ollama run qwen2.5:3b').then(function(){toast('命令已复制，请粘贴到 Windows 终端运行');}).catch(function(){toast('复制失败');});return;}
+  if(act==='ai-save'){saveAIConfigFromForm(false).then(function(c){toast(c.provider==='ollama'?'本地 AI 配置已保存':(c.hasApiKey?'AI 配置已保存':'配置已保存，请填写 API Key'));}).catch(function(err){toast(err.message||'保存失败');});return;}
   if(act==='ai-clear-key'){if(!confirm('确认清除本机保存的 AI API Key？'))return;saveAIConfigFromForm(true).then(function(){toast('已清除本机保存的 API Key');refreshAIConfig();}).catch(function(err){toast(err.message||'清除失败');});return;}
   if(act==='ai-test'){
     var status=document.getElementById('aiConfigStatus');if(status)status.textContent='正在保存配置并测试连接…';
