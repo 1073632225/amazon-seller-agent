@@ -125,19 +125,20 @@ function aiChatEndpoint(baseUrl) {
   const base = String(baseUrl || '').replace(/\/+$/, '');
   return /\/chat\/completions$/i.test(base) ? base : base + '/chat/completions';
 }
-async function requestAI(userText, contextText) {
+async function requestAI(userText, contextText, history) {
   const config = getAIConfig();
   const apiKey = getAIKey();
   if (!apiKey) throw new Error('请先填写 API Key 并保存。');
   if (!String(userText || '').trim()) throw new Error('请输入要咨询的内容。');
   const system = '你是亚马逊跨境电商运营助手。请用简体中文回答，结构清晰、可执行；涉及平台政策、费用、销量或法规时，明确说明需要以最新官方信息核实，不要编造数据。若用户提供商品信息，围绕选品、Listing、利润、合规和运营给出建议。';
   const userContent = (contextText ? '【用户提供的商品/业务背景】\n' + String(contextText).slice(0, 10000) + '\n\n' : '') + String(userText).slice(0, 12000);
+  const priorMessages = Array.isArray(history) ? history.slice(-10).filter((item) => item && ['user', 'assistant'].includes(item.role) && typeof item.content === 'string').map((item) => ({ role: item.role, content: item.content.slice(0, 6000) })) : [];
   let response;
   try {
     response = await fetch(aiChatEndpoint(config.baseUrl), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiKey },
-      body: JSON.stringify({ model: config.model, messages: [{ role: 'system', content: system }, { role: 'user', content: userContent }], temperature: 0.4, max_tokens: 1800 }),
+      body: JSON.stringify({ model: config.model, messages: [{ role: 'system', content: system }, ...priorMessages, { role: 'user', content: userContent }], temperature: 0.4, max_tokens: 1800 }),
       signal: AbortSignal.timeout(60000)
     });
   } catch (error) {
@@ -160,7 +161,7 @@ ipcMain.handle('ai:save-config', (_event, value) => saveAIConfig(value));
 ipcMain.handle('ai:test', async () => ({ ok: true, reply: await requestAI('请只回复：连接成功。') }));
 ipcMain.handle('ai:chat', async (_event, value) => {
   const input = value && typeof value === 'object' ? value : {};
-  return { reply: await requestAI(input.message, input.context || '') };
+  return { reply: await requestAI(input.message, input.context || '', input.history || []) };
 });
 
 ipcMain.handle('updates:get-info', () => ({ currentVersion: app.getVersion(), platform: process.platform, supported: app.isPackaged && process.platform === 'win32' }));

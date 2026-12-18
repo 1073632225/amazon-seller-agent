@@ -2462,7 +2462,7 @@ document.addEventListener('click',function(e){
     saveAIConfigFromForm(false).then(function(){
       aiAssistantState.busy=true;aiAssistantState.history.push({role:'user',content:prompt.trim()});go();
       var chatStatus=document.getElementById('aiChatStatus');if(chatStatus)chatStatus.textContent='正在请求模型…';
-      return window.deviceAPI.chatWithAI({message:prompt.trim(),context:context});
+      return window.deviceAPI.chatWithAI({message:prompt.trim(),context:context,history:aiAssistantState.history.slice(0,-1).slice(-10)});
     }).then(function(result){aiAssistantState.history.push({role:'assistant',content:result.reply||'模型没有返回内容。'});})
     .catch(function(err){aiAssistantState.history.push({role:'assistant',content:'请求失败：'+(err.message||'未知错误')});})
     .then(function(){aiAssistantState.busy=false;go();var box=document.getElementById('aiHistory');if(box)box.scrollTop=box.scrollHeight;});
