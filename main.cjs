@@ -109,7 +109,7 @@ function saveAIConfig(input) {
   const next = { provider, model, baseUrl, updatedAt: new Date().toISOString() };
   if (value.clearApiKey === true) {
     // omit encrypted key
-  } else if (String(value.apiKey || '').trim()) {
+  } else if (provider !== 'ollama' && String(value.apiKey || '').trim()) {
     if (!safeStorage.isEncryptionAvailable()) throw new Error('本机加密服务不可用，无法安全保存 API Key。');
     next.encryptedApiKey = safeStorage.encryptString(String(value.apiKey).trim()).toString('base64');
   } else if (provider !== 'ollama' && previous.encryptedApiKey) {
