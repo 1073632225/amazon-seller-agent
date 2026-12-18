@@ -145,8 +145,8 @@ async function requestAI(userText, contextText, history) {
     response = await fetch(aiChatEndpoint(config.baseUrl, config.provider), {
       method: 'POST',
       headers: isOllama ? { 'Content-Type': 'application/json' } : { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiKey },
-      body: JSON.stringify({ model: config.model, messages: [{ role: 'system', content: system }, ...priorMessages, { role: 'user', content: userContent }], temperature: 0.4, max_tokens: 1800 }),
-      signal: AbortSignal.timeout(60000)
+      body: JSON.stringify({ model: config.model, messages: [{ role: 'system', content: system }, ...priorMessages, { role: 'user', content: userContent }], temperature: 0.4, max_tokens: isOllama ? 1200 : 1800 }),
+      signal: AbortSignal.timeout(isOllama ? 180000 : 60000)
     });
   } catch (error) {
     if (error && error.name === 'TimeoutError') throw new Error('模型请求超时，请检查网络或稍后重试。');
