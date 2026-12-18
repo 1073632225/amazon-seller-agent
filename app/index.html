@@ -1014,7 +1014,7 @@ var VIEWS={};
 VIEWS.ai=aiAssistantHtml;
 document.addEventListener('change',function(e){
   if(!e.target||e.target.id!=='aiProvider')return;
-  var defaults={glm:{model:'glm-4.7-flash',url:'https://open.bigmodel.cn/api/paas/v4'},deepseek:{model:'deepseek-chat',url:'https://api.deepseek.com'},qwen:{model:'qwen-plus',url:'https://dashscope.aliyuncs.com/compatible-mode/v1'},siliconflow:{model:'Qwen/Qwen2.5-7B-Instruct',url:'https://api.siliconflow.cn/v1'},custom:{model:'',url:'https://'}};
+  var defaults={glm:{model:'',url:'https://open.bigmodel.cn/api/paas/v4'},deepseek:{model:'deepseek-chat',url:'https://api.deepseek.com'},qwen:{model:'qwen-plus',url:'https://dashscope.aliyuncs.com/compatible-mode/v1'},siliconflow:{model:'THUDM/GLM-Z1-9B-0414',url:'https://api.siliconflow.cn/v1'},custom:{model:'',url:'https://'}};
   var d=defaults[e.target.value]||defaults.custom;
   var model=document.getElementById('aiModel'),url=document.getElementById('aiBaseUrl');
   if(model)model.value=d.model;if(url)url.value=d.url;
@@ -1022,20 +1022,20 @@ document.addEventListener('change',function(e){
 
 
 /* ================= 多模型 AI 助手 ================= */
-var aiAssistantState={provider:'glm',model:'glm-4.7-flash',baseUrl:'https://open.bigmodel.cn/api/paas/v4',hasApiKey:false,providers:[],history:[],busy:false};
+var aiAssistantState={provider:'siliconflow',model:'THUDM/GLM-Z1-9B-0414',baseUrl:'https://api.siliconflow.cn/v1',hasApiKey:false,providers:[],history:[],busy:false};
 function aiAssistantHtml(){
   setTimeout(refreshAIConfig,0);
   var providerOptions=[
-    ['glm','智谱 GLM · 免费模型优先'],
+    ['glm','智谱 GLM · 手动填写当前模型ID'],
     ['deepseek','DeepSeek · 付费模型'],
     ['qwen','阿里云百炼 / 通义千问'],
-    ['siliconflow','硅基流动 · 多模型'],
+    ['siliconflow','硅基流动 · 免费模型优先'],
     ['custom','自定义 OpenAI 兼容接口']
   ].map(function(x){return '<option value="'+x[0]+'"'+(aiAssistantState.provider===x[0]?' selected':'')+'>'+x[1]+'</option>';}).join('');
   var products='<option value="">不附带商品背景</option>'+S.products.map(function(p){return '<option value="'+esc(p.id)+'">'+esc(p.titleEn||p.titleCn||'未命名商品')+'</option>';}).join('');
   var history=aiAssistantState.history.map(function(m){return '<div class="panel panel-pad" style="margin:8px 0;background:'+(m.role==='user'?'rgba(25,100,130,.16)':'rgba(30,150,120,.10)')+'"><b>'+(m.role==='user'?'你':'AI 助手')+'</b><div style="white-space:pre-wrap;margin-top:6px">'+esc(m.content)+'</div></div>';}).join('');
   return '<div class="panel panel-pad ai-glow" style="margin-bottom:14px"><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><div style="flex:1"><h3 style="margin:0 0 5px;font-size:17px">多模型 AI 助手</h3><div class="t-src">免费模型优先，也可切换 DeepSeek、通义千问、硅基流动或自定义接口。API Key 仅保存在本机加密文件中。</div></div><span class="badge b-g">本机加密保存</span></div></div>'+
-  '<div class="panel panel-pad" style="margin-bottom:14px"><h3 style="margin:0 0 6px">① 模型连接设置</h3><p class="t-src" style="margin:0 0 14px">推荐先尝试智谱 GLM-4.7-Flash；不同平台的免费额度、模型可用性和限流规则以服务商控制台为准。</p>'+
+  '<div class="panel panel-pad" style="margin-bottom:14px"><h3 style="margin:0 0 6px">① 模型连接设置</h3><p class="t-src" style="margin:0 0 14px">默认推荐硅基流动免费模型 THUDM/GLM-Z1-9B-0414；免费模型需按平台要求完成实名认证，并受速率限制。其他平台的模型价格和额度以服务商控制台为准。</p>'+
   '<div class="form-grid">'+
   '<div><label class="fld">AI 服务商</label><select class="input" id="aiProvider">'+providerOptions+'</select></div>'+
   '<div><label class="fld">模型名称</label><input class="input" id="aiModel" value="'+esc(aiAssistantState.model)+'" placeholder="例如 glm-4.7-flash"></div>'+
@@ -1051,7 +1051,7 @@ function aiAssistantHtml(){
 function refreshAIConfig(){
   if(!window.deviceAPI||!window.deviceAPI.getAIConfig)return;
   window.deviceAPI.getAIConfig().then(function(c){
-    aiAssistantState.provider=c.provider||'glm';aiAssistantState.model=c.model||'glm-4.7-flash';aiAssistantState.baseUrl=c.baseUrl||'https://open.bigmodel.cn/api/paas/v4';aiAssistantState.hasApiKey=!!c.hasApiKey;aiAssistantState.providers=c.providers||[];
+    aiAssistantState.provider=c.provider||'siliconflow';aiAssistantState.model=c.model||'THUDM/GLM-Z1-9B-0414';aiAssistantState.baseUrl=c.baseUrl||'https://api.siliconflow.cn/v1';aiAssistantState.hasApiKey=!!c.hasApiKey;aiAssistantState.providers=c.providers||[];
     var p=document.getElementById('aiProvider'),m=document.getElementById('aiModel'),u=document.getElementById('aiBaseUrl'),k=document.getElementById('aiApiKey');
     if(p)p.value=aiAssistantState.provider;if(m)m.value=aiAssistantState.model;if(u)u.value=aiAssistantState.baseUrl;
     if(k)k.placeholder=aiAssistantState.hasApiKey?'已保存密钥；留空则继续使用原密钥':'粘贴服务商提供的 API Key';
@@ -1059,7 +1059,7 @@ function refreshAIConfig(){
   }).catch(function(e){var s=document.getElementById('aiConfigStatus');if(s)s.textContent='读取配置失败：'+(e.message||'未知错误');});
 }
 function collectAIConfig(clearKey){
-  return {provider:(document.getElementById('aiProvider')||{}).value||'glm',model:(document.getElementById('aiModel')||{}).value||'',baseUrl:(document.getElementById('aiBaseUrl')||{}).value||'',apiKey:(document.getElementById('aiApiKey')||{}).value||'',clearApiKey:!!clearKey};
+  return {provider:(document.getElementById('aiProvider')||{}).value||'siliconflow',model:(document.getElementById('aiModel')||{}).value||'',baseUrl:(document.getElementById('aiBaseUrl')||{}).value||'',apiKey:(document.getElementById('aiApiKey')||{}).value||'',clearApiKey:!!clearKey};
 }
 function saveAIConfigFromForm(clearKey){
   if(!window.deviceAPI||!window.deviceAPI.saveAIConfig)return Promise.reject(new Error('请使用 Windows 桌面安装版。'));

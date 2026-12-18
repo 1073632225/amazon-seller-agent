@@ -67,10 +67,10 @@ ipcMain.handle('license:activate', (_event, value) => {
 
 // AI 模型配置与请求：API Key 仅保存在 Windows 本机加密文件中，不进入 localStorage。
 const AI_PROVIDERS = {
-  glm: { name: '智谱 GLM（免费模型优先）', baseUrl: 'https://open.bigmodel.cn/api/paas/v4', defaultModel: 'glm-4.7-flash', free: true },
+  glm: { name: '智谱 GLM（手动填写当前模型ID）', baseUrl: 'https://open.bigmodel.cn/api/paas/v4', defaultModel: '', free: false },
   deepseek: { name: 'DeepSeek', baseUrl: 'https://api.deepseek.com', defaultModel: 'deepseek-chat', free: false },
   qwen: { name: '阿里云百炼 / 通义千问', baseUrl: 'https://dashscope.aliyuncs.com/compatible-mode/v1', defaultModel: 'qwen-plus', free: false },
-  siliconflow: { name: '硅基流动（多模型）', baseUrl: 'https://api.siliconflow.cn/v1', defaultModel: 'Qwen/Qwen2.5-7B-Instruct', free: false },
+  siliconflow: { name: '硅基流动（免费模型优先）', baseUrl: 'https://api.siliconflow.cn/v1', defaultModel: 'THUDM/GLM-Z1-9B-0414', free: true },
   custom: { name: '自定义 OpenAI 兼容接口', baseUrl: 'https://', defaultModel: '', free: false }
 };
 function aiConfigPath() { return path.join(app.getPath('userData'), 'ai-provider.json'); }
@@ -79,7 +79,7 @@ function readAIConfigRaw() {
 }
 function getAIConfig() {
   const raw = readAIConfigRaw();
-  const provider = AI_PROVIDERS[raw.provider] ? raw.provider : 'glm';
+  const provider = AI_PROVIDERS[raw.provider] ? raw.provider : 'siliconflow';
   const meta = AI_PROVIDERS[provider];
   return {
     providers: Object.keys(AI_PROVIDERS).map((id) => ({ id, name: AI_PROVIDERS[id].name, baseUrl: AI_PROVIDERS[id].baseUrl, defaultModel: AI_PROVIDERS[id].defaultModel, free: AI_PROVIDERS[id].free })),
