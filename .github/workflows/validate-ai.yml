@@ -28,7 +28,15 @@ jobs:
       - name: Check renderer script syntax
         shell: pwsh
         run: |
-          node -e "const fs=require('fs'); const html=fs.readFileSync('app/index.html','utf8'); const scripts=[...html.matchAll(/<script[^>]*>([\\s\\S]*?)<\\/script>/gi)]; if(!scripts.length) throw new Error('No inline script found'); for(const s of scripts) new Function(s[1]); console.log('Renderer JavaScript syntax OK');"
+          @'
+          const fs = require("fs");
+          const html = fs.readFileSync("app/index.html", "utf8");
+          const scripts = [...html.matchAll(/<script[^>]*>([\\s\\S]*?)<\\/script>/gi)];
+          if (!scripts.length) throw new Error("No inline script found");
+          for (const script of scripts) new Function(script[1]);
+          console.log("Renderer JavaScript syntax OK");
+          '@ | Set-Content -Encoding utf8 check-renderer.cjs
+          node check-renderer.cjs
       - name: Build Windows installer without publishing
         run: npm run release:win
       - name: Verify installer artifact
