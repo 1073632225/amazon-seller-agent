@@ -141,7 +141,7 @@ async function requestAI(userText, contextText, history) {
   const priorMessages = Array.isArray(history) ? history.slice(-10).filter((item) => item && ['user', 'assistant'].includes(item.role) && typeof item.content === 'string').map((item) => ({ role: item.role, content: item.content.slice(0, 6000) })) : [];
   let response;
   try {
-    response = await fetch(aiChatEndpoint(config.baseUrl), {
+    response = await fetch(aiChatEndpoint(config.baseUrl, config.provider), {
       method: 'POST',
       headers: isOllama ? { 'Content-Type': 'application/json' } : { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiKey },
       body: JSON.stringify({ model: config.model, messages: [{ role: 'system', content: system }, ...priorMessages, { role: 'user', content: userContent }], temperature: 0.4, max_tokens: 1800 }),
