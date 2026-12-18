@@ -31,7 +31,7 @@ jobs:
           @'
           const fs = require("fs");
           const html = fs.readFileSync("app/index.html", "utf8");
-          const scripts = [...html.matchAll(/<script[^>]*>([\\s\\S]*?)<\\/script>/gi)];
+          const scripts = [...html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/gi)];
           if (!scripts.length) throw new Error("No inline script found");
           for (const script of scripts) new Function(script[1]);
           console.log("Renderer JavaScript syntax OK");
