@@ -527,6 +527,7 @@ button:focus-visible,a:focus-visible,.input:focus-visible{outline:3px solid rgba
     <nav class="nav" id="nav">
       <div class="nav-group">总览</div>
       <a href="#/dashboard" data-route="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>工作台</a>
+      <a href="#/ai" data-route="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0-6 6v2a4 4 0 0 0 4 4h1v3h2v-3h1a4 4 0 0 0 4-4V9a6 6 0 0 0-6-6z"/><path d="M9 9h.01M15 9h.01M9 12h6"/></svg>AI 助手</a>
       <div class="nav-group">选品上架流程</div>
       <a href="#/box" data-route="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>采集箱</a>
       <a href="#/validate" data-route="validate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>字段校验</a>
@@ -577,7 +578,7 @@ button:focus-visible,a:focus-visible,.input:focus-visible{outline:3px solid rgba
 <script>
 /* ================= 常量与默认值 ================= */
 var DB_KEY='crossborder_agent_v1';
-var APP_VERSION='2.3.2';
+var APP_VERSION='2.4.0';
 var updateCenterState={currentVersion:APP_VERSION,latestVersion:'检查后显示',status:'idle',message:'尚未检查更新',percent:0};
 var AUTO_BACKUP_PREFIX='seller_agent_auto_backup_v1_';
 var AUTO_BACKUP_KEEP=5;
@@ -971,7 +972,7 @@ function licenseGateHtml(){
 }
 
 /* ================= 路由 ================= */
-var ROUTES={dashboard:'经营看板',box:'采集箱',validate:'字段校验',price:'定价测算',score:'选品评分',compliance:'合规扫描',amzprofit:'亚马逊利润',amzlisting:'Listing优化',amzasin:'ASIN监控',amzcert:'美国合规',alibaba:'阿里国际站',logistics:'邮费测算',inventory:'库存补货',ads:'广告盈亏',reviews:'评论分析',export:'导出对接',settings:'费率与设置',guide:'说明与改进',updates:'检查更新'};
+var ROUTES={dashboard:'经营看板',ai:'AI 助手',box:'采集箱',validate:'字段校验',price:'定价测算',score:'选品评分',compliance:'合规扫描',amzprofit:'亚马逊利润',amzlisting:'Listing优化',amzasin:'ASIN监控',amzcert:'美国合规',alibaba:'阿里国际站',logistics:'邮费测算',inventory:'库存补货',ads:'广告盈亏',reviews:'评论分析',export:'导出对接',settings:'费率与设置',guide:'说明与改进',updates:'检查更新'};
 function currentRoute(){var h=(location.hash||'#/dashboard').replace('#/','');return ROUTES[h]?h:'dashboard';}
 function go(){
   if(!licenseState){document.getElementById('main').innerHTML='<div class="panel panel-pad" style="max-width:720px;margin:12vh auto;text-align:center">正在检查本机授权状态…</div>';return;}
@@ -979,11 +980,12 @@ function go(){
   var r=currentRoute();
   document.querySelectorAll('#nav a').forEach(function(a){a.classList.toggle('active',a.dataset.route===r);});
   document.getElementById('crumb').firstChild.textContent=ROUTES[r];
-  var sub={dashboard:'核心指标与处理漏斗',box:'1688 / 货源商品录入与管理',validate:'原值 → 建议值，逐条确认',price:'全链路成本与建议售价',score:'六维加权选品评分',compliance:'侵权、认证、禁售与营销词扫描',amzprofit:'FBA全链路利润与保本售价',amzlisting:'标题/五点/后台词/主图检查',amzasin:'ASIN、BSR、评论与销量快照',amzcert:'FCC/FDA/CPC/UL/Prop65等认证',alibaba:'Alibaba.com 货源、MOQ、阶梯价与供应商',logistics:'按发货地、目的地和重量估算国内段运费',inventory:'可售天数、补货点与建议下单量',ads:'ACoS / ROAS / TACoS 与盈亏平衡广告费率',reviews:'评论情感、差评主题与客服回复模板',export:'CSV / JSON 对接妙手、TikTok 后台',settings:'站点汇率、佣金、费用与店铺',guide:'这套智能体做了什么、还缺什么',updates:'查看当前版本、检查新版本并获取更新'}[r];
+  var sub={dashboard:'核心指标与处理漏斗',ai:'多模型 AI 助手与 API 设置',box:'1688 / 货源商品录入与管理',validate:'原值 → 建议值，逐条确认',price:'全链路成本与建议售价',score:'六维加权选品评分',compliance:'侵权、认证、禁售与营销词扫描',amzprofit:'FBA全链路利润与保本售价',amzlisting:'标题/五点/后台词/主图检查',amzasin:'ASIN、BSR、评论与销量快照',amzcert:'FCC/FDA/CPC/UL/Prop65等认证',alibaba:'Alibaba.com 货源、MOQ、阶梯价与供应商',logistics:'按发货地、目的地和重量估算国内段运费',inventory:'可售天数、补货点与建议下单量',ads:'ACoS / ROAS / TACoS 与盈亏平衡广告费率',reviews:'评论情感、差评主题与客服回复模板',export:'CSV / JSON 对接妙手、TikTok 后台',settings:'站点汇率、佣金、费用与店铺',guide:'这套智能体做了什么、还缺什么',updates:'查看当前版本、检查新版本并获取更新'}[r];
   document.getElementById('crumbSub').textContent=sub;
   var fn=VIEWS[r];
   var beginnerTips={
     dashboard:'新手先从「录入货源」开始；没有数据时可载入示例熟悉流程。',
+     ai:'先在本页配置服务商与 API Key，测试连接成功后即可向 AI 助手咨询选品、Listing 和运营问题。',
     box:'先录入商品名称、采购价、重量和目标站点；其他字段可后补。',
     validate:'逐项查看缺失/异常字段，按提示修改；不确定的字段不要猜。',
     price:'先选站点，再填人民币采购成本和重量；检查站点货币结果与汇率。',
@@ -1009,6 +1011,58 @@ window.addEventListener('hashchange',go);
 
 /* ================= 视图 ================= */
 var VIEWS={};
+VIEWS.ai=aiAssistantHtml;
+
+
+/* ================= 多模型 AI 助手 ================= */
+var aiAssistantState={provider:'glm',model:'glm-4.7-flash',baseUrl:'https://open.bigmodel.cn/api/paas/v4',hasApiKey:false,providers:[],history:[],busy:false};
+function aiAssistantHtml(){
+  setTimeout(refreshAIConfig,0);
+  var providerOptions=[
+    ['glm','智谱 GLM · 免费模型优先'],
+    ['deepseek','DeepSeek · 付费模型'],
+    ['qwen','阿里云百炼 / 通义千问'],
+    ['siliconflow','硅基流动 · 多模型'],
+    ['custom','自定义 OpenAI 兼容接口']
+  ].map(function(x){return '<option value="'+x[0]+'"'+(aiAssistantState.provider===x[0]?' selected':'')+'>'+x[1]+'</option>';}).join('');
+  var products='<option value="">不附带商品背景</option>'+S.products.map(function(p){return '<option value="'+esc(p.id)+'">'+esc(p.titleEn||p.titleCn||'未命名商品')+'</option>';}).join('');
+  var history=aiAssistantState.history.map(function(m){return '<div class="panel panel-pad" style="margin:8px 0;background:'+(m.role==='user'?'rgba(25,100,130,.16)':'rgba(30,150,120,.10)')+'"><b>'+(m.role==='user'?'你':'AI 助手')+'</b><div style="white-space:pre-wrap;margin-top:6px">'+esc(m.content)+'</div></div>';}).join('');
+  return '<div class="panel panel-pad ai-glow" style="margin-bottom:14px"><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><div style="flex:1"><h3 style="margin:0 0 5px;font-size:17px">多模型 AI 助手</h3><div class="t-src">免费模型优先，也可切换 DeepSeek、通义千问、硅基流动或自定义接口。API Key 仅保存在本机加密文件中。</div></div><span class="badge b-g">本机加密保存</span></div></div>'+
+  '<div class="panel panel-pad" style="margin-bottom:14px"><h3 style="margin:0 0 6px">① 模型连接设置</h3><p class="t-src" style="margin:0 0 14px">推荐先尝试智谱 GLM-4.7-Flash；不同平台的免费额度、模型可用性和限流规则以服务商控制台为准。</p>'+
+  '<div class="form-grid">'+
+  '<div><label class="fld">AI 服务商</label><select class="input" id="aiProvider">'+providerOptions+'</select></div>'+
+  '<div><label class="fld">模型名称</label><input class="input" id="aiModel" value="'+esc(aiAssistantState.model)+'" placeholder="例如 glm-4.7-flash"></div>'+
+  '<div style="grid-column:1/-1"><label class="fld">API 地址（HTTPS）</label><input class="input" id="aiBaseUrl" value="'+esc(aiAssistantState.baseUrl)+'" placeholder="https://api.example.com/v1"></div>'+
+  '<div style="grid-column:1/-1"><label class="fld">API Key</label><input class="input" id="aiApiKey" type="password" autocomplete="off" placeholder="'+(aiAssistantState.hasApiKey?'已保存密钥；留空则继续使用原密钥':'粘贴服务商提供的 API Key')+'"><div class="t-src" style="margin-top:5px">'+(aiAssistantState.hasApiKey?'已保存本机加密密钥。':'尚未保存 API Key。')+' 不要把 API Key 发给开发者或其他买家。</div></div>'+
+  '</div><div class="toolbar" style="margin-top:14px"><button class="btn primary" data-act="ai-save">保存配置</button><button class="btn" data-act="ai-test">测试模型连接</button><button class="btn danger" data-act="ai-clear-key">清除已保存 Key</button><span id="aiConfigStatus" class="t-src">配置保存在当前 Windows 用户账户中</span></div></div>'+
+  '<div class="panel panel-pad"><h3 style="margin:0 0 6px">② 亚马逊运营 AI 助手</h3><p class="t-src" style="margin:0 0 12px">可咨询选品判断、Listing 英文优化、评论归纳、广告诊断和运营方案。AI 建议不替代亚马逊官方政策、实际费用和专业合规核验。</p>'+
+  '<div id="aiHistory" style="max-height:420px;overflow:auto;margin-bottom:12px">'+(history||'<div class="empty" style="padding:20px;text-align:center">连接模型后，可以在这里开始提问。</div>')+'</div>'+
+  '<div class="form-grid"><div style="grid-column:1/-1"><label class="fld">可选：附带一件商品的本地资料</label><select class="input" id="aiProductContext">'+products+'</select></div>'+
+  '<div style="grid-column:1/-1"><label class="fld">你的问题</label><textarea class="input" id="aiPrompt" rows="4" placeholder="例如：请帮我分析这款商品是否适合美国站，并给出 Listing 优化建议。"></textarea></div></div>'+
+  '<div class="toolbar" style="margin-top:12px"><button class="btn primary" data-act="ai-send" '+(aiAssistantState.busy?'disabled':'')+'>'+(aiAssistantState.busy?'正在请求模型…':'发送给 AI')+'</button><button class="btn" data-act="ai-clear-chat">清空对话</button><span class="t-src" id="aiChatStatus">每次请求会使用你当前选择的模型。</span></div></div>';
+}
+function refreshAIConfig(){
+  if(!window.deviceAPI||!window.deviceAPI.getAIConfig)return;
+  window.deviceAPI.getAIConfig().then(function(c){
+    aiAssistantState.provider=c.provider||'glm';aiAssistantState.model=c.model||'glm-4.7-flash';aiAssistantState.baseUrl=c.baseUrl||'https://open.bigmodel.cn/api/paas/v4';aiAssistantState.hasApiKey=!!c.hasApiKey;aiAssistantState.providers=c.providers||[];
+    var p=document.getElementById('aiProvider'),m=document.getElementById('aiModel'),u=document.getElementById('aiBaseUrl'),k=document.getElementById('aiApiKey');
+    if(p)p.value=aiAssistantState.provider;if(m)m.value=aiAssistantState.model;if(u)u.value=aiAssistantState.baseUrl;
+    if(k)k.placeholder=aiAssistantState.hasApiKey?'已保存密钥；留空则继续使用原密钥':'粘贴服务商提供的 API Key';
+    var s=document.getElementById('aiConfigStatus');if(s)s.textContent=aiAssistantState.hasApiKey?'已保存本机加密密钥':'尚未保存 API Key';
+  }).catch(function(e){var s=document.getElementById('aiConfigStatus');if(s)s.textContent='读取配置失败：'+(e.message||'未知错误');});
+}
+function collectAIConfig(clearKey){
+  return {provider:(document.getElementById('aiProvider')||{}).value||'glm',model:(document.getElementById('aiModel')||{}).value||'',baseUrl:(document.getElementById('aiBaseUrl')||{}).value||'',apiKey:(document.getElementById('aiApiKey')||{}).value||'',clearApiKey:!!clearKey};
+}
+function saveAIConfigFromForm(clearKey){
+  if(!window.deviceAPI||!window.deviceAPI.saveAIConfig)return Promise.reject(new Error('请使用 Windows 桌面安装版。'));
+  return window.deviceAPI.saveAIConfig(collectAIConfig(clearKey)).then(function(c){
+    aiAssistantState.provider=c.provider;aiAssistantState.model=c.model;aiAssistantState.baseUrl=c.baseUrl;aiAssistantState.hasApiKey=!!c.hasApiKey;
+    var k=document.getElementById('aiApiKey');if(k)k.value='';
+    var s=document.getElementById('aiConfigStatus');if(s)s.textContent=c.hasApiKey?'配置已保存，API Key 已加密保存在本机':'配置已保存，请填写 API Key';
+    return c;
+  });
+}
 
 function updateCenterRender(){
   var cur=document.getElementById('updateCurrentVersion');
