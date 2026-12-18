@@ -527,6 +527,7 @@ button:focus-visible,a:focus-visible,.input:focus-visible{outline:3px solid rgba
     <nav class="nav" id="nav">
       <div class="nav-group">总览</div>
       <a href="#/dashboard" data-route="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>工作台</a>
+      <a href="#/ai" data-route="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0-6 6v2a4 4 0 0 0 4 4h1v3h2v-3h1a4 4 0 0 0 4-4V9a6 6 0 0 0-6-6z"/><path d="M9 9h.01M15 9h.01M9 12h6"/></svg>AI 助手</a>
       <div class="nav-group">选品上架流程</div>
       <a href="#/box" data-route="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>采集箱</a>
       <a href="#/validate" data-route="validate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>字段校验</a>
@@ -577,7 +578,7 @@ button:focus-visible,a:focus-visible,.input:focus-visible{outline:3px solid rgba
 <script>
 /* ================= 常量与默认值 ================= */
 var DB_KEY='crossborder_agent_v1';
-var APP_VERSION='2.3.2';
+var APP_VERSION = '2.4.3';
 var updateCenterState={currentVersion:APP_VERSION,latestVersion:'检查后显示',status:'idle',message:'尚未检查更新',percent:0};
 var AUTO_BACKUP_PREFIX='seller_agent_auto_backup_v1_';
 var AUTO_BACKUP_KEEP=5;
@@ -971,7 +972,7 @@ function licenseGateHtml(){
 }
 
 /* ================= 路由 ================= */
-var ROUTES={dashboard:'经营看板',box:'采集箱',validate:'字段校验',price:'定价测算',score:'选品评分',compliance:'合规扫描',amzprofit:'亚马逊利润',amzlisting:'Listing优化',amzasin:'ASIN监控',amzcert:'美国合规',alibaba:'阿里国际站',logistics:'邮费测算',inventory:'库存补货',ads:'广告盈亏',reviews:'评论分析',export:'导出对接',settings:'费率与设置',guide:'说明与改进',updates:'检查更新'};
+var ROUTES={dashboard:'经营看板',ai:'AI 助手',box:'采集箱',validate:'字段校验',price:'定价测算',score:'选品评分',compliance:'合规扫描',amzprofit:'亚马逊利润',amzlisting:'Listing优化',amzasin:'ASIN监控',amzcert:'美国合规',alibaba:'阿里国际站',logistics:'邮费测算',inventory:'库存补货',ads:'广告盈亏',reviews:'评论分析',export:'导出对接',settings:'费率与设置',guide:'说明与改进',updates:'检查更新'};
 function currentRoute(){var h=(location.hash||'#/dashboard').replace('#/','');return ROUTES[h]?h:'dashboard';}
 function go(){
   if(!licenseState){document.getElementById('main').innerHTML='<div class="panel panel-pad" style="max-width:720px;margin:12vh auto;text-align:center">正在检查本机授权状态…</div>';return;}
@@ -979,11 +980,12 @@ function go(){
   var r=currentRoute();
   document.querySelectorAll('#nav a').forEach(function(a){a.classList.toggle('active',a.dataset.route===r);});
   document.getElementById('crumb').firstChild.textContent=ROUTES[r];
-  var sub={dashboard:'核心指标与处理漏斗',box:'1688 / 货源商品录入与管理',validate:'原值 → 建议值，逐条确认',price:'全链路成本与建议售价',score:'六维加权选品评分',compliance:'侵权、认证、禁售与营销词扫描',amzprofit:'FBA全链路利润与保本售价',amzlisting:'标题/五点/后台词/主图检查',amzasin:'ASIN、BSR、评论与销量快照',amzcert:'FCC/FDA/CPC/UL/Prop65等认证',alibaba:'Alibaba.com 货源、MOQ、阶梯价与供应商',logistics:'按发货地、目的地和重量估算国内段运费',inventory:'可售天数、补货点与建议下单量',ads:'ACoS / ROAS / TACoS 与盈亏平衡广告费率',reviews:'评论情感、差评主题与客服回复模板',export:'CSV / JSON 对接妙手、TikTok 后台',settings:'站点汇率、佣金、费用与店铺',guide:'这套智能体做了什么、还缺什么',updates:'查看当前版本、检查新版本并获取更新'}[r];
+  var sub={dashboard:'核心指标与处理漏斗',ai:'多模型 AI 助手与 API 设置',box:'1688 / 货源商品录入与管理',validate:'原值 → 建议值，逐条确认',price:'全链路成本与建议售价',score:'六维加权选品评分',compliance:'侵权、认证、禁售与营销词扫描',amzprofit:'FBA全链路利润与保本售价',amzlisting:'标题/五点/后台词/主图检查',amzasin:'ASIN、BSR、评论与销量快照',amzcert:'FCC/FDA/CPC/UL/Prop65等认证',alibaba:'Alibaba.com 货源、MOQ、阶梯价与供应商',logistics:'按发货地、目的地和重量估算国内段运费',inventory:'可售天数、补货点与建议下单量',ads:'ACoS / ROAS / TACoS 与盈亏平衡广告费率',reviews:'评论情感、差评主题与客服回复模板',export:'CSV / JSON 对接妙手、TikTok 后台',settings:'站点汇率、佣金、费用与店铺',guide:'这套智能体做了什么、还缺什么',updates:'查看当前版本、检查新版本并获取更新'}[r];
   document.getElementById('crumbSub').textContent=sub;
   var fn=VIEWS[r];
   var beginnerTips={
     dashboard:'新手先从「录入货源」开始；没有数据时可载入示例熟悉流程。',
+     ai:'先在本页配置服务商与 API Key，测试连接成功后即可向 AI 助手咨询选品、Listing 和运营问题。',
     box:'先录入商品名称、采购价、重量和目标站点；其他字段可后补。',
     validate:'逐项查看缺失/异常字段，按提示修改；不确定的字段不要猜。',
     price:'先选站点，再填人民币采购成本和重量；检查站点货币结果与汇率。',
@@ -1002,13 +1004,124 @@ function go(){
     guide:'按「录入商品→字段校验→定价/FBA→合规→运营」顺序使用。',
     updates:'点击「立即检查更新」可查询最新版本；发现更新后按弹窗提示下载并安装。',
   };
-  document.getElementById('main').innerHTML=(r==='dashboard'?taskHome():'')+(fn?fn():'')+'<div class="note" style="margin-top:14px"><b>新手提示：</b>'+((beginnerTips[r])||'按页面说明填写必要信息后执行测算。')+'</div>';
+  document.getElementById('main').innerHTML=(r==='dashboard'?taskHome():'')+(fn?fn():'')+(r!=='ai'&&r!=='updates'?moduleAIHtml(r):'')+'<div class="note" style="margin-top:14px"><b>新手提示：</b>'+((beginnerTips[r])||'按页面说明填写必要信息后执行测算。')+'</div>';
   window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',go);
 
 /* ================= 视图 ================= */
 var VIEWS={};
+VIEWS.ai=aiAssistantHtml;
+document.addEventListener('change',function(e){
+  if(!e.target||e.target.id!=='aiProvider')return;
+  var defaults={glm:{model:'',url:'https://open.bigmodel.cn/api/paas/v4'},deepseek:{model:'deepseek-chat',url:'https://api.deepseek.com'},qwen:{model:'qwen-plus',url:'https://dashscope.aliyuncs.com/compatible-mode/v1'},siliconflow:{model:'THUDM/GLM-Z1-9B-0414',url:'https://api.siliconflow.cn/v1'},custom:{model:'',url:'https://'}};
+  var d=defaults[e.target.value]||defaults.custom;
+  var model=document.getElementById('aiModel'),url=document.getElementById('aiBaseUrl');
+  if(model)model.value=d.model;if(url)url.value=d.url;
+});
+
+
+/* ================= 多模型 AI 助手 ================= */
+var aiAssistantState={provider:'ollama',model:'qwen2.5:3b',baseUrl:'http://127.0.0.1:11434',hasApiKey:false,providers:[],history:[],busy:false};
+
+var moduleAIState={busy:false,reply:'',history:[],lastRoute:''};
+function moduleAISuggestion(route){
+  var prompts={
+    dashboard:'请分析经营看板，指出当前最值得优先处理的3件事，并说明依据和下一步。',
+    box:'请检查采集箱中的商品资料，指出缺失、异常或需要补充的信息，并给出录入建议。',
+    validate:'请根据字段校验结果，按风险和重要程度排序问题，并给出逐项修正建议。',
+    price:'请分析当前定价测算，检查成本、汇率、费用和售价假设，给出合理定价区间及风险。',
+    score:'请解释当前选品评分，指出评分短板、需要验证的市场信息和是否值得继续调研。',
+    compliance:'请分析当前合规扫描结果，区分高风险与待核实事项，并列出需要准备的证明材料。',
+    amzprofit:'请分析当前FBA利润结构，指出利润被哪些费用侵蚀，并提出可执行的改善方案。',
+    amzlisting:'请优化当前Listing内容，分别给出标题、五点描述、关键词和转化率方面的建议。',
+    amzasin:'请分析当前ASIN监控数据和趋势，指出异常变化及建议采取的运营动作。',
+    amzcert:'请结合当前商品信息，梳理可能涉及的美国认证要求、需向实验室确认的问题和资料清单。',
+    alibaba:'请分析当前阿里国际站货源信息，评估供应商、MOQ、价格、交期和采购风险。',
+    logistics:'请分析当前物流测算参数，指出运费估算中可能遗漏的费用和需要向承运商核实的项目。',
+    inventory:'请分析库存和补货情况，识别断货、积压风险，并给出补货优先级。',
+    ads:'请分析广告数据中的ACoS、ROAS和TACoS，指出低效投放及预算调整方向。',
+    reviews:'请分析评论中的主要好评/差评主题、产品改进机会，并拟定合适的买家回复。',
+    export:'请检查当前导出数据是否完整，提示导出前需要核对的字段及下游系统兼容事项。',
+    settings:'请检查当前站点费率、汇率和费用设置，指出可能影响利润测算准确性的参数。',
+    guide:'请根据当前软件功能和数据状态，为新手制定一套从选品到运营的操作顺序。'
+  };
+  return prompts[route]||'请分析当前功能页面的数据，指出关键问题、风险和下一步可执行建议。';
+}
+function moduleAIHtml(route){
+  if(route==='ai'||route==='updates')return '';
+  var reply=moduleAIState.reply&&moduleAIState.lastRoute===route?'<div class="panel panel-pad" style="margin-top:10px;background:rgba(30,150,120,.08);white-space:pre-wrap"><b>AI 分析结果</b><div style="margin-top:8px">'+esc(moduleAIState.reply)+'</div></div>':'';
+  return '<section class="panel panel-pad ai-glow" style="margin-top:16px;border:1px solid var(--line)">'+
+    '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><div style="flex:1;min-width:220px"><h3 style="margin:0 0 4px;font-size:16px">✨ AI 辅助 · '+esc(ROUTES[route]||'当前页面')+'</h3><div class="t-src">AI 将结合当前页面可见数据和商品资料进行分析；建议仅供参考，不会自动修改你的商品数据或计算结果。</div></div><span class="tag-soft">当前模块上下文</span></div>'+
+    '<textarea id="moduleAIPrompt" rows="2" style="width:100%;margin-top:12px" placeholder="'+esc(moduleAISuggestion(route))+'"></textarea>'+
+    '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px"><button class="btn primary" data-act="module-ai-send"'+(moduleAIState.busy?' disabled':'')+'>'+(moduleAIState.busy?'AI 正在分析…':'AI 分析当前页面')+'</button><button class="btn" data-act="module-ai-clear">清空本次分析</button><span id="moduleAIStatus" class="t-src">'+(moduleAIState.busy?'正在请求模型…':'可直接使用建议问题，或输入自己的问题。')+'</span></div>'+
+    reply+'</section>';
+}
+function buildModuleAIContext(route){
+  var main=document.getElementById('main');
+  var visible=main?String(main.innerText||'').slice(0,6500):'';
+  var products=(S.products||[]).slice(0,12).map(function(p){
+    return {titleCn:p.titleCn,titleEn:p.titleEn,category:p.category,site:p.site,cost:p.cost,priceUsd:p.priceUsd,weight:p.weight,asin:p.asin,brand:p.brand,bullets:p.bullets,backendTerms:p.backendTerms,reviewText:p.reviewText,stock:p.stock,dailySales:p.dailySales,inventory:p.inventory,adSpend:p.adSpend,adSales:p.adSales,moq:p.moq,leadTime:p.leadTime};
+  });
+  return JSON.stringify({module:ROUTES[route]||route,instructions:'仅依据提供的数据分析；缺失数据要明确说明，不得编造销量、费用、认证结论或平台政策。不要声称已执行任何修改。',visiblePageText:visible,products:products},null,2).slice(0,10000);
+}
+
+function aiAssistantHtml(){
+  setTimeout(refreshAIConfig,0);
+  var providerOptions=[
+    ['glm','智谱 GLM · 手动填写当前模型ID'],
+    ['deepseek','DeepSeek · 付费模型'],
+    ['qwen','阿里云百炼 / 通义千问'],
+    ['siliconflow','硅基流动 · 云端模型'],
+    ['custom','自定义 OpenAI 兼容接口'],
+    ['ollama','本地免费 AI · Ollama（无需 API Key）']
+  ].map(function(x){return '<option value="'+x[0]+'"'+(aiAssistantState.provider===x[0]?' selected':'')+'>'+x[1]+'</option>';}).join('');
+  var products='<option value="">不附带商品背景</option>'+S.products.map(function(p){return '<option value="'+esc(p.id)+'">'+esc(p.titleEn||p.titleCn||'未命名商品')+'</option>';}).join('');
+  var history=aiAssistantState.history.map(function(m){return '<div class="panel panel-pad" style="margin:8px 0;background:'+(m.role==='user'?'rgba(25,100,130,.16)':'rgba(30,150,120,.10)')+'"><b>'+(m.role==='user'?'你':'AI 助手')+'</b><div style="white-space:pre-wrap;margin-top:6px">'+esc(m.content)+'</div></div>';}).join('');
+  return '<div class="panel panel-pad ai-glow" style="margin-bottom:14px"><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><div style="flex:1"><h3 style="margin:0 0 5px;font-size:17px">多模型 AI 助手</h3><div class="t-src">默认使用本地免费 AI，无需 API Key；也可切换云端模型。云端 API Key 仅保存在本机加密文件中。</div></div><span class="badge b-g">本机加密保存</span></div></div>'+
+  '<div class="panel panel-pad" style="margin-bottom:14px"><h3 style="margin:0 0 6px">① 模型连接设置</h3><p class="t-src" style="margin:0 0 14px">本地模式使用 Ollama 在本机运行模型，不向第三方发送商品资料，也不需要 API Key。首次使用需安装 Ollama 并下载模型；云端模型费用以服务商为准。</p>'+
+  '<div class="form-grid">'+
+  '<div><label class="fld">AI 服务商</label><select class="input" id="aiProvider">'+providerOptions+'</select></div>'+
+  '<div><label class="fld">模型名称</label><input class="input" id="aiModel" value="'+esc(aiAssistantState.model)+'" placeholder="例如 glm-4.7-flash"></div>'+
+  '<div style="grid-column:1/-1"><label class="fld">服务地址</label><input class="input" id="aiBaseUrl" value="'+esc(aiAssistantState.baseUrl)+'" placeholder="云端 HTTPS 地址 / 本地 Ollama 地址"></div>'+
+  '<div id="aiCloudApiFields" style="grid-column:1/-1"><label class="fld">API Key（仅云端模式需要）</label><input class="input" id="aiApiKey" type="password" autocomplete="off" placeholder="'+(aiAssistantState.hasApiKey?'已保存密钥；留空则继续使用原密钥':'粘贴服务商提供的 API Key')+'"><div class="t-src" style="margin-top:5px">'+(aiAssistantState.hasApiKey?'已保存本机加密密钥。':'尚未保存 API Key。')+' 不要把 API Key 发给开发者或其他买家。</div></div>'+
+  '<div id="aiOllamaHelp" style="grid-column:1/-1;padding:12px;border:1px solid var(--line);border-radius:12px;background:rgba(25,100,130,.08)"><b>本地免费模式设置</b><div class="t-src" style="margin:6px 0">① 安装 Ollama；② 在 Windows 终端运行下面命令下载模型（首次约需数 GB，耗时取决于网速）；③ 保持 Ollama 在后台运行后测试连接。</div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><code>ollama run qwen2.5:3b</code><button class="btn" data-act="ai-copy-ollama-command">复制安装命令</button><button class="btn" data-act="ai-open-ollama">打开 Ollama 下载页</button></div><div class="t-src" style="margin-top:6px">本地地址：http://127.0.0.1:11434 · 不需要 API Key · 模型文件保存在本机。</div></div>'+
+  '</div><div class="toolbar" style="margin-top:14px"><button class="btn primary" data-act="ai-save">保存配置</button><button class="btn" data-act="ai-test">测试模型连接</button><button class="btn danger" data-act="ai-clear-key">清除已保存 Key</button><span id="aiConfigStatus" class="t-src">配置保存在当前 Windows 用户账户中</span></div></div>'+
+  '<div class="panel panel-pad"><h3 style="margin:0 0 6px">② 亚马逊运营 AI 助手</h3><p class="t-src" style="margin:0 0 12px">可咨询选品判断、Listing 英文优化、评论归纳、广告诊断和运营方案。AI 建议不替代亚马逊官方政策、实际费用和专业合规核验。</p>'+
+  '<div id="aiHistory" style="max-height:420px;overflow:auto;margin-bottom:12px">'+(history||'<div class="empty" style="padding:20px;text-align:center">连接模型后，可以在这里开始提问。</div>')+'</div>'+
+  '<div class="form-grid"><div style="grid-column:1/-1"><label class="fld">可选：附带一件商品的本地资料</label><select class="input" id="aiProductContext">'+products+'</select></div>'+
+  '<div style="grid-column:1/-1"><label class="fld">你的问题</label><textarea class="input" id="aiPrompt" rows="4" placeholder="例如：请帮我分析这款商品是否适合美国站，并给出 Listing 优化建议。"></textarea></div></div>'+
+  '<div class="toolbar" style="margin-top:12px"><button class="btn primary" data-act="ai-send" '+(aiAssistantState.busy?'disabled':'')+'>'+(aiAssistantState.busy?'正在请求模型…':'发送给 AI')+'</button><button class="btn" data-act="ai-clear-chat">清空对话</button><span class="t-src" id="aiChatStatus">每次请求会使用你当前选择的模型。</span></div></div>';
+}
+function refreshAIConfig(){
+  if(!window.deviceAPI||!window.deviceAPI.getAIConfig)return;
+  window.deviceAPI.getAIConfig().then(function(c){
+    aiAssistantState.provider=c.provider||'ollama';aiAssistantState.model=c.model||'qwen2.5:3b';aiAssistantState.baseUrl=c.baseUrl||'http://127.0.0.1:11434';aiAssistantState.hasApiKey=!!c.hasApiKey;aiAssistantState.providers=c.providers||[];
+    var p=document.getElementById('aiProvider'),m=document.getElementById('aiModel'),u=document.getElementById('aiBaseUrl'),k=document.getElementById('aiApiKey');
+    if(p)p.value=aiAssistantState.provider;if(m)m.value=aiAssistantState.model;if(u)u.value=aiAssistantState.baseUrl;
+    if(k)k.placeholder=aiAssistantState.hasApiKey?'已保存密钥；留空则继续使用原密钥':'粘贴服务商提供的 API Key';
+    syncAIProviderFields();var s=document.getElementById('aiConfigStatus');if(s)s.textContent=aiAssistantState.provider==='ollama'?'本地免费模式：无需 API Key':(aiAssistantState.hasApiKey?'已保存本机加密密钥':'尚未保存 API Key');
+  }).catch(function(e){var s=document.getElementById('aiConfigStatus');if(s)s.textContent='读取配置失败：'+(e.message||'未知错误');});
+}
+function syncAIProviderFields(){
+  var local=(document.getElementById('aiProvider')||{}).value==='ollama';
+  var cloud=document.getElementById('aiCloudApiFields'),help=document.getElementById('aiOllamaHelp'),url=document.getElementById('aiBaseUrl');
+  if(cloud)cloud.style.display=local?'none':'block';if(help)help.style.display=local?'block':'none';
+  if(url&&local)url.value='http://127.0.0.1:11434';
+  if(url&&!local&&url.value==='http://127.0.0.1:11434')url.value='';
+}
+function collectAIConfig(clearKey){
+  return {provider:(document.getElementById('aiProvider')||{}).value||'siliconflow',model:(document.getElementById('aiModel')||{}).value||'',baseUrl:(document.getElementById('aiBaseUrl')||{}).value||'',apiKey:(document.getElementById('aiApiKey')||{}).value||'',clearApiKey:!!clearKey};
+}
+function saveAIConfigFromForm(clearKey){
+  if(!window.deviceAPI||!window.deviceAPI.saveAIConfig)return Promise.reject(new Error('请使用 Windows 桌面安装版。'));
+  return window.deviceAPI.saveAIConfig(collectAIConfig(clearKey)).then(function(c){
+    aiAssistantState.provider=c.provider;aiAssistantState.model=c.model;aiAssistantState.baseUrl=c.baseUrl;aiAssistantState.hasApiKey=!!c.hasApiKey;
+    var k=document.getElementById('aiApiKey');if(k)k.value='';
+    syncAIProviderFields();var s=document.getElementById('aiConfigStatus');if(s)s.textContent=c.provider==='ollama'?'本地免费模式配置已保存，无需 API Key':(c.hasApiKey?'配置已保存，API Key 已加密保存在本机':'配置已保存，请填写 API Key');
+    return c;
+  });
+}
 
 function updateCenterRender(){
   var cur=document.getElementById('updateCurrentVersion');
@@ -2385,9 +2498,49 @@ function saveSettingsFromForm(){
 }
 
 /* ================= 事件 ================= */
+document.addEventListener('change',function(e){if(e.target&&e.target.id==='aiProvider'){var id=e.target.value;var model=document.getElementById('aiModel'),url=document.getElementById('aiBaseUrl');if(id==='ollama'){if(model)model.value='qwen2.5:3b';if(url)url.value='http://127.0.0.1:11434';}else if(url&&url.value==='http://127.0.0.1:11434'){var defaults={siliconflow:'https://api.siliconflow.cn/v1',deepseek:'https://api.deepseek.com',qwen:'https://dashscope.aliyuncs.com/compatible-mode/v1',glm:'https://open.bigmodel.cn/api/paas/v4',custom:'https://'};url.value=defaults[id]||'https://';}syncAIProviderFields();}});
 document.addEventListener('click',function(e){
   var el=e.target.closest('[data-act]');if(!el)return;
   var act=el.dataset.act,id=el.dataset.id;
+  if(act==='module-ai-clear'){moduleAIState.reply='';moduleAIState.history=[];moduleAIState.lastRoute='';go();return;}
+  if(act==='module-ai-send'){
+    if(moduleAIState.busy)return;
+    var route=currentRoute(),prompt=(document.getElementById('moduleAIPrompt')||{}).value||'';
+    if(!prompt.trim())prompt=moduleAISuggestion(route);
+    if(!window.deviceAPI||!window.deviceAPI.chatWithAI){toast('请使用 Windows 桌面安装版并先配置 AI 模型');return;}
+    var context=buildModuleAIContext(route),history=moduleAIState.history.slice(-8);
+    moduleAIState.busy=true;moduleAIState.lastRoute=route;go();
+    window.deviceAPI.chatWithAI({message:prompt,context:context,history:history})
+      .then(function(result){
+        var answer=result.reply||'模型没有返回内容。';
+        moduleAIState.history.push({role:'user',content:prompt},{role:'assistant',content:answer});
+        moduleAIState.reply=answer;
+      }).catch(function(err){moduleAIState.reply='请求失败：'+(err.message||'未知错误');})
+      .then(function(){moduleAIState.busy=false;go();});
+    return;
+  }
+  if(act==='ai-open-ollama'){window.deviceAPI.openOllamaDownload().catch(function(err){toast(err.message||'无法打开下载页面');});return;}
+  if(act==='ai-copy-ollama-command'){window.deviceAPI.copyText('ollama run qwen2.5:3b').then(function(){toast('命令已复制，请粘贴到 Windows 终端运行');}).catch(function(){toast('复制失败');});return;}
+  if(act==='ai-save'){saveAIConfigFromForm(false).then(function(c){toast(c.provider==='ollama'?'本地 AI 配置已保存':(c.hasApiKey?'AI 配置已保存':'配置已保存，请填写 API Key'));}).catch(function(err){toast(err.message||'保存失败');});return;}
+  if(act==='ai-clear-key'){if(!confirm('确认清除本机保存的 AI API Key？'))return;saveAIConfigFromForm(true).then(function(){toast('已清除本机保存的 API Key');refreshAIConfig();}).catch(function(err){toast(err.message||'清除失败');});return;}
+  if(act==='ai-test'){
+    var status=document.getElementById('aiConfigStatus');if(status)status.textContent='正在保存配置并测试连接…';
+    saveAIConfigFromForm(false).then(function(){return window.deviceAPI.testAIConnection();}).then(function(result){if(status)status.textContent='连接成功：'+(result.reply||'模型已响应');toast('AI 模型连接成功');}).catch(function(err){if(status)status.textContent='连接失败：'+(err.message||'请检查配置');toast('模型连接失败');});return;
+  }
+  if(act==='ai-send'){
+    var prompt=(document.getElementById('aiPrompt')||{}).value||'';if(!prompt.trim()){toast('请先输入问题');return;}
+    var context='';var productId=(document.getElementById('aiProductContext')||{}).value||'';
+    if(productId){var ap=find(productId);if(ap)context=JSON.stringify({titleCn:ap.titleCn,titleEn:ap.titleEn,category:ap.category,site:ap.site,cost:ap.cost,priceUsd:ap.priceUsd,weight:ap.weight,asin:ap.asin,brand:ap.brand,bullets:ap.bullets,backendTerms:ap.backendTerms,reviewText:ap.reviewText,stock:ap.stock},null,2);}
+    saveAIConfigFromForm(false).then(function(){
+      aiAssistantState.busy=true;aiAssistantState.history.push({role:'user',content:prompt.trim()});go();
+      var chatStatus=document.getElementById('aiChatStatus');if(chatStatus)chatStatus.textContent='正在请求模型…';
+      return window.deviceAPI.chatWithAI({message:prompt.trim(),context:context,history:aiAssistantState.history.slice(0,-1).slice(-10)});
+    }).then(function(result){aiAssistantState.history.push({role:'assistant',content:result.reply||'模型没有返回内容。'});})
+    .catch(function(err){aiAssistantState.history.push({role:'assistant',content:'请求失败：'+(err.message||'未知错误')});})
+    .then(function(){aiAssistantState.busy=false;go();var box=document.getElementById('aiHistory');if(box)box.scrollTop=box.scrollHeight;});
+    return;
+  }
+  if(act==='ai-clear-chat'){aiAssistantState.history=[];go();return;}
   if(act==='updates-check'){
     if(!window.deviceAPI||!window.deviceAPI.checkForUpdates){toast('当前版本不支持手动检查更新');return;}
     updateCenterState.status='checking';updateCenterState.message='正在连接官方更新服务器…';updateCenterRender();

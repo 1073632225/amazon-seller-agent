@@ -1,0 +1,54 @@
+name: Validate AI assistant build
+
+on:
+  push:
+    branches:
+      - feature/multi-model-ai-*
+      - feature/ollama-local-ai-*
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  validate-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install
+      - name: Check main process syntax
+        run: npm run check
+      - name: Check renderer script syntax
+        shell: pwsh
+        run: |
+          @'
+          const fs = require("fs");
+          const html = fs.readFileSync("app/index.html", "utf8");
+          const scripts = [...html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/gi)];
+          if (!scripts.length) throw new Error("No inline script found");
+          for (const script of scripts) new Function(script[1]);
+          console.log("Renderer JavaScript syntax OK");
+          '@ | Set-Content -Encoding utf8 check-renderer.cjs
+          node check-renderer.cjs
+      - name: Build Windows installer without publishing
+        run: npm run release:win
+      - name: Verify installer artifact
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "dist/amazon-seller-agent-v2.4.3-x64.exe")) { throw "Windows installer was not generated" }
+          Get-Item "dist/amazon-seller-agent-v2.4.3-x64.exe" | Select-Object Name,Length
+      - name: Upload Windows installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: amazon-seller-agent-v2.4.3-windows
+          path: dist/amazon-seller-agent-v2.4.3-x64.exe
+          if-no-files-found: error
+          retention-days: 14

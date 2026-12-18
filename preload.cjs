@@ -4,6 +4,10 @@ contextBridge.exposeInMainWorld('deviceAPI', {
   copyText: (text) => ipcRenderer.invoke('device:copy-text', String(text || '')),
   getLicenseStatus: () => ipcRenderer.invoke('license:get-status'),
   activateLicense: (code) => ipcRenderer.invoke('license:activate', String(code || '')),
+  getAIConfig: () => ipcRenderer.invoke('ai:get-config'),
+  saveAIConfig: (config) => ipcRenderer.invoke('ai:save-config', config),
+  testAIConnection: () => ipcRenderer.invoke('ai:test'),
+  chatWithAI: (payload) => ipcRenderer.invoke('ai:chat', payload),
   getUpdateInfo: () => ipcRenderer.invoke('updates:get-info'),
   checkForUpdates: () => ipcRenderer.invoke('updates:check'),
   onUpdateStatus: (callback) => {

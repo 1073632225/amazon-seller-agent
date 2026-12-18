@@ -1,4 +1,4 @@
-const { app, BrowserWindow, shell, dialog, ipcMain, clipboard } = require('electron');
+const { app, BrowserWindow, shell, dialog, ipcMain, clipboard, safeStorage } = require('electron');
 const fs = require('node:fs');
 const crypto = require('node:crypto');
 const { machineIdSync } = require('node-machine-id');
@@ -61,6 +61,114 @@ ipcMain.handle('license:activate', (_event, value) => {
   fs.writeFileSync(temp, JSON.stringify({ code: String(value).trim().replace(/\s+/g, '') }, null, 2), { encoding: 'utf8', mode: 0o600 });
   fs.renameSync(temp, file);
   return { licensed: true, license: { licenseId: payload.licenseId, plan: payload.plan, issuedAt: payload.issuedAt, expiresAt: payload.expiresAt || null } };
+});
+
+
+
+// AI 模型配置与请求：API Key 仅保存在 Windows 本机加密文件中，不进入 localStorage。
+const AI_PROVIDERS = {
+  glm: { name: '智谱 GLM（手动填写当前模型ID）', baseUrl: 'https://open.bigmodel.cn/api/paas/v4', defaultModel: '', free: false },
+  deepseek: { name: 'DeepSeek', baseUrl: 'https://api.deepseek.com', defaultModel: 'deepseek-chat', free: false },
+  qwen: { name: '阿里云百炼 / 通义千问', baseUrl: 'https://dashscope.aliyuncs.com/compatible-mode/v1', defaultModel: 'qwen-plus', free: false },
+  siliconflow: { name: '硅基流动（免费模型优先）', baseUrl: 'https://api.siliconflow.cn/v1', defaultModel: 'THUDM/GLM-Z1-9B-0414', free: true },
+  ollama: { name: 'Ollama 本地免费 AI', baseUrl: 'http://127.0.0.1:11434', defaultModel: 'qwen2.5:3b', free: true },
+  custom: { name: '自定义 OpenAI 兼容接口', baseUrl: 'https://', defaultModel: '', free: false }
+};
+function aiConfigPath() { return path.join(app.getPath('userData'), 'ai-provider.json'); }
+function readAIConfigRaw() {
+  try { return JSON.parse(fs.readFileSync(aiConfigPath(), 'utf8')); } catch (_) { return {}; }
+}
+function getAIConfig() {
+  const raw = readAIConfigRaw();
+  const provider = AI_PROVIDERS[raw.provider] ? raw.provider : 'siliconflow';
+  const meta = AI_PROVIDERS[provider];
+  return {
+    providers: Object.keys(AI_PROVIDERS).map((id) => ({ id, name: AI_PROVIDERS[id].name, baseUrl: AI_PROVIDERS[id].baseUrl, defaultModel: AI_PROVIDERS[id].defaultModel, free: AI_PROVIDERS[id].free })),
+    provider,
+    model: String(raw.model || meta.defaultModel),
+    baseUrl: String(raw.baseUrl || meta.baseUrl),
+    hasApiKey: !!raw.encryptedApiKey
+  };
+}
+function getAIKey() {
+  const raw = readAIConfigRaw();
+  if (!raw.encryptedApiKey) return '';
+  if (!safeStorage.isEncryptionAvailable()) throw new Error('Windows 本机加密服务不可用，请重启软件后重试。');
+  try { return safeStorage.decryptString(Buffer.from(raw.encryptedApiKey, 'base64')); }
+  catch (_) { throw new Error('本机保存的 API Key 无法解密，请重新填写并保存。'); }
+}
+function saveAIConfig(input) {
+  const value = input && typeof input === 'object' ? input : {};
+  const provider = String(value.provider || 'glm');
+  if (!AI_PROVIDERS[provider]) throw new Error('不支持的 AI 服务商。');
+  const meta = AI_PROVIDERS[provider];
+  const model = String(value.model || meta.defaultModel).trim();
+  const baseUrl = String(value.baseUrl || meta.baseUrl).trim().replace(/\/+$/, '');
+  if (!model || model.length > 180) throw new Error('请填写有效的模型名称。');
+  if (provider === 'ollama') {
+    let localUrl;
+    try { localUrl = new URL(baseUrl); } catch (_) { throw new Error('Ollama 地址格式不正确。'); }
+    if (localUrl.protocol !== 'http:' || !['127.0.0.1', 'localhost', '[::1]'].includes(localUrl.hostname)) throw new Error('Ollama 仅允许连接本机地址（127.0.0.1）。');
+  } else if (!/^https:\/\/[^\s]+$/i.test(baseUrl)) throw new Error('云端 API 地址必须使用 HTTPS。');
+  const previous = readAIConfigRaw();
+  const next = { provider, model, baseUrl, updatedAt: new Date().toISOString() };
+  if (value.clearApiKey === true) {
+    // omit encrypted key
+  } else if (provider !== 'ollama' && String(value.apiKey || '').trim()) {
+    if (!safeStorage.isEncryptionAvailable()) throw new Error('本机加密服务不可用，无法安全保存 API Key。');
+    next.encryptedApiKey = safeStorage.encryptString(String(value.apiKey).trim()).toString('base64');
+  } else if (provider !== 'ollama' && previous.encryptedApiKey) {
+    next.encryptedApiKey = previous.encryptedApiKey;
+  }
+  fs.mkdirSync(app.getPath('userData'), { recursive: true });
+  const target = aiConfigPath(), temp = target + '.tmp';
+  fs.writeFileSync(temp, JSON.stringify(next, null, 2), { encoding: 'utf8', mode: 0o600 });
+  fs.renameSync(temp, target);
+  return getAIConfig();
+}
+function aiChatEndpoint(baseUrl, provider) {
+  const base = String(baseUrl || '').replace(/\/+$/, '');
+  if (provider === 'ollama') return base + '/v1/chat/completions';
+  return /\/chat\/completions$/i.test(base) ? base : base + '/chat/completions';
+}
+async function requestAI(userText, contextText, history) {
+  const config = getAIConfig();
+  const isOllama = config.provider === 'ollama';
+  const apiKey = isOllama ? '' : getAIKey();
+  if (!isOllama && !apiKey) throw new Error('请先填写 API Key 并保存。');
+  if (!String(userText || '').trim()) throw new Error('请输入要咨询的内容。');
+  const system = '你是亚马逊跨境电商运营助手。请用简体中文回答，结构清晰、可执行；涉及平台政策、费用、销量或法规时，明确说明需要以最新官方信息核实，不要编造数据。若用户提供商品信息，围绕选品、Listing、利润、合规和运营给出建议。';
+  const userContent = (contextText ? '【用户提供的商品/业务背景】\n' + String(contextText).slice(0, 10000) + '\n\n' : '') + String(userText).slice(0, 12000);
+  const priorMessages = Array.isArray(history) ? history.slice(-10).filter((item) => item && ['user', 'assistant'].includes(item.role) && typeof item.content === 'string').map((item) => ({ role: item.role, content: item.content.slice(0, 6000) })) : [];
+  let response;
+  try {
+    response = await fetch(aiChatEndpoint(config.baseUrl, config.provider), {
+      method: 'POST',
+      headers: isOllama ? { 'Content-Type': 'application/json' } : { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiKey },
+      body: JSON.stringify({ model: config.model, messages: [{ role: 'system', content: system }, ...priorMessages, { role: 'user', content: userContent }], temperature: 0.4, max_tokens: isOllama ? 1200 : 1800 }),
+      signal: AbortSignal.timeout(isOllama ? 180000 : 60000)
+    });
+  } catch (error) {
+    if (error && error.name === 'TimeoutError') throw new Error('模型请求超时，请检查网络或稍后重试。');
+    throw new Error('无法连接模型服务，请检查 API 地址和网络。');
+  }
+  const rawText = await response.text();
+  let data;
+  try { data = JSON.parse(rawText); } catch (_) { data = {}; }
+  if (!response.ok) {
+    const detail = data && data.error && (data.error.message || data.error.code);
+    throw new Error('模型服务返回 HTTP ' + response.status + (detail ? '：' + String(detail).slice(0, 220) : '，请检查 API Key、模型名称及账户额度。'));
+  }
+  const answer = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
+  if (typeof answer !== 'string' || !answer.trim()) throw new Error('模型已响应，但没有返回可显示的文本。');
+  return answer.trim();
+}
+ipcMain.handle('ai:get-config', () => getAIConfig());
+ipcMain.handle('ai:save-config', (_event, value) => saveAIConfig(value));
+ipcMain.handle('ai:test', async () => ({ ok: true, reply: await requestAI('请只回复：连接成功。') }));
+ipcMain.handle('ai:chat', async (_event, value) => {
+  const input = value && typeof value === 'object' ? value : {};
+  return { reply: await requestAI(input.message, input.context || '', input.history || []) };
 });
 
 ipcMain.handle('updates:get-info', () => ({ currentVersion: app.getVersion(), platform: process.platform, supported: app.isPackaged && process.platform === 'win32' }));
