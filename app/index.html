@@ -1114,6 +1114,7 @@ function aiAssistantHtml(){
   '<div style="grid-column:1/-1"><label class="fld">你的问题</label><textarea class="input" id="aiPrompt" rows="4" placeholder="例如：请帮我分析这款商品是否适合美国站，并给出 Listing 优化建议。"></textarea></div></div>'+
   '<div class="toolbar" style="margin-top:12px"><button class="btn primary" data-act="ai-send" '+(aiAssistantState.busy?'disabled':'')+'>'+(aiAssistantState.busy?'正在请求模型…':'发送给 AI')+'</button><button class="btn" data-act="ai-clear-chat">清空对话</button><span class="t-src" id="aiChatStatus">每次请求会使用你当前选择的模型。</span></div></div>';
 }
+
   '<div class="panel panel-pad" style="margin-bottom:14px"><h3 style="margin:0 0 6px">② 模型连接设置</h3><p class="t-src" style="margin:0 0 14px">本地模式使用 Ollama 在本机运行模型，不向第三方发送商品资料，也不需要 API Key。首次使用需安装 Ollama 并下载模型；云端模型费用以服务商为准。</p>'+
   '<div class="form-grid">'+
   '<div><label class="fld">AI 服务商</label><select class="input" id="aiProvider">'+providerOptions+'</select></div>'+
@@ -1121,7 +1122,8 @@ function aiAssistantHtml(){
   '<div style="grid-column:1/-1"><label class="fld">服务地址</label><input class="input" id="aiBaseUrl" value="'+esc(aiAssistantState.baseUrl)+'" placeholder="云端 HTTPS 地址 / 本地 Ollama 地址"></div>'+
   '<div id="aiCloudApiFields" style="grid-column:1/-1"><label class="fld">API Key（仅云端模式需要）</label><input class="input" id="aiApiKey" type="password" autocomplete="off" placeholder="'+(aiAssistantState.hasApiKey?'已保存密钥；留空则继续使用原密钥':'粘贴服务商提供的 API Key')+'"><div class="t-src" style="margin-top:5px">'+(aiAssistantState.hasApiKey?'已保存本机加密密钥。':'尚未保存 API Key。')+' 不要把 API Key 发给开发者或其他买家。</div></div>'+
   '<div id="aiOllamaHelp" style="grid-column:1/-1;padding:12px;border:1px solid var(--line);border-radius:12px;background:rgba(25,100,130,.08)"><b>本地免费模式设置</b><div class="t-src" style="margin:6px 0">① 安装 Ollama；② 在 Windows 终端运行下面命令下载模型（首次约需数 GB，耗时取决于网速）；③ 保持 Ollama 在后台运行后测试连接。</div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><code>ollama run qwen2.5:3b</code><button class="btn" data-act="ai-copy-ollama-command">复制安装命令</button><button class="btn" data-act="ai-open-ollama">打开 Ollama 下载页</button></div><div class="t-src" style="margin-top:6px">本地地址：http://127.0.0.1:11434 · 不需要 API Key · 模型文件保存在本机。</div></div>'+
-  '</div><div class="toolbar" style="margin-top:14px"><button class="btn primary" data-act="ai-save">保存配置</button><button class="btn" data-act="ai-test">测试模型连接</button><button class="btn danger" data-act="ai-clear-key">清除已保存 Key</button><span id="aiConfigStatus" class="t-src">配置保存在当前 Windows 用户账户中</span></div></div>'+
+  '</div><div class="toolbar" style="margin-top:14px"><button class="btn primary" data-act="ai-save">保存配置</button><button class="btn" data-act="ai-test">测试模型连接</button><button class="btn danger" data-act="ai-clear-key">清除已保存 Key</button><span id="aiConfigStatus" class="t-src">配置保存在当前 Windows 用户账户中</span></div></div>';
+}
 function refreshAIConfig(){
   if(!window.deviceAPI||!window.deviceAPI.getAIConfig)return;
   window.deviceAPI.getAIConfig().then(function(c){
