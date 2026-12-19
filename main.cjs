@@ -39,7 +39,7 @@ async function verifyLicenseCode(value) {
   }
   return payload;
 }
-function readStoredLicense() {
+async function readStoredLicense() {
   try {
     const file = path.join(app.getPath('userData'), 'license.json');
     const saved = JSON.parse(fs.readFileSync(file, 'utf8'));
