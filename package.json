@@ -22,7 +22,9 @@
       "output": "dist",
       "buildResources": "build"
     },
-    "extraResources": [],
+    "extraResources": [
+      { "from": "build/install-ollama.ps1", "to": "install-ollama.ps1" }
+    ],
     "files": [
       "main.cjs",
       "preload.cjs",
