@@ -5,6 +5,7 @@ on:
     branches:
       - feature/multi-model-ai-*
       - feature/ollama-local-ai-*
+      - feature/v2.4.4-*
   pull_request:
     branches:
       - main
@@ -38,17 +39,25 @@ jobs:
           console.log("Renderer JavaScript syntax OK");
           '@ | Set-Content -Encoding utf8 check-renderer.cjs
           node check-renderer.cjs
+      - name: Validate Ollama installer helper
+        shell: pwsh
+        run: |
+          $tokens = $null
+          $errors = $null
+          [System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path 'build/install-ollama.ps1'), [ref]$tokens, [ref]$errors) | Out-Null
+          if ($errors.Count -gt 0) { throw ($errors | Out-String) }
+          if (-not (Test-Path 'build/installer.nsh')) { throw 'NSIS installer hook is missing' }
       - name: Build Windows installer without publishing
         run: npm run release:win
       - name: Verify installer artifact
         shell: pwsh
         run: |
-          if (-not (Test-Path "dist/amazon-seller-agent-v2.4.3-x64.exe")) { throw "Windows installer was not generated" }
-          Get-Item "dist/amazon-seller-agent-v2.4.3-x64.exe" | Select-Object Name,Length
+          if (-not (Test-Path "dist/amazon-seller-agent-v2.4.4-x64.exe")) { throw "Windows installer was not generated" }
+          Get-Item "dist/amazon-seller-agent-v2.4.4-x64.exe" | Select-Object Name,Length
       - name: Upload Windows installer
         uses: actions/upload-artifact@v4
         with:
-          name: amazon-seller-agent-v2.4.3-windows
-          path: dist/amazon-seller-agent-v2.4.3-x64.exe
+          name: amazon-seller-agent-v2.4.4-windows
+          path: dist/amazon-seller-agent-v2.4.4-x64.exe
           if-no-files-found: error
           retention-days: 14
