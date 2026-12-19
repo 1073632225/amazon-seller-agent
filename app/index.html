@@ -4,6 +4,32 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob: https: http:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self' https:; font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'">
+<script>
+(function(){
+  window.__ASA_DIAG__={phase:'HTML 已加载'};
+  function show(message){
+    var target=document.getElementById('main')||document.body;
+    if(!target)return;
+    target.innerHTML='<section style="max-width:760px;margin:10vh auto;padding:26px;background:#fff;border:1px solid #e4e9ec;border-radius:14px;color:#182420;font:14px/1.7 Microsoft YaHei,sans-serif"><h2 style="margin:0 0 12px;color:#b4433a">软件启动诊断</h2><p style="margin:6px 0"><b>当前阶段：</b>'+String(window.__ASA_DIAG__.phase||'未知')+'</p><p style="margin:6px 0;white-space:pre-wrap;overflow-wrap:anywhere"><b>诊断信息：</b>'+String(message||'无详细信息')+'</p><p style="color:#64716b;margin-top:14px">请将此页面截图发给开发者，无需重复安装旧版本。</p></section>';
+  }
+  window.__ASA_DIAG__.show=show;
+  window.addEventListener('error',function(e){
+    window.__ASA_DIAG__.phase='页面脚本发生错误';
+    show((e&&e.message)||'未捕获的页面脚本错误');
+  });
+  window.addEventListener('unhandledrejection',function(e){
+    window.__ASA_DIAG__.phase='异步初始化发生错误';
+    var reason=e&&e.reason;
+    show(reason&&(reason.stack||reason.message)||String(reason||'未知异步错误'));
+  });
+  setTimeout(function(){
+    var phase=window.__ASA_DIAG__.phase||'未知';
+    if(['授权状态已返回','授权接口超时','授权检查失败','页面脚本发生错误','异步初始化发生错误'].indexOf(phase)<0){
+      show('启动流程未能进入授权检查完成阶段。');
+    }
+  },12000);
+})();
+</script>
 <title>亚马逊卖家智能体 Windows 桌面版 · 选品/利润/运营一体化</title>
 <style>
 :root{
@@ -568,7 +594,7 @@ button:focus-visible,a:focus-visible,.input:focus-visible{outline:3px solid rgba
       <div class="top-spacer"></div>
       <button class="top-btn" data-act="add-product">＋ 录入货源</button>
     </header>
-    <main class="content" id="main"></main>
+    <main class="content" id="main"><section style="max-width:720px;margin:12vh auto;text-align:center;padding:24px;background:#fff;border:1px solid #e4e9ec;border-radius:14px">正在启动软件，请稍候…</section></main>
   </div>
 </div>
 
@@ -576,6 +602,7 @@ button:focus-visible,a:focus-visible,.input:focus-visible{outline:3px solid rgba
 <div id="toast"></div>
 
 <script>
+if(window.__ASA_DIAG__){window.__ASA_DIAG__.phase="主界面脚本已启动";}
 /* ================= 常量与默认值 ================= */
 var DB_KEY='crossborder_agent_v1';
 var APP_VERSION='2.4.6';
@@ -2899,11 +2926,14 @@ if(window.deviceAPI&&typeof window.deviceAPI.onUpdateStatus==='function'){
   });
 }
 /* ================= 初始化 ================= */
+if(window.__ASA_DIAG__){window.__ASA_DIAG__.phase='正在加载本地数据';}
 load();
+if(window.__ASA_DIAG__){window.__ASA_DIAG__.phase='本地数据初始化完成';}
 if(!location.hash)location.hash='#/dashboard';
 go();
 var licenseCheckAttempt=0;
 function checkLicenseStatus(){
+  if(window.__ASA_DIAG__){window.__ASA_DIAG__.phase='正在调用本机授权接口';}
   var attempt=++licenseCheckAttempt;
   licenseState=null;
   go();
@@ -2916,17 +2946,20 @@ function checkLicenseStatus(){
   var timeout=setTimeout(function(){
     if(settled||attempt!==licenseCheckAttempt)return;
     licenseState={licensed:false,deviceCode:'设备码暂时无法读取',error:'本机授权检查超过 10 秒仍未返回。你可以点击“重新检查本机授权”；若持续出现，请把此提示截图发给开发者。'};
+    if(window.__ASA_DIAG__){window.__ASA_DIAG__.phase='授权接口超时';}
     go();
   },10000);
   Promise.resolve().then(function(){return window.deviceAPI.getLicenseStatus();}).then(function(state){
     if(attempt!==licenseCheckAttempt)return;
     settled=true;clearTimeout(timeout);
     licenseState=state||{licensed:false,deviceCode:'设备码获取失败',error:'授权接口返回了空结果，请重试。'};
+    if(window.__ASA_DIAG__){window.__ASA_DIAG__.phase='授权状态已返回';}
     go();
   }).catch(function(err){
     if(attempt!==licenseCheckAttempt)return;
     settled=true;clearTimeout(timeout);
     licenseState={licensed:false,deviceCode:'设备码获取失败',error:'授权检查失败：'+((err&&err.message)||'未知错误')};
+    if(window.__ASA_DIAG__){window.__ASA_DIAG__.phase='授权检查失败';}
     go();
     console.error('[license-status]',err);
   });
