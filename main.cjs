@@ -163,6 +163,7 @@ async function requestAI(userText, contextText, history) {
   if (typeof answer !== 'string' || !answer.trim()) throw new Error('模型已响应，但没有返回可显示的文本。');
   return answer.trim();
 }
+ipcMain.handle('ollama:open-download', () => shell.openExternal('https://ollama.com/download/windows'));
 ipcMain.handle('ai:get-config', () => getAIConfig());
 ipcMain.handle('ai:save-config', (_event, value) => saveAIConfig(value));
 ipcMain.handle('ai:test', async () => ({ ok: true, reply: await requestAI('请只回复：连接成功。') }));
