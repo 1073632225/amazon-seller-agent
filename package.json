@@ -1,6 +1,6 @@
 {
   "name": "amazon-seller-agent",
-  "version": "2.4.6",
+  "version": "2.4.7",
   "description": "亚马逊卖家智能体 Windows 桌面版（设备绑定离线授权）",
   "main": "main.cjs",
   "author": "Amazon Seller Agent",
@@ -23,7 +23,10 @@
       "buildResources": "build"
     },
     "extraResources": [
-      { "from": "build/install-ollama.ps1", "to": "install-ollama.ps1" }
+      {
+        "from": "build/install-ollama.ps1",
+        "to": "install-ollama.ps1"
+      }
     ],
     "files": [
       "main.cjs",
