@@ -7,6 +7,7 @@ contextBridge.exposeInMainWorld('deviceAPI', {
   getAIConfig: () => ipcRenderer.invoke('ai:get-config'),
   saveAIConfig: (config) => ipcRenderer.invoke('ai:save-config', config),
   testAIConnection: () => ipcRenderer.invoke('ai:test'),
+  openOllamaDownload: () => ipcRenderer.invoke('ollama:open-download'),
   chatWithAI: (payload) => ipcRenderer.invoke('ai:chat', payload),
   getUpdateInfo: () => ipcRenderer.invoke('updates:get-info'),
   checkForUpdates: () => ipcRenderer.invoke('updates:check'),
