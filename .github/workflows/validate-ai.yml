@@ -6,7 +6,8 @@ on:
       - feature/multi-model-ai-*
       - feature/ollama-local-ai-*
       - feature/v2.4.4-*
-      - feature/v2.4.5-*
+      - feature/v2.4.6-*
+      - feature/v2.4.6-*
   pull_request:
     branches:
       - main
@@ -53,12 +54,12 @@ jobs:
       - name: Verify installer artifact
         shell: pwsh
         run: |
-          if (-not (Test-Path "dist/amazon-seller-agent-v2.4.5-x64.exe")) { throw "Windows installer was not generated" }
-          Get-Item "dist/amazon-seller-agent-v2.4.5-x64.exe" | Select-Object Name,Length
+          if (-not (Test-Path "dist/amazon-seller-agent-v2.4.6-x64.exe")) { throw "Windows installer was not generated" }
+          Get-Item "dist/amazon-seller-agent-v2.4.6-x64.exe" | Select-Object Name,Length
       - name: Upload Windows installer
         uses: actions/upload-artifact@v4
         with:
-          name: amazon-seller-agent-v2.4.5-windows
-          path: dist/amazon-seller-agent-v2.4.5-x64.exe
+          name: amazon-seller-agent-v2.4.6-windows
+          path: dist/amazon-seller-agent-v2.4.6-x64.exe
           if-no-files-found: error
           retention-days: 14
