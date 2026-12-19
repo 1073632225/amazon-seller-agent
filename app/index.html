@@ -1112,9 +1112,7 @@ function aiAssistantHtml(){
   '<div id="aiHistory" style="max-height:420px;overflow:auto;margin-bottom:12px">'+(history||'<div class="empty" style="padding:20px;text-align:center">连接模型后，可以在这里开始提问。</div>')+'</div>'+
   '<div class="form-grid"><div style="grid-column:1/-1"><label class="fld">可选：附带一件商品的本地资料</label><select class="input" id="aiProductContext">'+products+'</select></div>'+
   '<div style="grid-column:1/-1"><label class="fld">你的问题</label><textarea class="input" id="aiPrompt" rows="4" placeholder="例如：请帮我分析这款商品是否适合美国站，并给出 Listing 优化建议。"></textarea></div></div>'+
-  '<div class="toolbar" style="margin-top:12px"><button class="btn primary" data-act="ai-send" '+(aiAssistantState.busy?'disabled':'')+'>'+(aiAssistantState.busy?'正在请求模型…':'发送给 AI')+'</button><button class="btn" data-act="ai-clear-chat">清空对话</button><span class="t-src" id="aiChatStatus">每次请求会使用你当前选择的模型。</span></div></div>';
-}
-
+  '<div class="toolbar" style="margin-top:12px"><button class="btn primary" data-act="ai-send" '+(aiAssistantState.busy?'disabled':'')+'>'+(aiAssistantState.busy?'正在请求模型…':'发送给 AI')+'</button><button class="btn" data-act="ai-clear-chat">清空对话</button><span class="t-src" id="aiChatStatus">每次请求会使用你当前选择的模型。</span></div></div>'+
   '<div class="panel panel-pad" style="margin-bottom:14px"><h3 style="margin:0 0 6px">② 模型连接设置</h3><p class="t-src" style="margin:0 0 14px">本地模式使用 Ollama 在本机运行模型，不向第三方发送商品资料，也不需要 API Key。首次使用需安装 Ollama 并下载模型；云端模型费用以服务商为准。</p>'+
   '<div class="form-grid">'+
   '<div><label class="fld">AI 服务商</label><select class="input" id="aiProvider">'+providerOptions+'</select></div>'+
