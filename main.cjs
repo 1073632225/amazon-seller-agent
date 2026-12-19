@@ -43,7 +43,7 @@ function readStoredLicense() {
   try {
     const file = path.join(app.getPath('userData'), 'license.json');
     const saved = JSON.parse(fs.readFileSync(file, 'utf8'));
-    return verifyLicenseCode(saved.code);
+    return await verifyLicenseCode(saved.code);
   } catch (_) { return null; }
 }
 ipcMain.handle('license:get-status', async () => {
