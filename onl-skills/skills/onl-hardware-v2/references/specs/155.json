@@ -1,0 +1,99 @@
+{
+  "number": 155,
+  "title": "自托管语音智能终端",
+  "trigger": "把 AI Passport 变成用户自托管 Octop 的按住说话语音终端",
+  "mode": "local-code",
+  "role": "专用",
+  "unique_position": "Octop按住说话终端",
+  "upgrade": "显式按键开始/停止及可见录音标志；用本地测试语音验证无声、超时、取消",
+  "acceptance": "未按键不录音，失败不上传或泄露麦克风数据",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "AI Passport具体硬件及麦克风能力"
+    },
+    {
+      "id": "I02",
+      "description": "自托管 Octop 服务地址、接口授权及文档"
+    },
+    {
+      "id": "I03",
+      "description": "可选本地转写后端和网络"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "按设备 SDK 和 Octop 当前接口设计录音、转写、发送、接收四段管线，确认是否离线转写与可用格式"
+    },
+    {
+      "id": "S02",
+      "description": "实现按下OK开始、松开结束、取消和音量提示，设录音时长/大小上限，避免后台持续监听"
+    },
+    {
+      "id": "S03",
+      "description": "将音频提交用户指定的权限范围内本地转写；只在需要时保存临时文件并清理，禁止默认上传商用服务"
+    },
+    {
+      "id": "S04",
+      "description": "以消息ID向 Octop 自托管接口发送转写并解析响应及会话状态，流式文本适配小屏分页"
+    },
+    {
+      "id": "S05",
+      "description": "模拟短/长语音、无声、网络断开、服务超时和权限失败；做简单本地回放或合成语音测试"
+    },
+    {
+      "id": "S06",
+      "description": "V2差异化增强：显式按键开始/停止及可见录音标志；用本地测试语音验证无声、超时、取消。"
+    },
+    {
+      "id": "S07",
+      "description": "授权后配置实机并进行端到端语音交互验证，写明密钥设置和删除音频日志方式"
+    }
+  ],
+  "outputs": [
+    "固件应用源码",
+    "语音、Octop连接配置模板",
+    "交互状态图",
+    "隐私与联通测试记录",
+    "差异化执行记录：Octop按住说话终端；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "用户主动持键才录音且屏幕显示状态"
+    },
+    {
+      "id": "C02",
+      "description": "转写用明确授权后端，外部付费先获准"
+    },
+    {
+      "id": "C03",
+      "description": "临时录音清理、会话ID避免重复"
+    },
+    {
+      "id": "C04",
+      "description": "仅在实测后报告成功"
+    },
+    {
+      "id": "C05",
+      "description": "V2验收：未按键不录音，失败不上传或泄露麦克风数据。"
+    }
+  ],
+  "domain": "hardware",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/octop-passport",
+    "commit": "d7c7f63544fe06139299de483ba56a0102ba084b",
+    "original_skill_paths": [
+      "skills/experience-pr/SKILL.md",
+      "skills/issue-suggestions/SKILL.md",
+      "skills/passport-build/SKILL.md",
+      "skills/passport-debug/SKILL.md",
+      "skills/passport-develop/SKILL.md",
+      "skills/passport-device-test/SKILL.md",
+      "skills/passport-setup/SKILL.md",
+      "skills/plays-archive/SKILL.md"
+    ],
+    "source_status": "success"
+  }
+}

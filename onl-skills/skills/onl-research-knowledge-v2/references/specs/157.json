@@ -1,0 +1,96 @@
+{
+  "number": 157,
+  "title": "多智能体网页研究平台",
+  "trigger": "将模糊调研问题细化，分视角研究、交叉验证并形成有来源的深度报告",
+  "mode": "native-workflow",
+  "role": "适配",
+  "unique_position": "多视角研究对话平台",
+  "upgrade": "按共享主张ID分配角色，交互保留版本和引用，冲突视图移交16/161",
+  "acceptance": "相同发现去重，页面结果可回到证据ID",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "研究主题、决策目的"
+    },
+    {
+      "id": "I02",
+      "description": "时间、地域和范围限制"
+    },
+    {
+      "id": "I03",
+      "description": "必要材料及来源偏好"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "将问题细化为对象、时间、假设、需要决策和关键问题；区分可验证事实与开放判断"
+    },
+    {
+      "id": "S02",
+      "description": "设计五个独立研究方向，例如事实基线、竞争或替代、趋势、风险、反例；明确各路证据需求和工作量"
+    },
+    {
+      "id": "S03",
+      "description": "如果用户明确需要协作且能力可用才并行执行，否则逐路进行，优先权威免费公开或用户材料"
+    },
+    {
+      "id": "S04",
+      "description": "建立主题节点和证据关联图，标来源独立性；补调研交叉缺口，比较相冲突结论的年份、口径和样本"
+    },
+    {
+      "id": "S05",
+      "description": "综合共识、分歧与仍未知的结论，逐条校验引用、记录来源等级和可信度"
+    },
+    {
+      "id": "S06",
+      "description": "V2差异化增强：按共享主张ID分配角色，交互保留版本和引用，冲突视图移交16/161。"
+    },
+    {
+      "id": "S07",
+      "description": "形成执行摘要、证据表、正文、参考文献及建议，给出哪些新证据会改变判断"
+    }
+  ],
+  "outputs": [
+    "研究问题框架",
+    "各路发现和证据地图",
+    "有引用的中文报告",
+    "不确定性、决策与下一步清单",
+    "差异化执行记录：多视角研究对话平台；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "引用能直接支持对应主张"
+    },
+    {
+      "id": "C02",
+      "description": "区分来源独立性且不重复计票"
+    },
+    {
+      "id": "C03",
+      "description": "反面证据和数据缺口不隐瞒"
+    },
+    {
+      "id": "C04",
+      "description": "不自动调用付费研究服务"
+    },
+    {
+      "id": "C05",
+      "description": "V2验收：相同发现去重，页面结果可回到证据ID。"
+    }
+  ],
+  "domain": "research-knowledge",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/claudesdk-research-chat",
+    "commit": "4a7b65233e78f8df5bff9ccbd3ea8cf4297543d3",
+    "original_skill_paths": [
+      ".claude/skills/citation-validator/SKILL.md",
+      ".claude/skills/got-controller/SKILL.md",
+      ".claude/skills/question-refiner/SKILL.md",
+      ".claude/skills/research-executor/SKILL.md",
+      ".claude/skills/synthesizer/SKILL.md"
+    ],
+    "source_status": "success"
+  }
+}

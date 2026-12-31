@@ -1,0 +1,89 @@
+{
+  "number": 128,
+  "title": "图片理解与风格复刻技能",
+  "trigger": "给照片做视觉分析信息板，从参考图总结风格配方，并按需规划新故事风格视频",
+  "mode": "hybrid",
+  "role": "专用",
+  "unique_position": "图像理解与抽象风格配方",
+  "upgrade": "将可观察构图、色盘、镜头和光影与原创主体分离；输出可验证差异和风格板",
+  "acceptance": "不复刻原画面、人脸或商标，主体明确不同",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "用户图片1张或同风格授权参考1–3张"
+    },
+    {
+      "id": "I02",
+      "description": "目的（单图分析/风格抽象/视频）"
+    },
+    {
+      "id": "I03",
+      "description": "原创故事和画幅可选"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "按需求选视觉分析、风格蒸馏或连续制作路线，保存原图像素与来源权限"
+    },
+    {
+      "id": "S02",
+      "description": "用本地程序测真实色值、尺寸和构图网格，从图中裁切细节；模型仅解释可见人物、光影、材质及镜头特点，不猜测不可见身份"
+    },
+    {
+      "id": "S03",
+      "description": "把观察与推测分开，记录可替换的场景描述、统一配色/光源/媒材、中文正负提示及参数建议"
+    },
+    {
+      "id": "S04",
+      "description": "由确定性HTML/Pillow等代码排版原图/色块/注释可视化板和JSON档案，不让生图模型重绘原图或编造色值"
+    },
+    {
+      "id": "S05",
+      "description": "视频路线将风格档案用于原创角色、关键帧与剪辑计划，得到授权再使用视频生成工具"
+    },
+    {
+      "id": "S06",
+      "description": "V2差异化增强：将可观察构图、色盘、镜头和光影与原创主体分离；输出可验证差异和风格板。"
+    },
+    {
+      "id": "S07",
+      "description": "预览并修正文案溢出、错色和没有证据的结论"
+    }
+  ],
+  "outputs": [
+    "16:9视觉分析板或风格板",
+    "风格JSON/Markdown提示配方",
+    "可选原创视频分镜",
+    "差异化执行记录：图像理解与抽象风格配方；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "采样色值和裁切直接来自原图"
+    },
+    {
+      "id": "C02",
+      "description": "避免一比一复制具体图，保持原创场景"
+    },
+    {
+      "id": "C03",
+      "description": "实际排版无文字溢出；视频生成需许可与费用确认"
+    },
+    {
+      "id": "C04",
+      "description": "V2验收：不复刻原画面、人脸或商标，主体明确不同。"
+    }
+  ],
+  "domain": "visual-design",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/glm-image-skills",
+    "commit": "245ddad253bc6b98556a98140dcc5b89adde640c",
+    "original_skill_paths": [
+      "image-style-distill/SKILL.md",
+      "photo-visual-id/SKILL.md",
+      "style-video-episode/SKILL.md"
+    ],
+    "source_status": "success"
+  }
+}

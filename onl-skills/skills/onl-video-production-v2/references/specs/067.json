@@ -1,0 +1,92 @@
+{
+  "number": 67,
+  "title": "剪纸分层动画生成器",
+  "trigger": "把故事/诗词做成有真实分层遮挡和连续运动的剪纸风动画。",
+  "mode": "local-code",
+  "role": "专用",
+  "unique_position": "剪纸分层动画",
+  "upgrade": "建立图层前后关系、轴心、材质与运动路径，测试遮挡和视差",
+  "acceptance": "动态镜头无错误穿层，原图层可编辑",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "用户有权使用的故事脚本及台词"
+    },
+    {
+      "id": "I02",
+      "description": "人物、背景、道具参考与画幅"
+    },
+    {
+      "id": "I03",
+      "description": "时长与配音/素材授权"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "按剧情拆镜头和动作，建立固定角色形态、剪纸边缘、配色、比例和每镜的脚底位置。"
+    },
+    {
+      "id": "S02",
+      "description": "准备原创或有权限的独立 PNG 图层：背景、远景角色、主角、前景；若用色键抠像，检查边缘溢色并裁切透明像素。"
+    },
+    {
+      "id": "S03",
+      "description": "依据实际 PNG 宽高比、脚底坐标与画布安全边界计算缩放，给各角色设明确 zIndex、遮挡和视差，不假装真实3D。"
+    },
+    {
+      "id": "S04",
+      "description": "定义入场、轻微呼吸、移步、退场和镜头运动；主角色动作强化叙事，次角色较柔和，避免无理由同频摆动。"
+    },
+    {
+      "id": "S05",
+      "description": "用本地 TTS/授权语音测得实际时长；原速和1.2倍播放分别计算帧数，只有同步设置播放倍率才缩短章节。"
+    },
+    {
+      "id": "S06",
+      "description": "V2差异化增强：建立图层前后关系、轴心、材质与运动路径，测试遮挡和视差。"
+    },
+    {
+      "id": "S07",
+      "description": "先检查短镜头和全部关键帧，修掉超边、抠图残留、语句提前切场；使用较低并发渲染长片并交付工程。"
+    }
+  ],
+  "outputs": [
+    "逐镜图层和动作表",
+    "透明剪纸资产、配音/字幕时序",
+    "Remotion 工程及预览",
+    "可用环境下最终 MP4",
+    "差异化执行记录：剪纸分层动画；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "显示高度和脚底坐标在画布安全区"
+    },
+    {
+      "id": "C02",
+      "description": "各层遮挡有意义、无残留抠像底色"
+    },
+    {
+      "id": "C03",
+      "description": "动画与原速/变速台词时间严格一致"
+    },
+    {
+      "id": "C04",
+      "description": "所有素材和生成成本获得许可"
+    },
+    {
+      "id": "C05",
+      "description": "V2验收：动态镜头无错误穿层，原图层可编辑。"
+    }
+  ],
+  "domain": "video-production",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/paper-cutout-remotion",
+    "commit": "c198ec99c2985f8ab3abbb454d3788836ea8b6cc",
+    "original_skill_paths": [
+      "SKILL.md"
+    ],
+    "source_status": "success"
+  }
+}

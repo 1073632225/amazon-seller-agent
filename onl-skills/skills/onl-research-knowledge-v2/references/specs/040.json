@@ -1,0 +1,95 @@
+{
+  "number": 40,
+  "title": "大模型知识库",
+  "trigger": "需要把网页、PDF、手稿、聊天笔记等长期编成可维护的个人 Markdown Wiki。",
+  "mode": "local-code",
+  "role": "主流程",
+  "unique_position": "个人Markdown知识库",
+  "upgrade": "建立稳定来源ID、修订日志、过时状态和冲突事实页面",
+  "acceptance": "更新同一事实保留旧来源，回答可引用快照",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "用户提供的素材目录、文件或授权 URL"
+    },
+    {
+      "id": "I02",
+      "description": "知识库主题、受众、保密等级"
+    },
+    {
+      "id": "I03",
+      "description": "现有 Wiki 根目录与分类"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "建立 raw/、wiki/、index 与 log 的目录边界；保留源文件及稳定来源 ID，不重写原始资料。"
+    },
+    {
+      "id": "S02",
+      "description": "采集授权来源并记录文件哈希、作者、日期/URL、访问范围，先去重和内容分块。"
+    },
+    {
+      "id": "S03",
+      "description": "从材料提取事实、定义、人物/方法、决策和待核实项，按实体或主题生成条目，事实旁附稳定来源链接。"
+    },
+    {
+      "id": "S04",
+      "description": "更新条目间双向链接、主题索引和摘要；新证据与旧条目冲突时保留时间线、标注矛盾。"
+    },
+    {
+      "id": "S05",
+      "description": "回答查询时先走索引、再读最相关页面及原证据，不确定则列未收录信息；可选生成综合分析条目，经用户指示纳入库。"
+    },
+    {
+      "id": "S06",
+      "description": "V2差异化增强：建立稳定来源ID、修订日志、过时状态和冲突事实页面。"
+    },
+    {
+      "id": "S07",
+      "description": "运行孤页、断链、过时信息、重复条目及隐私扫描；按需生成 Quartz 静态站点，只在用户授权时发布。"
+    }
+  ],
+  "outputs": [
+    "来源清单及版本日志",
+    "结构化 Markdown Wiki",
+    "带证据的查询答复",
+    "健康检查报告/可选本地静态站",
+    "差异化执行记录：个人Markdown知识库；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "无在用户资料中未见的事实冒充引用"
+    },
+    {
+      "id": "C02",
+      "description": "私密条目不会输出到公共站点"
+    },
+    {
+      "id": "C03",
+      "description": "新旧结论时间和来源可追溯"
+    },
+    {
+      "id": "C04",
+      "description": "链接与索引一致"
+    },
+    {
+      "id": "C05",
+      "description": "V2验收：更新同一事实保留旧来源，回答可引用快照。"
+    }
+  ],
+  "domain": "research-knowledge",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/llm-wiki",
+    "commit": "a877b1ac37b8e75c65c821c1983f9fb57df15c8b",
+    "original_skill_paths": [
+      ".claude/skills/llm-wiki-skill/SKILL.md",
+      ".claude/skills/llm-wiki-skill/deps/baoyu-url-to-markdown/SKILL.md",
+      ".claude/skills/llm-wiki-skill/deps/youtube-transcript/SKILL.md",
+      ".claude/skills/quartz-wiki/SKILL.md"
+    ],
+    "source_status": "success"
+  }
+}

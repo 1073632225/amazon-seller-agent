@@ -1,0 +1,87 @@
+{
+  "number": 130,
+  "title": "漫画故事视频工具",
+  "trigger": "把故事做成60–90秒竖屏走读漫画动画，带描线效果、对白气泡和同步旁白",
+  "mode": "hybrid",
+  "role": "专用",
+  "unique_position": "竖屏走读漫画连续剧",
+  "upgrade": "以角色动线和对白气泡节奏组织竖向滚动、描线和镜头路径",
+  "acceptance": "竖屏阅读顺序、气泡位置和旁白同步",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "原创或授权故事、时长、受众"
+    },
+    {
+      "id": "I02",
+      "description": "人物参考、画风、画幅"
+    },
+    {
+      "id": "I03",
+      "description": "音视频工具"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "将故事分成具有视觉推进的漫画场景，安排角色动作、构图及镜头转换，写成带镜头ID和时长的story.json"
+    },
+    {
+      "id": "S02",
+      "description": "统一原创人物、道具外观及绘画笔触，制作分镜画稿、线稿、前后景层和独立气泡文本"
+    },
+    {
+      "id": "S03",
+      "description": "把每镜线条绘制、景别运动、气泡按语气节奏实现为动画时间点，不将整条片做成静态PPT"
+    },
+    {
+      "id": "S04",
+      "description": "录制或合成原创对白和解说，标记角色声音；字幕与气泡不遮住主体，旁白和动作互补"
+    },
+    {
+      "id": "S05",
+      "description": "用本地动画与FFmpeg模板合并；模型生成新漫画图或语音若收费须先确认，音效及音乐原创"
+    },
+    {
+      "id": "S06",
+      "description": "V2差异化增强：以角色动线和对白气泡节奏组织竖向滚动、描线和镜头路径。"
+    },
+    {
+      "id": "S07",
+      "description": "检查起承转合、角色连续、语音与气泡同步并交带可编辑源文件的成片"
+    }
+  ],
+  "outputs": [
+    "story.json和分镜图",
+    "动画源/时间轴、音轨与字幕",
+    "可行时竖屏MP4",
+    "差异化执行记录：竖屏走读漫画连续剧；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "每场动作能独立推动情节"
+    },
+    {
+      "id": "C02",
+      "description": "镜头时间和语音匹配，不漏对白"
+    },
+    {
+      "id": "C03",
+      "description": "避免复制受保护漫画、人物或音乐"
+    },
+    {
+      "id": "C04",
+      "description": "V2验收：竖屏阅读顺序、气泡位置和旁白同步。"
+    }
+  ],
+  "domain": "video-production",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/comic-story-video",
+    "commit": "c000db48566f188921c7aed91c9e54c78951a396",
+    "original_skill_paths": [
+      "SKILL.md"
+    ],
+    "source_status": "success"
+  }
+}

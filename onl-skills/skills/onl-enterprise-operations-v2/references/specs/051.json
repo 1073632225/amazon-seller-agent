@@ -1,0 +1,106 @@
+{
+  "number": 51,
+  "title": "企业微信智能体工作台",
+  "trigger": "在已授权企业微信中整理客户、会话跟进、会议待办、工单和团队经营看板。",
+  "mode": "hybrid",
+  "role": "适配",
+  "unique_position": "企业微信客户协作接入",
+  "upgrade": "建立客户ID、负责人、会话范围和待办台账，外发消息预览及单次授权",
+  "acceptance": "未授权不发送；已授权回查对应对象",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "明确组织和工作台账号"
+    },
+    {
+      "id": "I02",
+      "description": "联系人/客户清单或用户许可会话"
+    },
+    {
+      "id": "I03",
+      "description": "业务漏斗阶段、责任人及时间区间"
+    },
+    {
+      "id": "I04",
+      "description": "写入/发消息权限"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "先定位企业微信客户、群或会话与数据权限，不读取任务无关的私人会话。"
+    },
+    {
+      "id": "S02",
+      "description": "建立客户唯一 ID、企业/联系人、沟通时间、需求、阶段、负责人、下一步、来源字段；只根据可核实记录填。"
+    },
+    {
+      "id": "S03",
+      "description": "从许可的会议/客户会话提取承诺、待办和待答问题，给服务工单分类、优先级、责任人及阻塞状态。"
+    },
+    {
+      "id": "S04",
+      "description": "按最近有效沟通、明确机会和到期日生成跟进优先级；潜在事实需核实，不以单纯聊天次数判成交概率。"
+    },
+    {
+      "id": "S05",
+      "description": "生成客户摘要、阶段漏斗和回复草稿；未经明确授权不发消息、不转移责任人、不发群广告。"
+    },
+    {
+      "id": "S06",
+      "description": "V2差异化增强：建立客户ID、负责人、会话范围和待办台账，外发消息预览及单次授权。"
+    },
+    {
+      "id": "S07",
+      "description": "授权操作交给可用连接器/CLI并回读；无接口时提供可导入 CRM 数据及下一步草案。"
+    }
+  ],
+  "outputs": [
+    "CRM客户表与跟进列表",
+    "工单及会议行动项",
+    "漏斗/超时看板",
+    "消息草稿与已授权更新结果",
+    "差异化执行记录：企业微信客户协作接入；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "外部联系人的隐私最小化"
+    },
+    {
+      "id": "C02",
+      "description": "同一客户 ID 不重复建档"
+    },
+    {
+      "id": "C03",
+      "description": "所有对外沟通仅在授权后发送"
+    },
+    {
+      "id": "C04",
+      "description": "客户阶段以事实和时间记录为准"
+    },
+    {
+      "id": "C05",
+      "description": "V2验收：未授权不发送；已授权回查对应对象。"
+    }
+  ],
+  "domain": "enterprise-operations",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/wecomcli_crm",
+    "commit": "41f3338d64bef06376951fa6f3be68543122985c",
+    "original_skill_paths": [
+      ".claude/skills/wecomcli-crm/SKILL.md",
+      ".claude/skills/wecomcli-workflow-business-advisor/SKILL.md",
+      ".claude/skills/wecomcli-workflow-content-pipeline/SKILL.md",
+      ".claude/skills/wecomcli-workflow-health-diary/SKILL.md",
+      ".claude/skills/wecomcli-workflow-knowledge-base/SKILL.md",
+      ".claude/skills/wecomcli-workflow-meeting-todo/SKILL.md",
+      ".claude/skills/wecomcli-workflow-morning-brief/SKILL.md",
+      ".claude/skills/wecomcli-workflow-multi-agent-dev/SKILL.md",
+      ".claude/skills/wecomcli-workflow-personal-crm/SKILL.md",
+      ".claude/skills/wecomcli-workflow-social-tracker/SKILL.md",
+      ".claude/skills/wecomcli-workflow-stock-analyzer/SKILL.md"
+    ],
+    "source_status": "success"
+  }
+}

@@ -1,0 +1,164 @@
+[
+  {
+    "number": 4,
+    "title": "商业创意验证器",
+    "id": "business-idea-validator",
+    "trigger": "用多平台真实讨论验证创业点子或拟开发产品的需求",
+    "role": "主流程",
+    "unique_position": "商业假设可证伪验证",
+    "mode": "hybrid"
+  },
+  {
+    "number": 14,
+    "title": "小红书商业创意验证器",
+    "id": "xhs-business-idea-validator",
+    "trigger": "从小红书公开笔记及评论验证国内内容电商或创业想法",
+    "role": "专用",
+    "unique_position": "小红书消费场景及种草验证",
+    "mode": "hybrid"
+  },
+  {
+    "number": 18,
+    "title": "红迪商业创意验证器",
+    "id": "reddit-business-idea-validator",
+    "trigger": "用 Reddit 社区讨论验证出海产品点子或开发需求",
+    "role": "专用",
+    "unique_position": "Reddit创业需求反证",
+    "mode": "hybrid"
+  },
+  {
+    "number": 22,
+    "title": "社媒调研智能体",
+    "id": "social-research-agent",
+    "trigger": "跨 TikTok、抖音、Reddit 等社媒分析舆情、产品需求与竞品",
+    "role": "主流程",
+    "unique_position": "社媒舆情与趋势采样",
+    "mode": "hybrid"
+  },
+  {
+    "number": 23,
+    "title": "亮数据深度调研工具",
+    "id": "bright-data-mcp-research",
+    "trigger": "对电商市场、竞品与产品做公开数据分析，按需接入已授权的 Bright Data MCP",
+    "role": "适配",
+    "unique_position": "Bright Data数据取得适配",
+    "mode": "hybrid"
+  },
+  {
+    "number": 24,
+    "title": "市场洞察技能",
+    "id": "market-insight-claude-skill",
+    "trigger": "将市场事实和用户洞察转成优先级明确的商业机会及小规模验证",
+    "role": "主流程",
+    "unique_position": "市场洞察到商业机会",
+    "mode": "native-workflow"
+  },
+  {
+    "number": 25,
+    "title": "语义搜索企业与市场研究工具",
+    "id": "exa-research-mcp-skill",
+    "trigger": "调查公司、境外贸易、竞品与行业，按需使用 Exa 搜索 MCP",
+    "role": "适配",
+    "unique_position": "实体对齐的企业与贸易调研",
+    "mode": "hybrid"
+  },
+  {
+    "number": 28,
+    "title": "全网商机发现工具",
+    "id": "seekmoney-ai",
+    "trigger": "从多个短视频和社区平台发现真实商业痛点并排序选题",
+    "role": "主流程",
+    "unique_position": "机会池到独立验证计划",
+    "mode": "hybrid"
+  },
+  {
+    "number": 86,
+    "title": "小红书业务创意验证技能",
+    "id": "xhs-business-validator-skill",
+    "trigger": "根据小红书公开内容和用户样本评估商业创意、购买意图和目标市场需求。",
+    "role": "专用",
+    "unique_position": "小红书MVP付费实验",
+    "mode": "hybrid"
+  },
+  {
+    "number": 110,
+    "title": "用户需求洞察对话平台",
+    "id": "claudesdk-market-insight-chat",
+    "trigger": "按用户画像、情绪、机会的三段法分析真实反馈，生成可验证的商业机会",
+    "role": "适配",
+    "unique_position": "多轮需求证据工作台",
+    "mode": "native-workflow"
+  },
+  {
+    "number": 111,
+    "title": "语义搜索对话调研平台",
+    "id": "claudesdk-exa-chat",
+    "trigger": "对企业、目标国家市场或竞品进行对话式证据研究",
+    "role": "适配",
+    "unique_position": "企业调研对话的证据缓存",
+    "mode": "native-workflow"
+  },
+  {
+    "number": 123,
+    "title": "红迪公开调研方法论",
+    "id": "reddit-research",
+    "trigger": "以可核实的Reddit讨论研究品类需求、用户痛点、竞品及商业机会",
+    "role": "专用",
+    "unique_position": "Reddit社区采样方法与口碑",
+    "mode": "native-workflow"
+  },
+  {
+    "number": 133,
+    "title": "小红书副业机会研究",
+    "id": "xhs-tool-sidehustle",
+    "trigger": "研究小红书生态中可开发的独立工具或AI副业需求，生成验证与获客实验计划",
+    "role": "专用",
+    "unique_position": "工具型副业获客实验",
+    "mode": "native-workflow"
+  },
+  {
+    "number": 137,
+    "title": "抖音商业创意验证器",
+    "id": "douyin-business-validator",
+    "trigger": "从抖音公开视频和评论验证商业点子、产品需求或地方生意的可行性",
+    "role": "专用",
+    "unique_position": "抖音生意创意可行性",
+    "mode": "hybrid"
+  },
+  {
+    "number": 140,
+    "title": "招聘线索客户开发",
+    "id": "hiring-signal-leadgen",
+    "trigger": "根据招聘需求和公开地图门店反推 B2B 潜在客户，制作有据可查的线索清单",
+    "role": "专用",
+    "unique_position": "B2B客户线索研究",
+    "mode": "native-workflow"
+  },
+  {
+    "number": 141,
+    "title": "独立工具副业研究",
+    "id": "tool-sidehustle",
+    "trigger": "通过真实搜索长尾需求确定可开发、引流、变现的轻量在线工具",
+    "role": "主流程",
+    "unique_position": "可变现轻量工具机会研究",
+    "mode": "hybrid"
+  },
+  {
+    "number": 159,
+    "title": "跨平台社媒调研对话工具",
+    "id": "claudesdk-social-chat",
+    "trigger": "跨多平台围绕话题、品牌或账号进行社媒研究，形成引文和趋势报告",
+    "role": "适配",
+    "unique_position": "多轮社媒调研证据工作台",
+    "mode": "hybrid"
+  },
+  {
+    "number": 165,
+    "title": "海外社交媒体调研",
+    "id": "overseas-social-research",
+    "trigger": "从 TikTok、Instagram、YouTube、Reddit、X 验证美国或海外市场需求与出海产品机会",
+    "role": "主流程",
+    "unique_position": "美国/海外市场原始需求验证",
+    "mode": "hybrid"
+  }
+]

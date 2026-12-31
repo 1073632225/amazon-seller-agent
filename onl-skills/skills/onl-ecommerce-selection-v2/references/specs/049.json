@@ -1,0 +1,99 @@
+{
+  "number": 49,
+  "title": "跨境电商智能知识库",
+  "trigger": "建立可持续更新的跨境电商实操知识库，整理 Amazon/TikTok/1688、广告、FBA、专利及合规资料。",
+  "mode": "local-code",
+  "role": "专用",
+  "unique_position": "跨境电商版本化知识库",
+  "upgrade": "为政策、费用、案例加站点、时间、有效期和证据；区分用户实绩与模型假设",
+  "acceptance": "过期费率不再当当前结论，保留历史版本",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "用户拥有的选品案例、SOP、链接与代码"
+    },
+    {
+      "id": "I02",
+      "description": "站点/渠道、产品类目和时间范围"
+    },
+    {
+      "id": "I03",
+      "description": "现有 Wiki 路径与保密边界"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "按选品、供应链、合规、Listing、广告、FBA 物流、库存、售后和自动化建立主题索引。"
+    },
+    {
+      "id": "S02",
+      "description": "录入案例的 ASIN、站点、日期、成本/物流参数、结果、证据网址及数据类别，保持实时事实与历史估计分离。"
+    },
+    {
+      "id": "S03",
+      "description": "从案例归纳可复用 SOP、决策门槛、失败原因和反例；政策或费用加有效日期与需复查标识。"
+    },
+    {
+      "id": "S04",
+      "description": "为 ACOS30%、净利≥20%、子体月销≥50、轻小件等用户默认筛选标准建立独立可变的规则页，避免误写成平台政策。"
+    },
+    {
+      "id": "S05",
+      "description": "通过双向链接连接产品研究、专利证据、供应商、实操和代码，保留冲突与未知信息。"
+    },
+    {
+      "id": "S06",
+      "description": "V2差异化增强：为政策、费用、案例加站点、时间、有效期和证据；区分用户实绩与模型假设。"
+    },
+    {
+      "id": "S07",
+      "description": "为问答建立主题导航并进行陈旧费率、断链、重复 ASIN、隐私和秘钥扫描；默认仅本地发布预览。"
+    }
+  ],
+  "outputs": [
+    "跨境电商 Markdown Wiki",
+    "带来源的产品案例页及 SOP",
+    "规则、政策/费率复查台账",
+    "本地静态预览与健康检查",
+    "差异化执行记录：跨境电商版本化知识库；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "卖家后台/账号/密钥不得进入公开 Wiki"
+    },
+    {
+      "id": "C02",
+      "description": "政策规则和个人利润门槛分开"
+    },
+    {
+      "id": "C03",
+      "description": "SKU/父子体和估算性质标注"
+    },
+    {
+      "id": "C04",
+      "description": "过期数据明确复查日期"
+    },
+    {
+      "id": "C05",
+      "description": "V2验收：过期费率不再当当前结论，保留历史版本。"
+    }
+  ],
+  "domain": "ecommerce-selection",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/kj-llm-wiki",
+    "commit": "caf6e8bc5ef62387fe05b6f280edc109ee5aace1",
+    "original_skill_paths": [
+      ".claude/skills/effective-harnesses/SKILL.md",
+      ".claude/skills/lark-base/SKILL.md",
+      ".claude/skills/lark-doc/SKILL.md",
+      ".claude/skills/lark-shared/SKILL.md",
+      ".claude/skills/lark-wiki/SKILL.md",
+      ".claude/skills/llm-wiki-skill/SKILL.md",
+      ".claude/skills/llm-wiki-skill/deps/baoyu-url-to-markdown/SKILL.md",
+      ".claude/skills/llm-wiki-skill/deps/youtube-transcript/SKILL.md"
+    ],
+    "source_status": "success"
+  }
+}

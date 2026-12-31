@@ -1,0 +1,95 @@
+{
+  "number": 151,
+  "title": "央广网络电台",
+  "trigger": "在 AI Passport 上构建央广官方电台目录浏览及 HLS/AAC 播放器",
+  "mode": "local-code",
+  "role": "专用",
+  "unique_position": "央广节目目录与合法播放",
+  "upgrade": "使用官方可用目录和合法播放方式，设计HLS/AAC状态、失败提示与自动恢复",
+  "acceptance": "不绕过限制或下载节目，测试用合成/授权流",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "板型、固件与网络环境"
+    },
+    {
+      "id": "I02",
+      "description": "radio.cn官方节目目录及授权收听路径"
+    },
+    {
+      "id": "I03",
+      "description": "用户允许的音频功能"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "查询官方节目及技术文档中的公开播放格式和目录，不绕过访问限制或不足的授权"
+    },
+    {
+      "id": "S02",
+      "description": "针对HLS/AAC与设备限制设计队列：播放列表解析、片段处理、解码、时序、缓冲与重连"
+    },
+    {
+      "id": "S03",
+      "description": "实现三键频道选择、播放/暂停、错误/网络信息显示；建立频道配置和更新机制"
+    },
+    {
+      "id": "S04",
+      "description": "通过本地合成音频或明确可使用的测试流检查分片切换、解码延迟和断线恢复；不下载受保护音乐内容"
+    },
+    {
+      "id": "S05",
+      "description": "V2差异化增强：使用官方可用目录和合法播放方式，设计HLS/AAC状态、失败提示与自动恢复。"
+    },
+    {
+      "id": "S06",
+      "description": "对固件内存、耗电、长时间运行和失败回退设置保守边界；用户授权部署前先提供回滚方式"
+    }
+  ],
+  "outputs": [
+    "播放器源码与频道配置模板",
+    "协议与网络结构说明",
+    "音频管线及异常测试表",
+    "固件构建包（可用工具链时）",
+    "差异化执行记录：央广节目目录与合法播放；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "目录基于官方信息，不杜撰可播地址"
+    },
+    {
+      "id": "C02",
+      "description": "本地测试无连续音频丢失或卡死"
+    },
+    {
+      "id": "C03",
+      "description": "不缓存、重发布受保护节目或音乐"
+    },
+    {
+      "id": "C04",
+      "description": "未有硬件则明确只做模拟/代码测试"
+    },
+    {
+      "id": "C05",
+      "description": "V2验收：不绕过限制或下载节目，测试用合成/授权流。"
+    }
+  ],
+  "domain": "hardware",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/ai-passport-cnr-radio",
+    "commit": "14b05d0b6f1169fe43247530a8edf45557125cc1",
+    "original_skill_paths": [
+      "skills/experience-pr/SKILL.md",
+      "skills/issue-suggestions/SKILL.md",
+      "skills/passport-build/SKILL.md",
+      "skills/passport-debug/SKILL.md",
+      "skills/passport-develop/SKILL.md",
+      "skills/passport-device-test/SKILL.md",
+      "skills/passport-setup/SKILL.md",
+      "skills/plays-archive/SKILL.md"
+    ],
+    "source_status": "success"
+  }
+}

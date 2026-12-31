@@ -1,0 +1,100 @@
+{
+  "number": 25,
+  "title": "语义搜索企业与市场研究工具",
+  "trigger": "调查公司、境外贸易、竞品与行业，按需使用 Exa 搜索 MCP",
+  "mode": "hybrid",
+  "role": "适配",
+  "unique_position": "实体对齐的企业与贸易调研",
+  "upgrade": "以法定主体、官网、地理和时间建立实体键，对同名冲突作隔离核验",
+  "acceptance": "企业事实引用匹配该主体，不混用不同财期",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "公司/产品/行业名及地域"
+    },
+    {
+      "id": "I02",
+      "description": "研究目标与深度、时间窗口"
+    },
+    {
+      "id": "I03",
+      "description": "批准的搜索工具/Exa API"
+    },
+    {
+      "id": "I04",
+      "description": "输出字段和数据预算"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "确认目标实体的法定名称、网站和地区，消除同名公司；对贸易研究定义HS/渠道，对于行业定义细分领域"
+    },
+    {
+      "id": "S02",
+      "description": "将查询按官网、财报/公告、新闻、研究资料、公开人员信息类别组织；优先官方原始来源，免费工具先行"
+    },
+    {
+      "id": "S03",
+      "description": "需要Exa时先读当前 MCP 工具列表、搜索参数、价格与限额，用户明确同意后才执行；按初始结果逐层扩展但设置预算边界"
+    },
+    {
+      "id": "S04",
+      "description": "提取每条来源的事实、发布日期、URL和可信度；不够相关的丢弃，新调查只沿关键未知展开"
+    },
+    {
+      "id": "S05",
+      "description": "对收入、客户、竞品和行业指标找独立证据核对并区分时间/币种；对个人信息仅记录公开职业信息"
+    },
+    {
+      "id": "S06",
+      "description": "V2差异化增强：以法定主体、官网、地理和时间建立实体键，对同名冲突作隔离核验。"
+    },
+    {
+      "id": "S07",
+      "description": "将公司画像、竞品定位、行业走势、风险和机会压成结构化表和带引用简报"
+    }
+  ],
+  "outputs": [
+    "目标公司及竞品资料表",
+    "行业趋势、风险和机会",
+    "引用清单及调查范围",
+    "差异化执行记录：实体对齐的企业与贸易调研；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "避免把同名公司或关联实体混为一谈"
+    },
+    {
+      "id": "C02",
+      "description": "新闻发生日期和发布日期分开"
+    },
+    {
+      "id": "C03",
+      "description": "外部搜索付费未批准则不调用"
+    },
+    {
+      "id": "C04",
+      "description": "V2验收：企业事实引用匹配该主体，不混用不同财期。"
+    }
+  ],
+  "domain": "market-research",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/exa-research-mcp-skill",
+    "commit": "6a345be5df349e00c7c468e5d5d09ac7bf8d09b1",
+    "original_skill_paths": [
+      ".agents/skills/company-research/SKILL.md",
+      ".agents/skills/effective-harnesses/SKILL.md",
+      ".agents/skills/foreign-trade-research/SKILL.md",
+      ".claude/skills/company-research/SKILL.md",
+      ".claude/skills/effective-harnesses/SKILL.md",
+      ".claude/skills/foreign-trade-research/SKILL.md",
+      "skills/company-research/SKILL.md",
+      "skills/effective-harnesses/SKILL.md",
+      "skills/foreign-trade-research/SKILL.md",
+      "skills/renewable-market-research/SKILL.md"
+    ],
+    "source_status": "success"
+  }
+}

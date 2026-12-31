@@ -1,0 +1,92 @@
+[
+  {
+    "number": 3,
+    "title": "股票智能分析系统",
+    "id": "a-stock-analysis",
+    "trigger": "基于行情、财报、资金和情绪对 A 股上市公司进行研究",
+    "role": "专用",
+    "unique_position": "A股行情、财务及资金面当日快照",
+    "mode": "hybrid"
+  },
+  {
+    "number": 13,
+    "title": "股票深度研究智能体",
+    "id": "claude-code-stock-deep-research-agent",
+    "trigger": "对A股、港股或美股公司按八阶段做基本面尽调和估值情景分析",
+    "role": "主流程",
+    "unique_position": "多市场公司长期基本面尽调",
+    "mode": "hybrid"
+  },
+  {
+    "number": 59,
+    "title": "智能投研助手",
+    "id": "ai-investor",
+    "trigger": "用户提出股票、投资组合分析或市场/产品机会研究时，对不同问题分别进行证据型研究。",
+    "role": "专用",
+    "unique_position": "个人投研仪表与情景假设",
+    "mode": "native-workflow"
+  },
+  {
+    "number": 97,
+    "title": "多智能体股票分析系统",
+    "id": "crewai-stock-analysis-system",
+    "trigger": "对单只或一篮子股票做分工式基本面、技术面、行业与风险分析，以及授权的阈值监测。",
+    "role": "专用",
+    "unique_position": "多智能体股票独立分工",
+    "mode": "hybrid"
+  },
+  {
+    "number": 98,
+    "title": "企业级智能金融分析系统",
+    "id": "autogen-financial-analysis",
+    "trigger": "根据真实财务/市场数据计算投资组合风险、压力、因子回测与蒙特卡洛情景。",
+    "role": "专用",
+    "unique_position": "企业级金融多智能体会审",
+    "mode": "hybrid"
+  },
+  {
+    "number": 101,
+    "title": "多智能体股票投研系统",
+    "id": "investment-agent-langgraph-crewai",
+    "trigger": "分析指定A股公司的市场、基本面、技术面、市场情绪及估值，提供教育研究报告",
+    "role": "专用",
+    "unique_position": "可编排的股票多阶段投研",
+    "mode": "hybrid"
+  },
+  {
+    "number": 106,
+    "title": "恒生科技年度智能全景报告",
+    "id": "hstech-2026-ai-summary",
+    "trigger": "对恒生科技指数指定日期成分股做年度AI产业与财务主题的全景梳理",
+    "role": "专用",
+    "unique_position": "恒生科技定期资料分析",
+    "mode": "native-workflow"
+  },
+  {
+    "number": 109,
+    "title": "股票财经图表对话助手",
+    "id": "claudesdk-financial-chart-chat",
+    "trigger": "用自然语言查询A股财经指标并自动生成有出处的专业图表",
+    "role": "专用",
+    "unique_position": "财务行情的对话式可视化",
+    "mode": "local-code"
+  },
+  {
+    "number": 119,
+    "title": "股票尽调一体化引擎",
+    "id": "stock-deep-research",
+    "trigger": "对股票进行系统八阶段研究、财务交叉验证与来源评级，不提供买卖指令",
+    "role": "主流程",
+    "unique_position": "八阶段证据评级与反证",
+    "mode": "native-workflow"
+  },
+  {
+    "number": 160,
+    "title": "八阶段股票尽调对话工具",
+    "id": "claudesdk-stock-chat",
+    "trigger": "对股票代码或公司名称进行八阶段尽调，检查风险和估值假设",
+    "role": "适配",
+    "unique_position": "八阶段尽调交互及敏感性复算",
+    "mode": "native-workflow"
+  }
+]

@@ -1,0 +1,92 @@
+{
+  "number": 158,
+  "title": "电商评论画像与看板",
+  "trigger": "上传电商评论 CSV/Excel，完成 VOC 标签、人群画像、可视化和产品改进分析",
+  "mode": "local-code",
+  "role": "专用",
+  "unique_position": "可筛选VOC趋势看板",
+  "upgrade": "使用5/102规范化标签，按变体、时间、星级切片做分母动态计算和导出",
+  "acceptance": "切片行数、标签覆盖及缺失一致，图表可复算",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "评论文件及语言"
+    },
+    {
+      "id": "I02",
+      "description": "字段定义（星级、时间、ASIN、评论文本）"
+    },
+    {
+      "id": "I03",
+      "description": "目标品、子体和研究目的"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "读取并校验表头、编码和样本时间，删除重复、明显空值、个人敏感信息；保留匿名行ID"
+    },
+    {
+      "id": "S02",
+      "description": "按平台、ASIN/子体、时间和星级分组，建立可追溯的抽样策略；不混淆父体聚合与子体"
+    },
+    {
+      "id": "S03",
+      "description": "制定八类标签：人群、场景、功能、质量、服务、体验、市场、情感；细分用户场景、渠道、功能诉求、耐用、物流、易用、设计、包装、复购、推荐、信息量等，支持多标签和未知"
+    },
+    {
+      "id": "S04",
+      "description": "逐条标签并为重要痛点附评论匿名ID与短引文，抽样人工复核；计算出现率、严重度、评分分布与跨子体差异"
+    },
+    {
+      "id": "S05",
+      "description": "绘制星级、主题占比、时期趋势、痛点矩阵及高价值需求；对小样本或偏差显示提示"
+    },
+    {
+      "id": "S06",
+      "description": "V2差异化增强：使用5/102规范化标签，按变体、时间、星级切片做分母动态计算和导出。"
+    },
+    {
+      "id": "S07",
+      "description": "输出改进优先级（频率×严重度×可解决性），区分研发、品控、包装、Listing沟通和服务责任"
+    }
+  ],
+  "outputs": [
+    "脱敏清洗表、标签表",
+    "VOC画像与主题矩阵",
+    "可视化HTML或Excel",
+    "优先级与证据清单",
+    "差异化执行记录：可筛选VOC趋势看板；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "标签统计分母明确、多标签总占比可超过100%"
+    },
+    {
+      "id": "C02",
+      "description": "证据行可追溯且不泄露个人信息"
+    },
+    {
+      "id": "C03",
+      "description": "不能从评论推断实际销量、不把父体算成子体"
+    },
+    {
+      "id": "C04",
+      "description": "图表聚合与清洗表可复算"
+    },
+    {
+      "id": "C05",
+      "description": "V2验收：切片行数、标签覆盖及缺失一致，图表可复算。"
+    }
+  ],
+  "domain": "ecommerce-operations",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/claudesdk-review-chat",
+    "commit": "2abc20e68fc4caa750babef95ea5922c227983fb",
+    "original_skill_paths": [
+      ".claude/skills/simple-review-analyzer/SKILL.md"
+    ],
+    "source_status": "success"
+  }
+}

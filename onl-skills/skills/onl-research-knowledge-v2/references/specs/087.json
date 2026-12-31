@@ -1,0 +1,79 @@
+{
+  "number": 87,
+  "title": "深度求索视频视觉问答",
+  "trigger": "为用户有权提供的视频建立时间轴视觉索引，回答含证据时间戳的问题并切出相关片段。",
+  "mode": "hybrid",
+  "role": "专用",
+  "unique_position": "视频时间轴视觉问答",
+  "upgrade": "按场景切分和时间戳索引，前后相邻帧交叉验证运动、字幕和声轨",
+  "acceptance": "答案定位具体时间段，无法确定时明确未知",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "本地视频、询问内容、语言及是否需OCR/片段"
+    },
+    {
+      "id": "I02",
+      "description": "视频隐私范围、可用视觉模型、采样精度和费用上限"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "读取视频时长、分辨率、音轨和hash；以ffmpeg分段、稀疏采帧，结合场景切换捕获首中尾关键帧；保留每帧真实PTS而非假定固定帧率。"
+    },
+    {
+      "id": "S02",
+      "description": "缓存每段时间码、画面对象、动作、可见文字OCR、对白/ASR及其来源，把可见事实和推断分栏；可用本地识别工具，外部视觉或ASR模型未经明确授权不上传或计费。"
+    },
+    {
+      "id": "S03",
+      "description": "按问题提取实体、术语、时间区间，对卡片做本地关键词/TF-IDF检索；提高命中段采样率，精排与视觉复查重要候选帧。"
+    },
+    {
+      "id": "S04",
+      "description": "依据证据回答，附[MM:SS]或[HH:MM:SS]起止、图帧/OCR与必要简短引用；若找不到则说明遗漏可能，不把抽帧之间未观察到的行为断言为事实。"
+    },
+    {
+      "id": "S05",
+      "description": "V2差异化增强：按场景切分和时间戳索引，前后相邻帧交叉验证运动、字幕和声轨。"
+    },
+    {
+      "id": "S06",
+      "description": "仅对用户提供并有权处理的视频切出相关片段，默认不添加或复用未提供原音乐。导出索引、关键帧和可播放定位片段；同hash优先复用本地缓存。"
+    }
+  ],
+  "outputs": [
+    "时间轴卡片JSON和原始时间戳索引",
+    "带具体时间范围、关键帧的答案",
+    "按授权切出的证据片段",
+    "差异化执行记录：视频时间轴视觉问答；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "时间戳在实际视频范围内且能定位相同内容；VFR视频用PTS"
+    },
+    {
+      "id": "C02",
+      "description": "没有把OCR错误、模型猜测或没看的时间段当作事实"
+    },
+    {
+      "id": "C03",
+      "description": "缓存绑定文件hash和采样策略；无未经授权的上传或费用"
+    },
+    {
+      "id": "C04",
+      "description": "V2验收：答案定位具体时间段，无法确定时明确未知。"
+    }
+  ],
+  "domain": "research-knowledge",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/deepseek-v4-flash-vision-video-rag",
+    "commit": "9b9ce92a40941c299bc8a450917264b4aef3b46c",
+    "original_skill_paths": [
+      "SKILL.md"
+    ],
+    "source_status": "success"
+  }
+}

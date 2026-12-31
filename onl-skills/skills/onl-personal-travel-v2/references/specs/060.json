@@ -1,0 +1,97 @@
+{
+  "number": 60,
+  "title": "周末城市旅行规划",
+  "trigger": "计划周末城市短途游，或发现新开活动并生成路线/地图。",
+  "mode": "native-workflow",
+  "role": "主流程",
+  "unique_position": "周末旅行双路线比较",
+  "upgrade": "至少给省时与慢游两个方案，标开放时间、通勤和预算，预留天气/停业替代",
+  "acceptance": "路线时间加总可行，实时开放核对",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "出发城市和日期"
+    },
+    {
+      "id": "I02",
+      "description": "预算、可用交通工具、人数"
+    },
+    {
+      "id": "I03",
+      "description": "兴趣/体力/住宿偏好"
+    },
+    {
+      "id": "I04",
+      "description": "是否追近期新活动"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "按出行窗口估算可达地点与往返时间，筛去时间成本过高的目的地。"
+    },
+    {
+      "id": "S02",
+      "description": "根据时令、天气、营业日期、活动门票及预约状态查找可验证的景点和新活动；来源以官方或最新页面为准。"
+    },
+    {
+      "id": "S03",
+      "description": "挑首选方案和备选，按地理相邻性安排景点、餐饮、休息和住宿；注明真实公共交通/自驾和步行距离。"
+    },
+    {
+      "id": "S04",
+      "description": "给每个时间段设置缓冲及雨天/满员替代项，新活动模式突出开业日期或活动期间并核查是否在旅行日期。"
+    },
+    {
+      "id": "S05",
+      "description": "计算人均/总预算区间、时间表和路线图或地图链接，列尚未核实的费用与预订窗口。"
+    },
+    {
+      "id": "S06",
+      "description": "V2差异化增强：至少给省时与慢游两个方案，标开放时间、通勤和预算，预留天气/停业替代。"
+    },
+    {
+      "id": "S07",
+      "description": "如果用户想预订，先对具体商家和金额获得授权；计划本身不替用户付款。"
+    }
+  ],
+  "outputs": [
+    "周末行程表及预算",
+    "可靠地图/地点链接与路线",
+    "新活动短名单及备选",
+    "需提前预订和天气风险",
+    "差异化执行记录：周末旅行双路线比较；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "营业时间、活动日期、交通信息为当前可验证"
+    },
+    {
+      "id": "C02",
+      "description": "预算分项加总且币种一致"
+    },
+    {
+      "id": "C03",
+      "description": "不编造地址或地图坐标"
+    },
+    {
+      "id": "C04",
+      "description": "未授权不预订酒店/门票"
+    },
+    {
+      "id": "C05",
+      "description": "V2验收：路线时间加总可行，实时开放核对。"
+    }
+  ],
+  "domain": "personal-travel",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/weekend-city-trip",
+    "commit": "99143708244d1e3f30b183782afff679d28ff634",
+    "original_skill_paths": [
+      "skills/weekend-city-trip/SKILL.md",
+      "skills/weekend-newplay-map/SKILL.md"
+    ],
+    "source_status": "success"
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "number": 12,
+  "title": "百炼智能聊天框",
+  "trigger": "开发使用阿里云百炼或本地模拟模型的轻量多轮聊天网页",
+  "mode": "local-code",
+  "role": "适配",
+  "unique_position": "轻量百炼或本地聊天界面",
+  "upgrade": "新增流式断连恢复、请求限额、错误卡片与脱敏日志；以mock先实现",
+  "acceptance": "慢流、断线、无秘钥三用例均不泄露或假成功",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "目标模型和已批准接口"
+    },
+    {
+      "id": "I02",
+      "description": "可用开发环境"
+    },
+    {
+      "id": "I03",
+      "description": "会话保留和身份验证要求"
+    },
+    {
+      "id": "I04",
+      "description": "流式与非流式功能需求"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "设计前后端边界：浏览器渲染、后端保存对话及服务端调用，秘钥来自环境变量并不发到前端"
+    },
+    {
+      "id": "S02",
+      "description": "实现会话ID与消息序号，对历史设置上下文上限；写入失败时保留未提交输入"
+    },
+    {
+      "id": "S03",
+      "description": "实现 SSE 事件格式（片段、结束、错误），前端增量拼接与取消；中途失败不重复已有文本，非流式退回需明确标记"
+    },
+    {
+      "id": "S04",
+      "description": "Markdown 通过安全白名单渲染，禁用任意HTML，CORS限制可信来源，避免日志泄露"
+    },
+    {
+      "id": "S05",
+      "description": "V2差异化增强：新增流式断连恢复、请求限额、错误卡片与脱敏日志；以mock先实现。"
+    },
+    {
+      "id": "S06",
+      "description": "先用本地 mock 测试流式、多轮、断网、取消、空回复和移动布局；连接真实百炼前查官方接口与额度并获批准"
+    }
+  ],
+  "outputs": [
+    "可运行前端/后端源代码",
+    "独立mock服务和测试",
+    "环境变量示例与启动方法",
+    "差异化执行记录：轻量百炼或本地聊天界面；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "前端无真实密钥且外部输入不会执行脚本"
+    },
+    {
+      "id": "C02",
+      "description": "SSE结束/错误/重连行为可验证"
+    },
+    {
+      "id": "C03",
+      "description": "未获批准不调用付费百炼API"
+    },
+    {
+      "id": "C04",
+      "description": "V2验收：慢流、断线、无秘钥三用例均不泄露或假成功。"
+    }
+  ],
+  "domain": "enterprise-operations",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/bailian_ai_chatbox",
+    "commit": "12e11fb2376c4d6c2351b4b94037a4abf73fd0ac",
+    "original_skill_paths": [],
+    "source_status": "success"
+  }
+}

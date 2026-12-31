@@ -1,0 +1,29 @@
+[
+  {
+    "number": 9,
+    "title": "智能简历筛选系统",
+    "id": "llm-agent-resume",
+    "trigger": "为招聘团队整理简历和岗位要求并提供基于能力证据的人工评审辅助",
+    "role": "主流程",
+    "unique_position": "雇主侧岗位证据评审",
+    "mode": "hybrid"
+  },
+  {
+    "number": 10,
+    "title": "简历匹配器",
+    "id": "resume-matcher-agent-cn",
+    "trigger": "帮助求职者按指定JD优化真实简历和ATS可读性",
+    "role": "专用",
+    "unique_position": "候选人侧ATS真实匹配",
+    "mode": "local-code"
+  },
+  {
+    "number": 85,
+    "title": "简历批评家",
+    "id": "resume-matcher-skill",
+    "trigger": "解析简历与目标岗位JD，审计证据、匹配度和可读性，交付可编辑的求职材料。",
+    "role": "专用",
+    "unique_position": "独立简历可读性与可信度审计",
+    "mode": "native-workflow"
+  }
+]

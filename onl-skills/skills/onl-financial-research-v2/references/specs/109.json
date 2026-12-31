@@ -1,0 +1,87 @@
+{
+  "number": 109,
+  "title": "股票财经图表对话助手",
+  "trigger": "用自然语言查询A股财经指标并自动生成有出处的专业图表",
+  "mode": "local-code",
+  "role": "专用",
+  "unique_position": "财务行情的对话式可视化",
+  "upgrade": "建立数据频率、复权、币种和日期锁；图表与原始计算字段一并导出",
+  "acceptance": "图标轴与时间正确、数字可从行情重算",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "股票代码或公司名、财务期间、指标"
+    },
+    {
+      "id": "I02",
+      "description": "对比证券和图表偏好"
+    },
+    {
+      "id": "I03",
+      "description": "已有CSV或可用公开行情源"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "解析公司与证券代码及对比基准，明确交易时间、财务指标及币种"
+    },
+    {
+      "id": "S02",
+      "description": "可用时从BaoStock或其他授权免费源取得数据，失败可切至AkShare或官方财报，记录切换与时间"
+    },
+    {
+      "id": "S03",
+      "description": "将日期与字段映射成统一长表，修正同比口径、复权、停牌缺失值及财务披露时滞"
+    },
+    {
+      "id": "S04",
+      "description": "根据问题选收入利润柱线、毛利率趋势、价格走势、同业对比、利润结构或财务指标图，准确标注坐标"
+    },
+    {
+      "id": "S05",
+      "description": "用Python或本地可用图表工具生成PNG/SVG及数据CSV，同步记录获取和计算日志"
+    },
+    {
+      "id": "S06",
+      "description": "V2差异化增强：建立数据频率、复权、币种和日期锁；图表与原始计算字段一并导出。"
+    },
+    {
+      "id": "S07",
+      "description": "阐明图中趋势与异常，并明确哪些可能由口径改变所致"
+    }
+  ],
+  "outputs": [
+    "原始/清洗CSV",
+    "专业图表及说明",
+    "数据获取日志",
+    "差异化执行记录：财务行情的对话式可视化；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "财务的季度/年度及股价复权口径不混用"
+    },
+    {
+      "id": "C02",
+      "description": "图表数值可从表重算"
+    },
+    {
+      "id": "C03",
+      "description": "中文字体正常且单位、时间及来源完整"
+    },
+    {
+      "id": "C04",
+      "description": "V2验收：图标轴与时间正确、数字可从行情重算。"
+    }
+  ],
+  "domain": "financial-research",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/claudesdk-financial-chart-chat",
+    "commit": "4f8d3ca72eb5f6046c9c66a33fca311fa813ace9",
+    "original_skill_paths": [
+      ".claude/skills/financial-charts/SKILL.md"
+    ],
+    "source_status": "success"
+  }
+}

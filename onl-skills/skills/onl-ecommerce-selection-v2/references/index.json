@@ -1,0 +1,74 @@
+[
+  {
+    "number": 44,
+    "title": "亚马逊深度分析技能",
+    "id": "amazon-skills-liang",
+    "trigger": "用户要以真实 Amazon US 数据开展 ASIN 深度研究、关键词、竞品、Listing、广告或利润工作。",
+    "role": "主流程",
+    "unique_position": "Amazon免费证据驱动的综合快速决策",
+    "mode": "hybrid"
+  },
+  {
+    "number": 49,
+    "title": "跨境电商智能知识库",
+    "id": "kj-llm-wiki",
+    "trigger": "建立可持续更新的跨境电商实操知识库，整理 Amazon/TikTok/1688、广告、FBA、专利及合规资料。",
+    "role": "专用",
+    "unique_position": "跨境电商版本化知识库",
+    "mode": "local-code"
+  },
+  {
+    "number": 53,
+    "title": "亚马逊选品全维度分析工具",
+    "id": "amazon-sorftime-research",
+    "trigger": "用 Sorftime、卖家精灵、西柚或 Sif（明确授权时）开展亚马逊全品类/Listing/关键词/评论/1688深度选品研究。",
+    "role": "主流程",
+    "unique_position": "高证据全链路深度选品",
+    "mode": "hybrid"
+  },
+  {
+    "number": 76,
+    "title": "跨境短视频商城数据分析技能",
+    "id": "fastmoss-rpa-skills",
+    "trigger": "读取已授权FastMoss榜单/趋势或用户CSV，分析美国TikTok Shop商品与达人市场。",
+    "role": "适配",
+    "unique_position": "TikTok Shop数据取数与增速复核",
+    "mode": "hybrid"
+  },
+  {
+    "number": 79,
+    "title": "卖家精灵亚马逊工具集",
+    "id": "sellersprite-rpa-skills",
+    "trigger": "在用户授权的卖家精灵页面或导出文件中进行亚马逊选品、关键词、市场、ABA和竞品研究。",
+    "role": "适配",
+    "unique_position": "卖家精灵授权读数与子体校验",
+    "mode": "hybrid"
+  },
+  {
+    "number": 80,
+    "title": "亚马逊第三方选品工具集",
+    "id": "sorftime-rpa-skills",
+    "trigger": "读取Sorftime授权页面或报表，完成多站点亚马逊十一类选品和查品分析。",
+    "role": "适配",
+    "unique_position": "Sorftime等数据口径对照",
+    "mode": "hybrid"
+  },
+  {
+    "number": 103,
+    "title": "亚马逊五十四技能智能助手",
+    "id": "claudesdk-amazon-skills-chat",
+    "trigger": "在一个入口内按需求调用亚马逊选品、竞品、关键词、Listing、FBA、广告和运营分析流程",
+    "role": "适配",
+    "unique_position": "Amazon运营模块索引与任务分流",
+    "mode": "hybrid"
+  },
+  {
+    "number": 146,
+    "title": "亚马逊运营智能助手",
+    "id": "amazon-ecom-agent",
+    "trigger": "开发或使用本地运营 AI 助手，完成 Amazon US 选品、Listing、图片和广告诊断",
+    "role": "适配",
+    "unique_position": "本地Amazon运营驾驶舱",
+    "mode": "hybrid"
+  }
+]

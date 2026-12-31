@@ -1,0 +1,96 @@
+{
+  "number": 57,
+  "title": "电商图片对话工具",
+  "trigger": "需要交互式电商视觉创作工作台，可以描述商品、上传实拍、自动选模版、生成图组和提示词。",
+  "mode": "hybrid",
+  "role": "适配",
+  "unique_position": "电商图片对话入口",
+  "upgrade": "设图片输入状态、需求确认、事实锚点、版本预览，每次修改只变明确元素",
+  "acceptance": "图片变更前后商品锚点一致",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "商品实拍与文本资料"
+    },
+    {
+      "id": "I02",
+      "description": "目标平台、图组数量、比例及转化任务"
+    },
+    {
+      "id": "I03",
+      "description": "用户许可的生成工具与预算"
+    },
+    {
+      "id": "I04",
+      "description": "已有品牌视觉"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "在输入对话收集真实商品特征和目标场景，区分提示词/Brief 模式和实际生成模式。"
+    },
+    {
+      "id": "S02",
+      "description": "按白底、场景、微距、信息图、尺寸、UGC、包装、网格等场景选择合适模板，逐张明确主卖点和产品位置。"
+    },
+    {
+      "id": "S03",
+      "description": "多图任务创建 Campaign Style Lock：色板、光线、字体、构图、背景和参考图绑定；每张镜头角度有所变化。"
+    },
+    {
+      "id": "S04",
+      "description": "给图生图任务明确必须保留的颜色、尺寸比例、商标包装和附件；遇到未知参数不生成伪文字。"
+    },
+    {
+      "id": "S05",
+      "description": "工作台可提供上传、逐图任务队列、进度、提示词编辑和画廊；无已获许可的生成服务就交付可用提示词模式，付费前确认。"
+    },
+    {
+      "id": "S06",
+      "description": "V2差异化增强：设图片输入状态、需求确认、事实锚点、版本预览，每次修改只变明确元素。"
+    },
+    {
+      "id": "S07",
+      "description": "在画廊逐图比对产品、构图与文案，支持返工单图而不破坏整套配色；导出原图及提示词记录。"
+    }
+  ],
+  "outputs": [
+    "多轮视觉Brief与场景模板匹配",
+    "风格锁和成套图片提示词",
+    "画廊或工作台工程（可选）",
+    "授权生成后的图片资产",
+    "差异化执行记录：电商图片对话入口；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "默认不自动调用收费生图"
+    },
+    {
+      "id": "C02",
+      "description": "参考图锁定产品真实外观"
+    },
+    {
+      "id": "C03",
+      "description": "图组画幅与场景适配平台"
+    },
+    {
+      "id": "C04",
+      "description": "任务队列能保存进度和失败原因"
+    },
+    {
+      "id": "C05",
+      "description": "V2验收：图片变更前后商品锚点一致。"
+    }
+  ],
+  "domain": "visual-design",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/claudesdk-ecom-image-chat",
+    "commit": "caa7c50deec1eea61565f4db541548b216377e07",
+    "original_skill_paths": [
+      ".claude/skills/ecom-details-image/SKILL.md"
+    ],
+    "source_status": "success"
+  }
+}

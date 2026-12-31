@@ -1,0 +1,83 @@
+{
+  "number": 70,
+  "title": "静态加密技能",
+  "trigger": "为本地HTML或静态网站制作密码保护的离线可解密页面与ZIP包。",
+  "mode": "local-code",
+  "role": "专用",
+  "unique_position": "静态文件加密与威胁模型",
+  "upgrade": "明确浏览器可见密文与身份权限边界；使用经过验证的算法及篡改检测",
+  "acceptance": "错误口令和被篡改载荷无法正常解密",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "单个HTML或明确的静态站目录、输出路径"
+    },
+    {
+      "id": "I02",
+      "description": "密码（可生成）、离线资源打包要求、是否需要提示和品牌图标"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "先列出本地文件、图片、字体、CSS、JS与内部链接，区分受保护内容和可公开依赖；默认输出到新目录不覆盖原件。"
+    },
+    {
+      "id": "S02",
+      "description": "采用成熟的Node/WebCrypto加密原语：每个文件随机salt与IV，用PBKDF2-SHA256（100万次，必要时用户指定SHA512）从高熵密码派生独立AES-256-CBC和HMAC-SHA256密钥，对版本、salt、IV、密文先验签再解密；不自行实现密码学。"
+    },
+    {
+      "id": "S03",
+      "description": "构建只含密码输入、密文和解密器的HTML。有本地依赖时内联必要资源并审查第三方网络请求；批量时保持目录结构，避免未加密PDF、图片或原HTML误入发布包。"
+    },
+    {
+      "id": "S04",
+      "description": "生成CSPRNG高熵密码，单独交给用户，不写入构建日志；默认不记住密码、不生成自动解锁URL，若用户确有需要说明片段/存储泄露风险并单独授权。"
+    },
+    {
+      "id": "S05",
+      "description": "在本地安全上下文测试正确密码、错误密码、篡改密文、重新加载、断网与多页面跳转；整理ZIP和哈希。"
+    },
+    {
+      "id": "S06",
+      "description": "V2差异化增强：明确浏览器可见密文与身份权限边界；使用经过验证的算法及篡改检测。"
+    },
+    {
+      "id": "S07",
+      "description": "说明客户端静态加密会下发密文，弱密码可能被离线猜测，解密后的访问者可复制明文；机密生产数据需服务端鉴权，未获用户授权不部署。"
+    }
+  ],
+  "outputs": [
+    "密码保护HTML或整站ZIP",
+    "资源/未加密文件清单、密文校验值和运行说明",
+    "密码独立安全交付",
+    "差异化执行记录：静态文件加密与威胁模型；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "同一输入多次密文不同；篡改一个字节和错误口令均拒绝解锁"
+    },
+    {
+      "id": "C02",
+      "description": "ZIP不含未经同意的明文、密钥或绝对本地路径"
+    },
+    {
+      "id": "C03",
+      "description": "原件仍能打开；无凭据被传至日志或网络"
+    },
+    {
+      "id": "C04",
+      "description": "V2验收：错误口令和被篡改载荷无法正常解密。"
+    }
+  ],
+  "domain": "software-engineering",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/staticshield-skill",
+    "commit": "ebb330943bbd0a6d55ac50cd84feae0fa247f62e",
+    "original_skill_paths": [
+      "SKILL.md"
+    ],
+    "source_status": "success"
+  }
+}

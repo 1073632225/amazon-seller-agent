@@ -1,0 +1,98 @@
+{
+  "number": 47,
+  "title": "智能游戏开发助手",
+  "trigger": "从游戏想法生成可实际运行的 Godot 4 项目，迭代代码、资源及可视化测试。",
+  "mode": "local-code",
+  "role": "专用",
+  "unique_position": "Godot垂直切片游戏开发",
+  "upgrade": "先实现可玩最小关卡和失败重开测试；再增资源和玩法",
+  "acceptance": "真实场景启动、输入、碰撞、重开验证",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "目标游戏类型、平台、玩法和控制"
+    },
+    {
+      "id": "I02",
+      "description": "Godot 版本/已有仓库"
+    },
+    {
+      "id": "I03",
+      "description": "视觉参考及授权资源"
+    },
+    {
+      "id": "I04",
+      "description": "目标交付与性能约束"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "把玩法拆成可验证的垂直切片：输入、角色控制、世界/关卡、状态机、计分/失败与重开。"
+    },
+    {
+      "id": "S02",
+      "description": "建立最小 Godot 4 项目及场景树，编写 GDScript、资源引用和输入映射，先通过 headless 解析。"
+    },
+    {
+      "id": "S03",
+      "description": "为角色、瓦片、UI 与音效定义统一资源规格；先使用原创占位资产，用户授权才生成其余美术。"
+    },
+    {
+      "id": "S04",
+      "description": "实现可玩的最小闭环，再增加关卡、动画、碰撞、保存；保留 README 中的启动和操作方式。"
+    },
+    {
+      "id": "S05",
+      "description": "启动实际场景测试，检查截图中的层级、字体、比例、信号、碰撞和交互，修复实测 Bug。"
+    },
+    {
+      "id": "S06",
+      "description": "V2差异化增强：先实现可玩最小关卡和失败重开测试；再增资源和玩法。"
+    },
+    {
+      "id": "S07",
+      "description": "运行最小玩法回归测试与导出检查，交付源工程及操作视频/截图；未能运行的平台单独列待验收。"
+    }
+  ],
+  "outputs": [
+    "Godot 项目目录、GDScript 和场景",
+    "玩法与资源清单",
+    "运行截图/测试报告",
+    "本地可运行或明确目标平台的构建包",
+    "差异化执行记录：Godot垂直切片游戏开发；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "工程能从入口场景启动"
+    },
+    {
+      "id": "C02",
+      "description": "输入、碰撞、状态转换和重开通过"
+    },
+    {
+      "id": "C03",
+      "description": "不依赖未声明资源或不明付费插件"
+    },
+    {
+      "id": "C04",
+      "description": "不把未测试的导出宣称可用"
+    },
+    {
+      "id": "C05",
+      "description": "V2验收：真实场景启动、输入、碰撞、重开验证。"
+    }
+  ],
+  "domain": "software-engineering",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/Godogen",
+    "commit": "8f315780bf50eea1875e08c8b614930e9d6e8450",
+    "original_skill_paths": [
+      ".claude/skills/godogen/SKILL.md",
+      ".claude/skills/godot-api/SKILL.md",
+      ".claude/skills/visual-qa/SKILL.md"
+    ],
+    "source_status": "success"
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "number": 162,
+  "title": "表格数据分析对话工具",
+  "trigger": "用自然语言分析 CSV/Excel 数据，编写并运行分析代码后输出图表和报告",
+  "mode": "local-code",
+  "role": "适配",
+  "unique_position": "表格对话的可运行分析",
+  "upgrade": "先调用2数据审计，生成短脚本、保留原表，用户改口径按差异只重算相关部分",
+  "acceptance": "关键数字有实际代码运行或明确未运行",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "用户上传的数据文件"
+    },
+    {
+      "id": "I02",
+      "description": "业务问题、指标口径和时间范围"
+    },
+    {
+      "id": "I03",
+      "description": "期望图表与交付格式"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "读取文件清单、工作表、字段、类型、大小和缺值，建立数据字典，保持源文件不变"
+    },
+    {
+      "id": "S02",
+      "description": "根据问题选择描述统计、趋势、分群、相关、漏斗、队列或异常检测等相应技能，明确分母、分组和筛选"
+    },
+    {
+      "id": "S03",
+      "description": "在受控本地环境编写 Python/SQL 代码，不执行表格中嵌入脚本或公式外部连接；清洗、去重处理记录可复现"
+    },
+    {
+      "id": "S04",
+      "description": "计算逻辑指标及对照样例，检查合计、百分比、时区、货币、空值和异常，样本不足不推断因果"
+    },
+    {
+      "id": "S05",
+      "description": "设计适合问题的图表（趋势、散点、柱、分布等），清晰标轴和口径，生成图表及结果表"
+    },
+    {
+      "id": "S06",
+      "description": "V2差异化增强：先调用2数据审计，生成短脚本、保留原表，用户改口径按差异只重算相关部分。"
+    },
+    {
+      "id": "S07",
+      "description": "将结论、限制和下一步行动写入报告，打包执行脚本、脱敏结果、图表及验收说明"
+    }
+  ],
+  "outputs": [
+    "清洗后的数据与字典",
+    "可复算分析代码",
+    "结果表和图表",
+    "中文分析报告",
+    "差异化执行记录：表格对话的可运行分析；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "原始文件不被覆盖"
+    },
+    {
+      "id": "C02",
+      "description": "计算与抽样手算或可复算结果一致"
+    },
+    {
+      "id": "C03",
+      "description": "图表轴/单位/分母明确，缺失不补造"
+    },
+    {
+      "id": "C04",
+      "description": "不外发敏感表格，报告脱敏"
+    },
+    {
+      "id": "C05",
+      "description": "V2验收：关键数字有实际代码运行或明确未运行。"
+    }
+  ],
+  "domain": "data-analytics",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/claudesdk-data-chat",
+    "commit": "0c0c3f3132bb208a5aa38bb473e4ed3f574f5abe",
+    "original_skill_paths": [
+      ".claude/skills/ab-testing-analyzer/SKILL.md",
+      ".claude/skills/attribution-analysis-modeling/SKILL.md",
+      ".claude/skills/code-generator/SKILL.md",
+      ".claude/skills/content-analysis/SKILL.md",
+      ".claude/skills/data-analysis/SKILL.md",
+      ".claude/skills/data-exploration-visualization/SKILL.md",
+      ".claude/skills/data-explorer/SKILL.md",
+      ".claude/skills/funnel-analysis/SKILL.md",
+      ".claude/skills/growth-model-analyzer/SKILL.md",
+      ".claude/skills/hypothesis-generator/SKILL.md",
+      ".claude/skills/internet-data-analysis/SKILL.md",
+      ".claude/skills/ltv-predictor/SKILL.md",
+      ".claude/skills/quality-assurance/SKILL.md",
+      ".claude/skills/recommender-system/SKILL.md",
+      ".claude/skills/regression-analysis-modeling/SKILL.md",
+      ".claude/skills/report-writer/SKILL.md",
+      ".claude/skills/retention-analysis/SKILL.md",
+      ".claude/skills/rfm-customer-segmentation/SKILL.md",
+      ".claude/skills/visualization-specialist/SKILL.md"
+    ],
+    "source_status": "success"
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "number": 115,
+  "title": "后端轻量智能体框架",
+  "trigger": "为后端开发者设计轻量AI服务工具箱，按需求接入检索、Agent、RPA、多模态和数据持久化",
+  "mode": "local-code",
+  "role": "主流程",
+  "unique_position": "轻量工作流API执行底座",
+  "upgrade": "接口契约、队列、取消和重试先做小型服务；用假服务测试并发和超时",
+  "acceptance": "不超预算重试，错误状态可观测",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "业务用例、现有技术栈、输入/输出契约"
+    },
+    {
+      "id": "I02",
+      "description": "允许的组件、数据库及部署环境"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "确定模块边界和最小路径，先写本地FastAPI接口、Pydantic输入验证及可替换的模型接口；默认mock模型"
+    },
+    {
+      "id": "S02",
+      "description": "将文档解析与向量化选为独立任务，保存来源、文档ID和分块元数据"
+    },
+    {
+      "id": "S03",
+      "description": "设计异步任务状态、重试、超时与可审计日志，对允许的RPA目标只走授权渠道"
+    },
+    {
+      "id": "S04",
+      "description": "用工具注册表明确参数schema、许可信任范围和人类确认节点，MongoDB等可选，不强制引入"
+    },
+    {
+      "id": "S05",
+      "description": "按需配置多模态文件上传限制、数据访问控制和结构化输出；凭据仅从环境变量读取"
+    },
+    {
+      "id": "S06",
+      "description": "V2差异化增强：接口契约、队列、取消和重试先做小型服务；用假服务测试并发和超时。"
+    },
+    {
+      "id": "S07",
+      "description": "补单元、集成、失败路径测试与本地运行文档，禁止擅自部署到公网"
+    }
+  ],
+  "outputs": [
+    "项目架构图与接口schema",
+    "最小可运行服务骨架及测试",
+    "配置示例和安全说明",
+    "差异化执行记录：轻量工作流API执行底座；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "启动、健康检查、schema校验与mock调用通过"
+    },
+    {
+      "id": "C02",
+      "description": "恶意路径、越权文件及无权限工具被拒"
+    },
+    {
+      "id": "C03",
+      "description": "不把密钥、用户数据和生产日志提交代码库"
+    },
+    {
+      "id": "C04",
+      "description": "V2验收：不超预算重试，错误状态可观测。"
+    }
+  ],
+  "domain": "software-engineering",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/simple_ai_toolset",
+    "commit": "b7aebadcb5ee21c24efa4c10a142a68a5fd6e7f5",
+    "original_skill_paths": [],
+    "source_status": "success"
+  }
+}

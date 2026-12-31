@@ -1,0 +1,88 @@
+{
+  "number": 11,
+  "title": "脸书广告分析器",
+  "trigger": "分析 Meta/Facebook 广告数据，识别预算浪费和优化试验",
+  "mode": "local-code",
+  "role": "专用",
+  "unique_position": "Meta广告素材及漏斗实验",
+  "upgrade": "用同归因窗比较素材疲劳和落地页，再制作预算不变的A/B实验及熔断线",
+  "acceptance": "对照期与受众口径一致，输出花费影响区间",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "广告导出CSV，含广告层级、日期、目标、花费、展示、点击、转化等"
+    },
+    {
+      "id": "I02",
+      "description": "归因窗口、币种和账户目标"
+    },
+    {
+      "id": "I03",
+      "description": "目标CPA/ROAS或预算边界"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "按广告活动、组、素材、日期和目标标准化，核对货币、点击定义及归因窗口；指标字段缺失标未知"
+    },
+    {
+      "id": "S02",
+      "description": "计算CPM=1000×花费/展示、CTR=点击/展示、CPC=花费/点击、CPA=花费/转化、ROAS=归因收入/花费，分母为零时保留NA"
+    },
+    {
+      "id": "S03",
+      "description": "按相同优化目标和期间比较；互动关注每次对话/互动成本，转化关注CPA及ROAS，流量关注CTR/CPC；低展示、无转化小样本单列"
+    },
+    {
+      "id": "S04",
+      "description": "按组内分位数和卖家业务目标设阈值，列出候选优秀/中等/差广告及评分构件，避免盲用跨目标统一评分"
+    },
+    {
+      "id": "S05",
+      "description": "从曝光到点击、落地页、转化逐段定位瓶颈，区分创意疲劳、受众、落地页和归因延迟"
+    },
+    {
+      "id": "S06",
+      "description": "V2差异化增强：用同归因窗比较素材疲劳和落地页，再制作预算不变的A/B实验及熔断线。"
+    },
+    {
+      "id": "S07",
+      "description": "给出具体测试方案、预算再分配草案及观察期间；真实广告调整或新增投放需另行批准"
+    }
+  ],
+  "outputs": [
+    "清洗后的指标明细",
+    "目标分组评分表",
+    "诊断与预算方案",
+    "可复跑指标脚本",
+    "差异化执行记录：Meta广告素材及漏斗实验；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "广告层级聚合不重复计数"
+    },
+    {
+      "id": "C02",
+      "description": "缺失或零分母时不产生虚假效率指标"
+    },
+    {
+      "id": "C03",
+      "description": "不把小样本和未成熟归因当可靠结果"
+    },
+    {
+      "id": "C04",
+      "description": "V2验收：对照期与受众口径一致，输出花费影响区间。"
+    }
+  ],
+  "domain": "ecommerce-operations",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/facebook-ads-analyzer",
+    "commit": "0fc8cb2faebb470f71774e7aa74c0874e15aa48d",
+    "original_skill_paths": [
+      ".claude/skills/facebook-ads-analyzer/SKILL.md"
+    ],
+    "source_status": "success"
+  }
+}

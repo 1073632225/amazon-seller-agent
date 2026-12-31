@@ -1,0 +1,92 @@
+{
+  "number": 33,
+  "title": "轻量智能体技术栈",
+  "trigger": "构建一个用MCP工具与技能串联、多数据源联动的轻量代理编排运行时",
+  "mode": "local-code",
+  "role": "主流程",
+  "unique_position": "最小可运行多工具编排",
+  "upgrade": "采用工具合同、状态持久化及幂等键，展示无外部模型的mock运行链",
+  "acceptance": "完整结果可重放；任一工具异常可降级",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "任务目标及步骤"
+    },
+    {
+      "id": "I02",
+      "description": "现有MCP服务器和工具声明"
+    },
+    {
+      "id": "I03",
+      "description": "技能规范与模型/本地mock"
+    },
+    {
+      "id": "I04",
+      "description": "权限、预算和运行环境"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "定义技能元数据、输入/输出schema和执行顺序，每步声明依赖的数据和预期工具"
+    },
+    {
+      "id": "S02",
+      "description": "实现MCP客户端初始化、会话维护、tools/list、tools/call及错误解析；凭据由环境变量管理"
+    },
+    {
+      "id": "S03",
+      "description": "为步骤建立上下文状态、参数校验、工具路由和结果规范化；不能确认API schema时不猜测"
+    },
+    {
+      "id": "S04",
+      "description": "每步有预算、超时、状态与有限重试；外部读写分离，付费或敏感动作需确认，人工批准必须与具体工具及参数绑定"
+    },
+    {
+      "id": "S05",
+      "description": "用本地模拟MCP服务器、内存数据和假的LLM测试多数据源联动、缺字段、schema变化和恢复，避免调用实时付费接口"
+    },
+    {
+      "id": "S06",
+      "description": "V2差异化增强：采用工具合同、状态持久化及幂等键，展示无外部模型的mock运行链。"
+    },
+    {
+      "id": "S07",
+      "description": "交付可运行示例、配置、测试日志及接入新技能的示例契约"
+    }
+  ],
+  "outputs": [
+    "架构图及技能schema",
+    "MCP客户端/编排器代码",
+    "模拟server和单元/集成测试",
+    "配置示例",
+    "差异化执行记录：最小可运行多工具编排；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "工具版本差异和未知字段能显式失败"
+    },
+    {
+      "id": "C02",
+      "description": "无密钥、费用阈值和权限检查有效"
+    },
+    {
+      "id": "C03",
+      "description": "复跑不会重复产生写操作"
+    },
+    {
+      "id": "C04",
+      "description": "V2验收：完整结果可重放；任一工具异常可降级。"
+    }
+  ],
+  "domain": "software-engineering",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/Simple-Agentic-Stack",
+    "commit": "2b5994a601956f202b840ab7e9dac498ffb2e9b3",
+    "original_skill_paths": [
+      "skills/ecom-details-image/SKILL.md"
+    ],
+    "source_status": "success"
+  }
+}

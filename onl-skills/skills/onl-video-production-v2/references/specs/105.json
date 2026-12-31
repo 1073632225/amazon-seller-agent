@@ -1,0 +1,88 @@
+{
+  "number": 105,
+  "title": "字节视频模型脚本分镜对话应用",
+  "trigger": "用对话将题材、小说或大纲转成Seedance视频脚本、分镜和制作提示词",
+  "mode": "native-workflow",
+  "role": "适配",
+  "unique_position": "可多轮编辑的视频分镜工作台",
+  "upgrade": "对剧情、角色资产和镜头分别存版本；局部修改只重写相关片段和约束",
+  "acceptance": "未修改段落保持不变，变更记录可追踪",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "故事、角色、风格、时长、画幅"
+    },
+    {
+      "id": "I02",
+      "description": "原创/许可参考图和对白"
+    },
+    {
+      "id": "I03",
+      "description": "目标模型及其已确认规格"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "提炼冲突、人物动机、转折与结尾，按目标时长安排叙事节拍"
+    },
+    {
+      "id": "S02",
+      "description": "生成角色卡、场景与道具表，锁定服装、比例、配色、镜头连续性"
+    },
+    {
+      "id": "S03",
+      "description": "将段落拆成镜头，标注起止时间、景别、机位、主体行动、光线和转场"
+    },
+    {
+      "id": "S04",
+      "description": "按模型单段时长限制拆分长镜头，逐句对白匹配说话动作，写相邻镜头首尾状态"
+    },
+    {
+      "id": "S05",
+      "description": "将镜头描述转换成具体提示词与负面约束，附素材编号和声音设计"
+    },
+    {
+      "id": "S06",
+      "description": "V2差异化增强：对剧情、角色资产和镜头分别存版本；局部修改只重写相关片段和约束。"
+    },
+    {
+      "id": "S07",
+      "description": "输出剪辑时间轴及生成顺序，未经确认仅交制作文件不渲染视频"
+    }
+  ],
+  "outputs": [
+    "分场剧本",
+    "角色/场景/道具资产提示词",
+    "逐镜视频提示词与时间轴",
+    "剪辑及质检清单",
+    "差异化执行记录：可多轮编辑的视频分镜工作台；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "镜头时间无重叠/空段且总长等于目标"
+    },
+    {
+      "id": "C02",
+      "description": "对白可在分配时长内自然完成"
+    },
+    {
+      "id": "C03",
+      "description": "人物、道具和动作衔接一致"
+    },
+    {
+      "id": "C04",
+      "description": "V2验收：未修改段落保持不变，变更记录可追踪。"
+    }
+  ],
+  "domain": "video-production",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/claudesdk-seedance-chat",
+    "commit": "5a93a575a21a4b583bb5d62c9a640c39b8f77060",
+    "original_skill_paths": [
+      ".claude/skills/seedance-storyboard-generator/SKILL.md"
+    ],
+    "source_status": "success"
+  }
+}

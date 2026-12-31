@@ -1,0 +1,80 @@
+{
+  "number": 78,
+  "title": "双风格长文写作技能集",
+  "trigger": "按结构化商业洞察或故事驱动启发两种原创长文路线创作、编辑和排版。",
+  "mode": "native-workflow",
+  "role": "专用",
+  "unique_position": "原创双风格长文结构",
+  "upgrade": "区分分析论证与故事驱动两种结构，按原创事实和用户声线写，禁止复用原作者句段",
+  "acceptance": "同主题可比两种结构，事实和引文核对",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "选题与目标读者、观点、原创经历或证据、篇幅和发布场景"
+    },
+    {
+      "id": "I02",
+      "description": "选择商业分析式或故事启发式，也可提出原创声音偏好"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "先定义读者问题、文章的中心论点及希望读者采取的行动，列出需要事实支撑和无法确认的主张。"
+    },
+    {
+      "id": "S02",
+      "description": "商业洞察路线以问题定义、现实情境、因果链、经济模型/反例和行动方案组织；故事启发路线从具体故事、冲突、认知变化、概念提升到实践收束，两者均保持作者原创声音，不逐句模仿名人或复用其独特表达。"
+    },
+    {
+      "id": "S03",
+      "description": "设计冲突—问题—解答结构、段落逻辑与章节节奏；把论据、案例、定义和引用分开，案例注明真实或假设，未授权内容不复制。"
+    },
+    {
+      "id": "S04",
+      "description": "按大纲连续写首稿，用通俗举例解释抽象结论；控制长短句和留白，以原创简明句强化重点，不从名人金句库拼接。"
+    },
+    {
+      "id": "S05",
+      "description": "V2差异化增强：区分分析论证与故事驱动两种结构，按原创事实和用户声线写，禁止复用原作者句段。"
+    },
+    {
+      "id": "S06",
+      "description": "审查前后论点一致、逻辑跳步、反例与事实出处；删套话和重复段。按平台输出Markdown/PDF草稿，用户确认后方可发布。"
+    }
+  ],
+  "outputs": [
+    "完整大纲与原创长文",
+    "事实核验/引用记录",
+    "编辑后的Markdown或排版PDF",
+    "差异化执行记录：原创双风格长文结构；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "没有假案例、伪造引用、无出处数据或冒用真实作者身份"
+    },
+    {
+      "id": "C02",
+      "description": "每段服务中心论点，结尾有清晰且不过度承诺的行动"
+    },
+    {
+      "id": "C03",
+      "description": "PDF正文字体、页边距与章节完整可读"
+    },
+    {
+      "id": "C04",
+      "description": "V2验收：同主题可比两种结构，事实和引文核对。"
+    }
+  ],
+  "domain": "writing-marketing",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/liurun-bookwriter-skills",
+    "commit": "037aea27afcafbab843c39e03ab977d356073fb2",
+    "original_skill_paths": [
+      "SKILLS/skills/liurun-bookwriter/SKILL.md",
+      "SKILLS/skills/luozhenyu-bookwriter/SKILL.md"
+    ],
+    "source_status": "success"
+  }
+}

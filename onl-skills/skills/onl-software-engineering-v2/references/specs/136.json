@@ -1,0 +1,96 @@
+{
+  "number": 136,
+  "title": "红狐数据接口技能",
+  "trigger": "查找红狐 RedFoxHub 数据接口、参数及状态码，按授权做小样本调用",
+  "mode": "provider-required",
+  "role": "适配",
+  "unique_position": "RedFoxHub接口参数与错误分类",
+  "upgrade": "记录接口版本、平台、请求schema、业务状态、付费上限，mock先验字段",
+  "acceptance": "鉴权失败/限流后停止，费用可追踪",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "平台、目的、目标对象或关键词"
+    },
+    {
+      "id": "I02",
+      "description": "时间范围、需返回字段"
+    },
+    {
+      "id": "I03",
+      "description": "官方接口目录或文档"
+    },
+    {
+      "id": "I04",
+      "description": "用户已有 API 资格、预算（若要调用）"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "从官方文档版本检索平台和操作，比较搜索、账号详情、帖子、评论、榜单等候选接口"
+    },
+    {
+      "id": "S02",
+      "description": "列出实际请求方法、路径、必传可选字段、分页参数和返回字段，不猜测接口名"
+    },
+    {
+      "id": "S03",
+      "description": "形成最小测试请求和可能的扣费范围；未明确获准则只交付请求示例，不发 API"
+    },
+    {
+      "id": "S04",
+      "description": "经批准从用户本地安全环境变量读取令牌，避免日志输出；设置合理超时、限流、页数和预算上限"
+    },
+    {
+      "id": "S05",
+      "description": "解析 HTTP 和业务状态码，区分成功、查无数据、限流、鉴权失败；原始响应保留受控副本"
+    },
+    {
+      "id": "S06",
+      "description": "V2差异化增强：记录接口版本、平台、请求schema、业务状态、付费上限，mock先验字段。"
+    },
+    {
+      "id": "S07",
+      "description": "按平台、对象 ID、采集时间归一化，记录字段缺失及来源；达到请求或预算上限停止"
+    }
+  ],
+  "outputs": [
+    "端点选择表",
+    "可审查请求样例",
+    "经授权的 JSON/CSV 结果",
+    "状态、缺失及费用记录",
+    "差异化执行记录：RedFoxHub接口参数与错误分类；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "路径参数来自当前官方文档"
+    },
+    {
+      "id": "C02",
+      "description": "无令牌写入文件、提示词、日志或结果"
+    },
+    {
+      "id": "C03",
+      "description": "查无数据不当成失败、失败不当成零"
+    },
+    {
+      "id": "C04",
+      "description": "付费调用全部先获批准"
+    },
+    {
+      "id": "C05",
+      "description": "V2验收：鉴权失败/限流后停止，费用可追踪。"
+    }
+  ],
+  "domain": "software-engineering",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/redfox_api_skill",
+    "commit": "d77342ecbf7c9d644fbf6ed41231d5b9bfc0ce3a",
+    "original_skill_paths": [
+      "SKILL.md"
+    ],
+    "source_status": "success"
+  }
+}

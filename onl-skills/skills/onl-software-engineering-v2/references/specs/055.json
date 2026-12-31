@@ -1,0 +1,96 @@
+{
+  "number": 55,
+  "title": "智能体框架开发技能",
+  "trigger": "用户要理解、比较或开发 Flue Agent 工具、Agent 路由、流式服务及生产环境。",
+  "mode": "local-code",
+  "role": "专用",
+  "unique_position": "Flue框架具体实现",
+  "upgrade": "锁定包版本，生成最小路由或生命周期例子，以实际入口测试异常和配置切换",
+  "acceptance": "无真实依赖时用mock，不能声明部署",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "Agent 用例、工具列表和执行权限"
+    },
+    {
+      "id": "I02",
+      "description": "现有仓库和运行环境"
+    },
+    {
+      "id": "I03",
+      "description": "拟比较的框架/模型"
+    },
+    {
+      "id": "I04",
+      "description": "持久化、并发、安全与部署要求"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "根据当前官方源码/文档查明 Flue 的 createAgent、工具定义、profile、路由、流式接口和版本，明确旧教程可能失效。"
+    },
+    {
+      "id": "S02",
+      "description": "沿模型绑定、Agent loop、工具机制、沙箱、状态会话及运维六项比较 Flue 与现有框架，选择最少依赖的架构。"
+    },
+    {
+      "id": "S03",
+      "description": "定义每个 Agent 职责与 JSON 输入输出 schema，工具声明最小权限及可写目录；可切换模型不等于可绕过其安全边界。"
+    },
+    {
+      "id": "S04",
+      "description": "实现最小 local demo：请求路由、工具调用、会话 ID、SSE 事件、超时/异常；外部模型默认用 mock，付费调用需批准。"
+    },
+    {
+      "id": "S05",
+      "description": "测试沙箱隔离、路径穿越、越权工具、会话过期、断流重连和并发，确认错误不会泄露密钥或私密内容。"
+    },
+    {
+      "id": "S06",
+      "description": "V2差异化增强：锁定包版本，生成最小路由或生命周期例子，以实际入口测试异常和配置切换。"
+    },
+    {
+      "id": "S07",
+      "description": "交付版本锁定的源码、启动说明、适用部署选型和生产前验证清单；不未经同意部署公网。"
+    }
+  ],
+  "outputs": [
+    "框架选型表和架构设计",
+    "示例代码/工具 schemas",
+    "SSE流式服务与测试",
+    "部署和安全清单",
+    "差异化执行记录：Flue框架具体实现；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "全部 API 名和版本来自已核官方文档"
+    },
+    {
+      "id": "C02",
+      "description": "沙箱与凭证隔离可验证"
+    },
+    {
+      "id": "C03",
+      "description": "失败时有限重试、明确错误"
+    },
+    {
+      "id": "C04",
+      "description": "没有授权不调用收费模型或部署公网"
+    },
+    {
+      "id": "C05",
+      "description": "V2验收：无真实依赖时用mock，不能声明部署。"
+    }
+  ],
+  "domain": "software-engineering",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/flue-framework-skill",
+    "commit": "e039f97e9df990caa224894524ef6294b2a56547",
+    "original_skill_paths": [
+      "SKILL.md"
+    ],
+    "source_status": "success"
+  }
+}

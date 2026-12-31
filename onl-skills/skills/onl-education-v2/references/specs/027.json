@@ -1,0 +1,90 @@
+{
+  "number": 27,
+  "title": "乐高积木拼搭手册",
+  "trigger": "为自有积木规划原创创意模型、机构拼搭或STEM学习方案",
+  "mode": "native-workflow",
+  "role": "专用",
+  "unique_position": "积木机构与实体搭建",
+  "upgrade": "给连接面、受力点、零件库存、拼装顺序及可试拼模块",
+  "acceptance": "拼合/干涉/承重待实测项明确",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "目标模型及功能"
+    },
+    {
+      "id": "I02",
+      "description": "积木现有零件数量和连接类型"
+    },
+    {
+      "id": "I03",
+      "description": "尺寸、稳定性、安全及年龄适用要求"
+    },
+    {
+      "id": "I04",
+      "description": "可选实物参考照片"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "定义功能、边界尺寸及模型受力，拆成底座、结构、外壳和机械模块；优先现有零件"
+    },
+    {
+      "id": "S02",
+      "description": "按底层积木网格与连接方向建立结构草图，标出SNOT侧向连接、互锁重叠和支撑点"
+    },
+    {
+      "id": "S03",
+      "description": "运动模型用齿轮齿数比、转轴间隙和支点推算；电子件需使用匹配官方套件并核对安全"
+    },
+    {
+      "id": "S04",
+      "description": "列出逐步拼搭顺序、拆换部件选择、模块编号、零件统计和缺件替代；必要时先做局部样机"
+    },
+    {
+      "id": "S05",
+      "description": "检查接触干涉、平衡与承重，对实际尺寸不确定者标待试拼，不把概念图当已验证搭法"
+    },
+    {
+      "id": "S06",
+      "description": "V2差异化增强：给连接面、受力点、零件库存、拼装顺序及可试拼模块。"
+    },
+    {
+      "id": "S07",
+      "description": "提供难度分级和教育问题，例如机械传动、空间结构和设计迭代"
+    }
+  ],
+  "outputs": [
+    "原创模型分解图/草图",
+    "逐步骤拼搭流程与零件表",
+    "稳定性测试清单",
+    "可选STEM挑战",
+    "差异化执行记录：积木机构与实体搭建；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "确知的零件型号才填写，否则以形态标注"
+    },
+    {
+      "id": "C02",
+      "description": "不承诺未验证的公差、承重或兼容性"
+    },
+    {
+      "id": "C03",
+      "description": "儿童活动标出小零件风险"
+    },
+    {
+      "id": "C04",
+      "description": "V2验收：拼合/干涉/承重待实测项明确。"
+    }
+  ],
+  "domain": "education",
+  "inspiration": {
+    "url": "https://agents.liangdabiao.com/docs/docs/lego-ai-handbook.html",
+    "commit": "",
+    "original_skill_paths": [],
+    "source_status": "docs_only"
+  }
+}

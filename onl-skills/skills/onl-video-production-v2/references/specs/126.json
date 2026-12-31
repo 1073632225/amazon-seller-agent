@@ -1,0 +1,87 @@
+{
+  "number": 126,
+  "title": "手绘讲解动画视频",
+  "trigger": "把讲解稿变成逐笔绘图、文字同步出现的可反复修改白板教学视频",
+  "mode": "local-code",
+  "role": "专用",
+  "unique_position": "SVG逐笔可重渲制片",
+  "upgrade": "将局部讲稿与SVG路径、时间段绑定，实现只重渲修改片段",
+  "acceptance": "局部修改不影响其他页；帧间无闪烁",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "讲解稿、目标时长及画幅"
+    },
+    {
+      "id": "I02",
+      "description": "风格、章节和配音"
+    },
+    {
+      "id": "I03",
+      "description": "本地浏览器/渲染能力"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "先按自然句和知识点拆页，为每页画面定讲到哪显示哪的脚本和时间预算"
+    },
+    {
+      "id": "S02",
+      "description": "用原创路径、线条、箭头、示意图和文字构建HTML/SVG动画，不用静态图拼页冒充动态"
+    },
+    {
+      "id": "S03",
+      "description": "将路径的笔画进度、文字逐字显示与高亮绑定固定时间并与语音标点/时间戳同步"
+    },
+    {
+      "id": "S04",
+      "description": "本地Chromium/Chrome逐帧截图或确定性输出，优先短段预览，复用已正确渲染的片段"
+    },
+    {
+      "id": "S05",
+      "description": "将配音、字幕与帧序列合成，改稿只重渲受影响页面；付费配音需另授权"
+    },
+    {
+      "id": "S06",
+      "description": "V2差异化增强：将局部讲稿与SVG路径、时间段绑定，实现只重渲修改片段。"
+    },
+    {
+      "id": "S07",
+      "description": "抽查每页开始、中间、结束以及全片播放，导出视频及可编辑讲稿项目"
+    }
+  ],
+  "outputs": [
+    "逐页动画脚本和可编辑SVG/HTML",
+    "录音/字幕及可行的MP4",
+    "渲染与修改说明",
+    "差异化执行记录：SVG逐笔可重渲制片；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "时间点相同渲染结果一致"
+    },
+    {
+      "id": "C02",
+      "description": "字形边缘、阅读区与色彩对比清楚"
+    },
+    {
+      "id": "C03",
+      "description": "语音、字幕、笔画无明显错序，不能仅通过lint验收"
+    },
+    {
+      "id": "C04",
+      "description": "V2验收：局部修改不影响其他页；帧间无闪烁。"
+    }
+  ],
+  "domain": "video-production",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/whiteboard-teacher-video",
+    "commit": "834902a813f9831cb6638aa2d2c5f18b5819cb04",
+    "original_skill_paths": [
+      "SKILL.md"
+    ],
+    "source_status": "success"
+  }
+}

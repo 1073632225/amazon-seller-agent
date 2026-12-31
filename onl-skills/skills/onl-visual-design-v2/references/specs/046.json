@@ -1,0 +1,92 @@
+{
+  "number": 46,
+  "title": "游戏精灵图生成器",
+  "trigger": "为游戏原型创作精灵图、角色行走循环、像素动画资源或帧图。",
+  "mode": "hybrid",
+  "role": "专用",
+  "unique_position": "游戏精灵图atlas及循环",
+  "upgrade": "固定基准点、透明边缘与朝向；逐帧预览循环并输出导入坐标",
+  "acceptance": "帧数、尺寸、alpha及引擎导入检查",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "角色/道具概念与原创参考"
+    },
+    {
+      "id": "I02",
+      "description": "画面像素大小、视角、调色板"
+    },
+    {
+      "id": "I03",
+      "description": "动作列表、帧数、帧率和引擎"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "设计角色剪影、朝向和稳定的身体比例；确认每个动作的起始、关键姿势及循环回接。"
+    },
+    {
+      "id": "S02",
+      "description": "制作帧表和单格尺寸，规定锚点、角色朝向、透明区与安全边距。"
+    },
+    {
+      "id": "S03",
+      "description": "通过可用本地绘制方式、原创生成或用户许可的图像工具生成资产；没有生成权限则交付逐帧绘制示意与提示词。"
+    },
+    {
+      "id": "S04",
+      "description": "将帧统一裁切/排列，透明背景使用真实 alpha 通道，不靠白底伪装。"
+    },
+    {
+      "id": "S05",
+      "description": "输出 PNG atlas、独立帧或者 Aseprite/JSON 兼容的坐标数据和 FPS，提供 Godot/Unity 示例导入说明。"
+    },
+    {
+      "id": "S06",
+      "description": "V2差异化增强：固定基准点、透明边缘与朝向；逐帧预览循环并输出导入坐标。"
+    },
+    {
+      "id": "S07",
+      "description": "渲染实际循环预览，按帧修复画布抖动、形体漂移、残留背景与首尾跳跃。"
+    }
+  ],
+  "outputs": [
+    "角色样式表及动作帧设计",
+    "精灵图 PNG 与元数据",
+    "动画预览 GIF/无音乐视频",
+    "游戏引擎接入示例",
+    "差异化执行记录：游戏精灵图atlas及循环；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "每个格尺寸和角色锚点一致"
+    },
+    {
+      "id": "C02",
+      "description": "透明区实际 alpha=0"
+    },
+    {
+      "id": "C03",
+      "description": "指定动作首尾转换连贯"
+    },
+    {
+      "id": "C04",
+      "description": "仅使用获授权参考，不直接盗用游戏素材"
+    },
+    {
+      "id": "C05",
+      "description": "V2验收：帧数、尺寸、alpha及引擎导入检查。"
+    }
+  ],
+  "domain": "visual-design",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/302Sprite",
+    "commit": "ada0e4c5bc110885e07f6e03953a2b5503b52347",
+    "original_skill_paths": [
+      "skills/sprite-gen/SKILL.md"
+    ],
+    "source_status": "success"
+  }
+}

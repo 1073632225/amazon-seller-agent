@@ -1,0 +1,82 @@
+{
+  "number": 122,
+  "title": "智能工程从零学教程",
+  "trigger": "从零制定AI工程学习路线，按数学推导、代码实现与项目产出逐阶段教学",
+  "mode": "local-code",
+  "role": "专用",
+  "unique_position": "AI工程从零到生产教程",
+  "upgrade": "按可运行小项目递进，设先修诊断、单元测试、错误复盘及项目交付",
+  "acceptance": "每阶段有实际输出和掌握标准",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "目前数学/编程水平、目标工程岗位、学习时间"
+    },
+    {
+      "id": "I02",
+      "description": "偏好语言及本地环境"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "评估先修知识与可运行环境，规划数学、数据、机器学习、深度学习、生成模型、检索、Agent、MCP和生产部署的依赖顺序"
+    },
+    {
+      "id": "S02",
+      "description": "每节先由明确的假设及推导介绍核心公式，再用小数值演算验证"
+    },
+    {
+      "id": "S03",
+      "description": "使用偏好语言从零实现关键算法，按需要提供Python/TypeScript/Rust/Julia对照，而非全部强制"
+    },
+    {
+      "id": "S04",
+      "description": "设计小规模本地练习及单测，再与常见库的结果确认差异；训练资源不足时用小样本或CPU版本"
+    },
+    {
+      "id": "S05",
+      "description": "每阶段构建可复用工件（脚本、提示词、Skill、MCP示例或评估项），设置掌握标准"
+    },
+    {
+      "id": "S06",
+      "description": "V2差异化增强：按可运行小项目递进，设先修诊断、单元测试、错误复盘及项目交付。"
+    },
+    {
+      "id": "S07",
+      "description": "结合实践结果更新课程路线与复习记录，不把未核对课量当实际完成"
+    }
+  ],
+  "outputs": [
+    "个性化课程表",
+    "数学推导与例题",
+    "可运行代码/测试",
+    "阶段项目及进度记录",
+    "差异化执行记录：AI工程从零到生产教程；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "算法推导符号统一并与数值实现对应"
+    },
+    {
+      "id": "C02",
+      "description": "示例及测试真实运行"
+    },
+    {
+      "id": "C03",
+      "description": "不把API或高成本训练作为必需前提"
+    },
+    {
+      "id": "C04",
+      "description": "V2验收：每阶段有实际输出和掌握标准。"
+    }
+  ],
+  "domain": "education",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/ai-engineering-from-scratch",
+    "commit": "3c125faa2f2b017b95f2603742de4e40f3ddbcd7",
+    "original_skill_paths": [],
+    "source_status": "success"
+  }
+}

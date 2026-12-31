@@ -1,0 +1,96 @@
+{
+  "number": 16,
+  "title": "深度研究智能体",
+  "trigger": "对复杂问题执行图结构、可交叉验证、有来源的多阶段深度研究",
+  "mode": "native-workflow",
+  "role": "主流程",
+  "unique_position": "多阶段问题图与反证研究",
+  "upgrade": "每个主张分配唯一问题ID和来源簇；用冲突队列分配二次核查",
+  "acceptance": "关键结论能回到主张ID和独立来源",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "研究问题、目标读者与交付格式"
+    },
+    {
+      "id": "I02",
+      "description": "地域/时间范围及排除项"
+    },
+    {
+      "id": "I03",
+      "description": "真实来源、免费检索条件"
+    },
+    {
+      "id": "I04",
+      "description": "篇幅和截止条件"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "把研究问题写成主问题、可验证子问题及关键术语；明确预算、资料日期、已知和未知"
+    },
+    {
+      "id": "S02",
+      "description": "建立问题图：节点为问题，边为依赖、冲突和支持；根据未知集中度选广度优先、深度优先或平衡扩展"
+    },
+    {
+      "id": "S03",
+      "description": "优先原始数据、论文、官方报告和正式规范；每个证据保存URL/DOI、发布者、日期、页码或原始段落定位"
+    },
+    {
+      "id": "S04",
+      "description": "将证据分为原始官方/同行评审、较强实证、可信行业、未审稿和轶事，按问题适当调整评级"
+    },
+    {
+      "id": "S05",
+      "description": "检查相互矛盾的来源及采样口径，证据不足时收缩结论并列未知；核对关键引用确实支持断言"
+    },
+    {
+      "id": "S06",
+      "description": "V2差异化增强：每个主张分配唯一问题ID和来源簇；用冲突队列分配二次核查。"
+    },
+    {
+      "id": "S07",
+      "description": "生成执行摘要、论证正文、图/表、来源目录、局限与后续研究优先级"
+    }
+  ],
+  "outputs": [
+    "问题与证据图",
+    "1–2页摘要或按要求篇幅",
+    "结构化研究报告",
+    "引用与质量清单",
+    "差异化执行记录：多阶段问题图与反证研究；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "重要事实至少有可访问原始来源或清晰限制"
+    },
+    {
+      "id": "C02",
+      "description": "引用确能支持主张而非仅相关"
+    },
+    {
+      "id": "C03",
+      "description": "并行研究只有得到授权且工具存在才开启"
+    },
+    {
+      "id": "C04",
+      "description": "V2验收：关键结论能回到主张ID和独立来源。"
+    }
+  ],
+  "domain": "research-knowledge",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/Claude-Code-Deep-Research-main",
+    "commit": "2120f689aeac5afae60fc24b0b0b179f60003ace",
+    "original_skill_paths": [
+      ".claude/skills/citation-validator/SKILL.md",
+      ".claude/skills/got-controller/SKILL.md",
+      ".claude/skills/question-refiner/SKILL.md",
+      ".claude/skills/research-executor/SKILL.md",
+      ".claude/skills/synthesizer/SKILL.md"
+    ],
+    "source_status": "success"
+  }
+}

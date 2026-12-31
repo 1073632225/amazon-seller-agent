@@ -1,0 +1,93 @@
+{
+  "number": 23,
+  "title": "亮数据深度调研工具",
+  "trigger": "对电商市场、竞品与产品做公开数据分析，按需接入已授权的 Bright Data MCP",
+  "mode": "hybrid",
+  "role": "适配",
+  "unique_position": "Bright Data数据取得适配",
+  "upgrade": "先用免费样本确认字段价值，再在批准预算内仅补关键缺口并提供反报价",
+  "acceptance": "来源字段映射可审查，收费调用次数可数",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "类目/关键词/ASIN及目标站点"
+    },
+    {
+      "id": "I02",
+      "description": "调研日期和样本上限"
+    },
+    {
+      "id": "I03",
+      "description": "免费公开页面或本人授权接口"
+    },
+    {
+      "id": "I04",
+      "description": "预算、商品筛选条件"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "确定市场口径和SKU/父子体粒度，列出待验证价格、变体、销量信号、评论和竞争度"
+    },
+    {
+      "id": "S02",
+      "description": "先使用免费公开索引和商品页面；如确需 Bright Data，从官方MCP schema确认支持工具、用量、计费、权限并等待授权"
+    },
+    {
+      "id": "S03",
+      "description": "以实际可读结果记录商品ID、站点、抓取时间、价格货币、卖家和数据出处，广告/赠品单列；父体指标不冒充子体"
+    },
+    {
+      "id": "S04",
+      "description": "对去重SKU进行价格带、品牌集中度、评分、评论量及可核实需求信号分析，明确历史估计与实际数据"
+    },
+    {
+      "id": "S05",
+      "description": "选重点候选做供应成本、佣金、FBA、运费、税和广告敏感性分析，初查IP/合规风险"
+    },
+    {
+      "id": "S06",
+      "description": "V2差异化增强：先用免费样本确认字段价值，再在批准预算内仅补关键缺口并提供反报价。"
+    },
+    {
+      "id": "S07",
+      "description": "生成 JSON 数据和商业判断报告，建立证据索引及未知字段待核查表"
+    }
+  ],
+  "outputs": [
+    "商品证据JSON",
+    "价格带/竞品图表",
+    "市场与利润报告",
+    "缺口及跟进清单",
+    "差异化执行记录：Bright Data数据取得适配；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "不伪造受限页面或实时销量"
+    },
+    {
+      "id": "C02",
+      "description": "付费数据调用需审批与消费上限"
+    },
+    {
+      "id": "C03",
+      "description": "父子体、货币、时间、估算来源分明"
+    },
+    {
+      "id": "C04",
+      "description": "V2验收：来源字段映射可审查，收费调用次数可数。"
+    }
+  ],
+  "domain": "market-research",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/Bright-Data-MCP-Claude-Skill-deep-research",
+    "commit": "183eee93c942a7f01a31d8b33d44178b17e2f21d",
+    "original_skill_paths": [
+      ".claude/skills/ducksearch/SKILL.md",
+      ".claude/skills/research-brightdata/SKILL.md"
+    ],
+    "source_status": "success"
+  }
+}

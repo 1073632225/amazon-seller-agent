@@ -1,0 +1,99 @@
+{
+  "number": 150,
+  "title": "三键纯音乐网络电台",
+  "trigger": "为 FoloToy AI Passport 三键小屏实现网络电台浏览与播放控制界面",
+  "mode": "local-code",
+  "role": "专用",
+  "unique_position": "三键设备纯音乐目录界面",
+  "upgrade": "以公开台站元数据做收藏与控制，通过本地合成测试音验证播放器，不录制台源",
+  "acceptance": "断网和键位状态模拟通过，授权音频限制保留",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "AI Passport板型、固件、按键和屏幕资料"
+    },
+    {
+      "id": "I02",
+      "description": "用户提供合法可用的电台目录/收听权"
+    },
+    {
+      "id": "I03",
+      "description": "网络和目录分类"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "核对设备显示240×320、输入键及音频协议，按实际 SDK设计架构"
+    },
+    {
+      "id": "S02",
+      "description": "将电台元数据整理为分组、台名、来源URL、格式与启用状态，允许用户选择和更新"
+    },
+    {
+      "id": "S03",
+      "description": "构建三键状态机：上/下切换、确认播放/暂停，提供频道与状态提示、音量和收藏的明确入口"
+    },
+    {
+      "id": "S04",
+      "description": "实现支持的流地址格式与网络断线恢复，缓存元数据而非录制音乐，失败退回选择界面"
+    },
+    {
+      "id": "S05",
+      "description": "以本地合成测试音或用户提供合法音频测试音频解码路径；不得由助手抓取受保护音乐或录制台源"
+    },
+    {
+      "id": "S06",
+      "description": "V2差异化增强：以公开台站元数据做收藏与控制，通过本地合成测试音验证播放器，不录制台源。"
+    },
+    {
+      "id": "S07",
+      "description": "提供构建包和按键测试步骤，有硬件且授权才部署，不影响原系统回滚"
+    }
+  ],
+  "outputs": [
+    "固件或应用源码",
+    "电台目录数据结构与按键说明",
+    "本地测试音验收记录",
+    "安装和恢复步骤",
+    "差异化执行记录：三键设备纯音乐目录界面；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "不获取、录制或再分发受保护音乐"
+    },
+    {
+      "id": "C02",
+      "description": "三键无冲突且断线不死锁"
+    },
+    {
+      "id": "C03",
+      "description": "运行支持的音频格式与设备所测一致"
+    },
+    {
+      "id": "C04",
+      "description": "不将无法验证台源标为可播"
+    },
+    {
+      "id": "C05",
+      "description": "V2验收：断网和键位状态模拟通过，授权音频限制保留。"
+    }
+  ],
+  "domain": "hardware",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/ai-passport-music-radio",
+    "commit": "420e53dc777e1cb1579ab8fa30b5022ee1e6505c",
+    "original_skill_paths": [
+      "skills/experience-pr/SKILL.md",
+      "skills/issue-suggestions/SKILL.md",
+      "skills/passport-build/SKILL.md",
+      "skills/passport-debug/SKILL.md",
+      "skills/passport-develop/SKILL.md",
+      "skills/passport-device-test/SKILL.md",
+      "skills/passport-setup/SKILL.md",
+      "skills/plays-archive/SKILL.md"
+    ],
+    "source_status": "success"
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "number": 110,
+  "title": "用户需求洞察对话平台",
+  "trigger": "按用户画像、情绪、机会的三段法分析真实反馈，生成可验证的商业机会",
+  "mode": "native-workflow",
+  "role": "适配",
+  "unique_position": "多轮需求证据工作台",
+  "upgrade": "将问题、画像、证据和待验证假设按版本维护，只对新增问题补数据",
+  "acceptance": "旧引用不重复计量，新假设与结论标日期",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "品类或产品、市场、用户群"
+    },
+    {
+      "id": "I02",
+      "description": "评论、问卷、访谈或公开讨论"
+    },
+    {
+      "id": "I03",
+      "description": "决策问题和约束"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "建立事件样本表：谁、何时、什么场景、做了什么、现有解决法；未知画像维度不猜"
+    },
+    {
+      "id": "S02",
+      "description": "按任务场景及需求聚类，提取消费角色、触发事件、付费行为和障碍证据"
+    },
+    {
+      "id": "S03",
+      "description": "分析情绪触发点与用户想避开的损失，明确区分用户原话和解释性推断"
+    },
+    {
+      "id": "S04",
+      "description": "把痛点转成需求陈述并配实际用例，将频率、强度、可解决性和付费证据打分"
+    },
+    {
+      "id": "S05",
+      "description": "按用户的成本、类目门槛和验证资源筛机会，设计小样验证、访谈问题及成功阈值"
+    },
+    {
+      "id": "S06",
+      "description": "V2差异化增强：将问题、画像、证据和待验证假设按版本维护，只对新增问题补数据。"
+    },
+    {
+      "id": "S07",
+      "description": "输出可讨论的组合画像及机会卡，记录样本来源、偏差和未知项"
+    }
+  ],
+  "outputs": [
+    "用户画像卡",
+    "情绪驱动与痛点矩阵",
+    "产品机会排名",
+    "验证试验设计",
+    "差异化执行记录：多轮需求证据工作台；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "所有关键洞察可回到原始证据"
+    },
+    {
+      "id": "C02",
+      "description": "不把点赞或单一评论当销售量"
+    },
+    {
+      "id": "C03",
+      "description": "分别报告样本频次与真实市场规模，不臆造人群属性"
+    },
+    {
+      "id": "C04",
+      "description": "V2验收：旧引用不重复计量，新假设与结论标日期。"
+    }
+  ],
+  "domain": "market-research",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/claudesdk-market-insight-chat",
+    "commit": "134abf0cd1882c53bc5fb36c4982b340da4ec3f9",
+    "original_skill_paths": [
+      ".claude/skills/insight/SKILL.md"
+    ],
+    "source_status": "success"
+  }
+}

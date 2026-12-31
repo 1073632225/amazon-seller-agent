@@ -1,0 +1,96 @@
+{
+  "number": 142,
+  "title": "汉风工笔动画分镜器",
+  "trigger": "把故事改编成原创绢本工笔重彩风动画分镜，适合国风叙事与动画短剧",
+  "mode": "native-workflow",
+  "role": "专用",
+  "unique_position": "原创汉风重彩动画",
+  "upgrade": "用绢本色盘、衣纹、留白及角色原创特征建可控风格规范，逐镜锁定",
+  "acceptance": "角色、道具及颜色统一，非复制参考作品",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "故事或合规改编权"
+    },
+    {
+      "id": "I02",
+      "description": "角色数量、时代环境、集数与时长"
+    },
+    {
+      "id": "I03",
+      "description": "原创或授权风格参考图"
+    },
+    {
+      "id": "I04",
+      "description": "指定视频生成模型（可选）"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "将故事拆为短集剧情，先完成角色动机、对白、冲突与结尾，不复刻任何受保护画面"
+    },
+    {
+      "id": "S02",
+      "description": "为每个角色、地点和道具建编号资产卡，限定颜色、服饰、造型与变化状态"
+    },
+    {
+      "id": "S03",
+      "description": "统一绢本纹理、工整线条、重彩及传统留白的风格特征；按人物近景、全景或局部道具选授权参考图"
+    },
+    {
+      "id": "S04",
+      "description": "逐镜写时间段、机位、动作、景深、光源、入出画状态、色彩关系，为每镜生成首帧提示词"
+    },
+    {
+      "id": "S05",
+      "description": "规划对白、旁白、原创音乐或无音乐、环境声及动作声五轨；控制对白长度，每段留呼吸时间"
+    },
+    {
+      "id": "S06",
+      "description": "V2差异化增强：用绢本色盘、衣纹、留白及角色原创特征建可控风格规范，逐镜锁定。"
+    },
+    {
+      "id": "S07",
+      "description": "汇总文、资产、视频提示词与剪辑清单；默认交付文字分镜，调用付费模型前先报价授权"
+    }
+  ],
+  "outputs": [
+    "原创剧本",
+    "角色/场景/道具资产提示词",
+    "各集视频时间轴与声音设计",
+    "剪辑指令",
+    "差异化执行记录：原创汉风重彩动画；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "参考图来源可用且角色资产一致"
+    },
+    {
+      "id": "C02",
+      "description": "所有镜头有光源与明确承接状态"
+    },
+    {
+      "id": "C03",
+      "description": "人声时长不超镜头，若原剧设定口型不重要也标明"
+    },
+    {
+      "id": "C04",
+      "description": "绝不复现原作品具体人物与镜头"
+    },
+    {
+      "id": "C05",
+      "description": "V2验收：角色、道具及颜色统一，非复制参考作品。"
+    }
+  ],
+  "domain": "video-production",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/han-gongbi-seedance-storyboard",
+    "commit": "62d34b26ab482f930e457b0bccc05dac24f59f8f",
+    "original_skill_paths": [
+      "SKILL.md"
+    ],
+    "source_status": "success"
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "number": 21,
+  "title": "提示词生成技能",
+  "trigger": "将自然语言需求自动路由到十类专门提示词框架并产出可测试提示词",
+  "mode": "native-workflow",
+  "role": "主流程",
+  "unique_position": "任务类型路由及提示词基准",
+  "upgrade": "主路由只选一种，附录仅加必要子路由；对同任务测试短版和完整版",
+  "acceptance": "至少一个清晰负例和机器/人可核验输出规则",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "待优化的任务及已有提示词"
+    },
+    {
+      "id": "I02",
+      "description": "目标工具/模型与语言"
+    },
+    {
+      "id": "I03",
+      "description": "输入示例和期望交付"
+    },
+    {
+      "id": "I04",
+      "description": "禁止项与验收标准"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "在十类中选主路由：视频、图像、代码、JSON、数据、自然写作、创意、研究、语音、长期代理；配合附路线而非重复套十个模板"
+    },
+    {
+      "id": "S02",
+      "description": "视频给主体、环境、动作、镜头、时间、风格和限制；图像给主体、环境、光线、构图及比例；代码给输入输出、现有架构与TDD"
+    },
+    {
+      "id": "S03",
+      "description": "JSON任务提供字段类型、枚举及空值约定；数据任务明确粒度/指标/图；写作路由描述对象、语气、篇幅与事实边界"
+    },
+    {
+      "id": "S04",
+      "description": "研究路由写明原始来源、时效、引用；语音路由写语速语调与互动边界；长期代理路由写预算、权限、重试、终止和人工确认"
+    },
+    {
+      "id": "S05",
+      "description": "V2差异化增强：主路由只选一种，附录仅加必要子路由；对同任务测试短版和完整版。"
+    },
+    {
+      "id": "S06",
+      "description": "将所选结构转换为目标语言的主提示与变体；用一条代表性输入检查是否产出指定schema和必要限制"
+    }
+  ],
+  "outputs": [
+    "路由理由",
+    "目标场景提示词及可选变体",
+    "结构化验收条件",
+    "最小测试样例",
+    "差异化执行记录：任务类型路由及提示词基准；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "只启用适合用户目标的路由"
+    },
+    {
+      "id": "C02",
+      "description": "JSON举例可解析，代码任务含测试要求"
+    },
+    {
+      "id": "C03",
+      "description": "默认不自动触发付费模型或长期外部动作"
+    },
+    {
+      "id": "C04",
+      "description": "V2验收：至少一个清晰负例和机器/人可核验输出规则。"
+    }
+  ],
+  "domain": "writing-marketing",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/skill-ten-prompt-generator",
+    "commit": "d9a0c666dc0e53fd7616d14f2867984b167e669d",
+    "original_skill_paths": [
+      ".claude/skills/coding-prompt-assistant/skill.md",
+      ".claude/skills/creative-writing-coach/skill.md",
+      ".claude/skills/data-analyst-prompter/skill.md",
+      ".claude/skills/humanizing-expert/skill.md",
+      ".claude/skills/image-prompt-generator/skill.md",
+      ".claude/skills/json-prompt-architect/skill.md",
+      ".claude/skills/long-running-orchestrator/skill.md",
+      ".claude/skills/research-agent/skill.md",
+      ".claude/skills/video-prompt-generator/skill.md",
+      ".claude/skills/voice-conversation-coach/skill.md"
+    ],
+    "source_status": "success"
+  }
+}

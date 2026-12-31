@@ -1,0 +1,85 @@
+{
+  "number": 101,
+  "title": "多智能体股票投研系统",
+  "trigger": "分析指定A股公司的市场、基本面、技术面、市场情绪及估值，提供教育研究报告",
+  "mode": "hybrid",
+  "role": "专用",
+  "unique_position": "可编排的股票多阶段投研",
+  "upgrade": "保存每阶段输入、结论、失败状态和重跑点，不强行完成缺失数据的维度",
+  "acceptance": "中断恢复不会重复收费，报告保留未知",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "股票代码、交易所、研究截止日"
+    },
+    {
+      "id": "I02",
+      "description": "关注维度、对标公司、持有周期（用于研究情景）"
+    },
+    {
+      "id": "I03",
+      "description": "可用行情和财务数据"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "核对证券代码、市场、复权口径及日期，保存原始行情和公告索引"
+    },
+    {
+      "id": "S02",
+      "description": "将研究任务按市场数据、技术指标、财务质量、新闻情绪、估值拆分，各子任务共享统一时间截点"
+    },
+    {
+      "id": "S03",
+      "description": "用可核验的价量序列计算均线、收益波动及回撤，说明复权与窗口"
+    },
+    {
+      "id": "S04",
+      "description": "从公告提取营收、利润、现金流和负债，按同业以及历史区间比较估值倍数"
+    },
+    {
+      "id": "S05",
+      "description": "按时间区分事件事实和市场观点，讨论事件如何影响盈利假设并保留矛盾证据"
+    },
+    {
+      "id": "S06",
+      "description": "V2差异化增强：保存每阶段输入、结论、失败状态和重跑点，不强行完成缺失数据的维度。"
+    },
+    {
+      "id": "S07",
+      "description": "合并各维度形成基准、乐观、压力三情景，列关键不确定性与后续关注指标，不自动下单"
+    }
+  ],
+  "outputs": [
+    "数据表及来源索引",
+    "各研究维度的分析卡",
+    "三情景综合研究报告",
+    "差异化执行记录：可编排的股票多阶段投研；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "核对财务期间、币种、市值与估值分母"
+    },
+    {
+      "id": "C02",
+      "description": "技术指标可从保存的行情重算"
+    },
+    {
+      "id": "C03",
+      "description": "无数据不臆造，不作个性化交易指令"
+    },
+    {
+      "id": "C04",
+      "description": "V2验收：中断恢复不会重复收费，报告保留未知。"
+    }
+  ],
+  "domain": "financial-research",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/investment_Agent_langgraph_crewai",
+    "commit": "db4aab1e733dec2d67fb3fd741f6771b2ec3cf92",
+    "original_skill_paths": [],
+    "source_status": "success"
+  }
+}

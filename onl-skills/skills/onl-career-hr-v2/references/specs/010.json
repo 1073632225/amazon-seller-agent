@@ -1,0 +1,89 @@
+{
+  "number": 10,
+  "title": "简历匹配器",
+  "trigger": "帮助求职者按指定JD优化真实简历和ATS可读性",
+  "mode": "local-code",
+  "role": "专用",
+  "unique_position": "候选人侧ATS真实匹配",
+  "upgrade": "建立JD→原简历证据→可替换表达表，优先可量化成果，不擅增技能",
+  "acceptance": "改写前后经历事实一致，文本解析保持正常",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "求职者授权的PDF/DOCX简历"
+    },
+    {
+      "id": "I02",
+      "description": "目标岗位描述"
+    },
+    {
+      "id": "I03",
+      "description": "本人可核实工作成果、技能和偏好"
+    },
+    {
+      "id": "I04",
+      "description": "期望语言和版式"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "提取岗位职责、必须/优先技能与岗位关键词，核对公司职位和地区"
+    },
+    {
+      "id": "S02",
+      "description": "解析简历成经历、成果、项目、技能与教育结构，并标注原文证据；未知成果先问用户补充"
+    },
+    {
+      "id": "S03",
+      "description": "将 JD 各关键要求映射到真实经历，识别已证实但措辞不清的技能和真实缺口"
+    },
+    {
+      "id": "S04",
+      "description": "重写经历要点为动作、任务、可核实影响，保留真实雇主/时间/数字；不机械堆词"
+    },
+    {
+      "id": "S05",
+      "description": "输出单栏文本可读的简历和 ATS 清单，必要时生成求职信草稿而非投递"
+    },
+    {
+      "id": "S06",
+      "description": "V2差异化增强：建立JD→原简历证据→可替换表达表，优先可量化成果，不擅增技能。"
+    },
+    {
+      "id": "S07",
+      "description": "从修改版重新提取全文，检查关键信息能被读取，列出修改前后的关键差异"
+    }
+  ],
+  "outputs": [
+    "匹配矩阵与缺口",
+    "简历修订稿 DOCX/文本",
+    "改写说明和ATS检查",
+    "差异化执行记录：候选人侧ATS真实匹配；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "原始事实与修订版一致"
+    },
+    {
+      "id": "C02",
+      "description": "PDF/文档可正确抽取标题、日期和经历"
+    },
+    {
+      "id": "C03",
+      "description": "不承诺算法通过率、不编造量化成果"
+    },
+    {
+      "id": "C04",
+      "description": "V2验收：改写前后经历事实一致，文本解析保持正常。"
+    }
+  ],
+  "domain": "career-hr",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/resume-matcher-agent-cn",
+    "commit": "2ed8df376952b92e21b330c6cf320c0785335c4a",
+    "original_skill_paths": [],
+    "source_status": "success"
+  }
+}

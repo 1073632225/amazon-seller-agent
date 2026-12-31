@@ -1,0 +1,79 @@
+{
+  "number": 92,
+  "title": "深度求索视觉检索问答系统",
+  "trigger": "以页码索引方式检索和精读授权PDF（含图表及扫描件），输出可逐页核对的答案。",
+  "mode": "hybrid",
+  "role": "适配",
+  "unique_position": "深度求索视觉问答适配",
+  "upgrade": "将文档图像和答案引用统一字段，记录模型版本与能力缺口",
+  "acceptance": "相同测试图能定位证据，错误响应不隐藏",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "本地PDF、问题列表、目标查询精度、可接受的文件处理范围"
+    },
+    {
+      "id": "I02",
+      "description": "模型选择及明确授权费用（如确需外部DeepSeek视觉能力）"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "计算文件指纹，提取原始页数和实际PDF页码/印刷页码对应表；渲染页面、提取PDF文字，本地OCR补扫描页。"
+    },
+    {
+      "id": "S02",
+      "description": "为每页生成标题、段落主题、术语、数据表/图、识别文本和阅读卡片，标记OCR置信度；保持每张卡与原PDF页一对一关系。"
+    },
+    {
+      "id": "S03",
+      "description": "本地TF-IDF或关键字先筛选较高相关的约12页、精排约4页或按题调整；记录候选和未命中，必要时扩展相邻页避免跨页表格截断。"
+    },
+    {
+      "id": "S04",
+      "description": "只对候选原页精读，图表/表格逐单元核对。若本地读取不足且明确需要DeepSeek视觉API，先确认模型存在、授权范围与费用，不默认发送完整文件。"
+    },
+    {
+      "id": "S05",
+      "description": "V2差异化增强：将文档图像和答案引用统一字段，记录模型版本与能力缺口。"
+    },
+    {
+      "id": "S06",
+      "description": "按问题生成答案、证据页和必要原图截取；区分原文结论和推断，找不到证据如实说明；保存可重复的索引与可选脱机HTML证据查看器。"
+    }
+  ],
+  "outputs": [
+    "文件hash绑定的页卡索引JSON",
+    "带PDF页号/印刷页号及图表证据的答案",
+    "本地HTML预览和检索命中记录",
+    "差异化执行记录：深度求索视觉问答适配；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "引用页可回到实际论点，跨页和页号偏移已核对"
+    },
+    {
+      "id": "C02",
+      "description": "数值/单位与图表原图一致，无模型补造缺失文本"
+    },
+    {
+      "id": "C03",
+      "description": "缓存与源文件版本匹配，不自动上传私密页或产生费用"
+    },
+    {
+      "id": "C04",
+      "description": "V2验收：相同测试图能定位证据，错误响应不隐藏。"
+    }
+  ],
+  "domain": "research-knowledge",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/deepseek-v4-flash-vision-rag",
+    "commit": "ef3c766eba4f715ff8ad5441b5e69af0f95cba8f",
+    "original_skill_paths": [
+      "SKILL.md"
+    ],
+    "source_status": "success"
+  }
+}

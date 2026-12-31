@@ -1,0 +1,11 @@
+[
+  {
+    "number": 60,
+    "title": "周末城市旅行规划",
+    "id": "weekend-city-trip",
+    "trigger": "计划周末城市短途游，或发现新开活动并生成路线/地图。",
+    "role": "主流程",
+    "unique_position": "周末旅行双路线比较",
+    "mode": "native-workflow"
+  }
+]

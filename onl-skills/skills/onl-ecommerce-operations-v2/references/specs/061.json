@@ -1,0 +1,96 @@
+{
+  "number": 61,
+  "title": "亚马逊商品详情页语音搜索优化检查器",
+  "trigger": "诊断 Amazon Listing 文案和结构，强调自然语言购物助手可理解的真实产品及购买边界。",
+  "mode": "native-workflow",
+  "role": "专用",
+  "unique_position": "Amazon Alexa口语问题优化",
+  "upgrade": "从真实问句、购买意图和产品事实生成短答案/FAQ，检查不同变体适用性",
+  "acceptance": "问题与回答直接对应，无虚假属性或推荐保证",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "ASIN/Listing 文字及站点"
+    },
+    {
+      "id": "I02",
+      "description": "产品实际规格、使用场景和合规声明"
+    },
+    {
+      "id": "I03",
+      "description": "关键词、评论/QA、后台字段（可选）"
+    },
+    {
+      "id": "I04",
+      "description": "目标类目"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "读取 Listing 实际标题、五点、A+、图文、评论/QA 和后台字段（仅有权限时）；记录站点与类目规则查询日期。"
+    },
+    {
+      "id": "S02",
+      "description": "列 10–20 个真实买家问题，覆盖是什么、谁用、解决何问题、为何不同，也包含适配/不适用、安全与尺寸边界。"
+    },
+    {
+      "id": "S03",
+      "description": "对买家问题、标题、Highlights、五点、A+、FAQ/评论、后台属性、关键词/查询表达八维各评0–10，换算100分，未取得项明确未核验。"
+    },
+    {
+      "id": "S04",
+      "description": "检查标题前50字符清晰、按参考指南75字符和 Highlights125字符做短表达候选，但以当前站点官方类目硬限制为准，区分策略目标与平台规则。"
+    },
+    {
+      "id": "S05",
+      "description": "按核心词—标题、场景—Highlights、痛点—五点、长尾—A+/QA/后台、属性—结构化字段分层重写。"
+    },
+    {
+      "id": "S06",
+      "description": "V2差异化增强：从真实问句、购买意图和产品事实生成短答案/FAQ，检查不同变体适用性。"
+    },
+    {
+      "id": "S07",
+      "description": "输出原文/改写、每项支持证据、优先 P0/P1/P2、七天实施和复查计划；未经授权不提交 Listing 改动或发布伪评价。"
+    }
+  ],
+  "outputs": [
+    "八维评分表与问答覆盖矩阵",
+    "合规文案改写前后对照",
+    "P0/P1/P2问题与七天计划",
+    "关键词/属性字段清单",
+    "差异化执行记录：Amazon Alexa口语问题优化；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "长度和禁词以当前 Amazon 站点类目政策验证"
+    },
+    {
+      "id": "C02",
+      "description": "未证实参数、绝对承诺与认证不得新增"
+    },
+    {
+      "id": "C03",
+      "description": "无虚假评论或 FAQ"
+    },
+    {
+      "id": "C04",
+      "description": "原文留存，新建议未授权不发布"
+    },
+    {
+      "id": "C05",
+      "description": "V2验收：问题与回答直接对应，无虚假属性或推荐保证。"
+    }
+  ],
+  "domain": "ecommerce-operations",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/amazon-listing-alexa-optimizer",
+    "commit": "fd17993b285dac0bb524f48bb17b0bbbf5636d1d",
+    "original_skill_paths": [
+      "SKILL.md"
+    ],
+    "source_status": "success"
+  }
+}

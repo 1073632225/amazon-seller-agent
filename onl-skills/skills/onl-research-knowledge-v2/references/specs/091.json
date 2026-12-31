@@ -1,0 +1,81 @@
+{
+  "number": 91,
+  "title": "智谱视觉检索技能集",
+  "trigger": "为PDF、视频进行可追溯视觉检索或电商视频拆解，支持精读和分镜提示词。",
+  "mode": "hybrid",
+  "role": "适配",
+  "unique_position": "智谱视觉模型检索适配",
+  "upgrade": "定义图像输入格式、费用、OCR与视觉一致性，提供模型替代和固定测试样例",
+  "acceptance": "不凭空识别，输出页/区域引用",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "授权PDF/视频、问题或自有商品需求、画面抽样深度"
+    },
+    {
+      "id": "I02",
+      "description": "如明确指定GLM：当前模型访问权限与预算；否则本地免费分析优先"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "识别PDF问答、视频问答或广告分镜迁移三个模式；建立文件hash与输入版本缓存，PDF逐页渲染并保留页号，视频提取带真实PTS的稀疏关键帧。"
+    },
+    {
+      "id": "S02",
+      "description": "建立结构化视觉卡片，记录文字OCR、主要图表/对象、动作事件和页码/时间戳；用本地OCR和文本索引先做低成本扫描，缺失标为未知。"
+    },
+    {
+      "id": "S03",
+      "description": "检索问题术语、实体及OCR文本，以两阶段漏斗选少量候选卡，重要候选再深入视觉区块/提高帧率；需要调用明确指定GLM模型时先核实当前版本与价格并等待批准，仅发送必要页段。"
+    },
+    {
+      "id": "S04",
+      "description": "问答用原始图页/帧逐项复核，提供页码/时间范围，图表数值与原图校对；广告迁移只提炼叙事方法并用原创分镜和自己产品事实撰写Seedance提示词。"
+    },
+    {
+      "id": "S05",
+      "description": "V2差异化增强：定义图像输入格式、费用、OCR与视觉一致性，提供模型替代和固定测试样例。"
+    },
+    {
+      "id": "S06",
+      "description": "缓存已分析源、页/秒标记、OCR置信度和模型调用记录；输出可回溯证据和局限，不把定位失败当不存在，不使用未授权参考片段或原音乐。"
+    }
+  ],
+  "outputs": [
+    "分页/分段视觉索引与带证据问答",
+    "候选证据图片或页/时定位一览；广告模式原创提示词包",
+    "缓存hash、采样范围和实际成本/未执行说明",
+    "差异化执行记录：智谱视觉模型检索适配；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "文档页号或视频PTS与源文件一致，图表数值可核对"
+    },
+    {
+      "id": "C02",
+      "description": "检索召回范围可见，OCR和推断明确区分"
+    },
+    {
+      "id": "C03",
+      "description": "没有未经同意的费用、资料上传或参考作品复刻"
+    },
+    {
+      "id": "C04",
+      "description": "V2验收：不凭空识别，输出页/区域引用。"
+    }
+  ],
+  "domain": "research-knowledge",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/glm-5.3-flash-vision-rag",
+    "commit": "2459a1069af78a639ad718210f7b06f45290877f",
+    "original_skill_paths": [
+      "glm-5.3-flash-vision-rag/SKILL.md",
+      "glm-5.3-flash-vision-video-rag/SKILL.md",
+      "glm-ecom-video-seedance-prompt/SKILL.md"
+    ],
+    "source_status": "success"
+  }
+}

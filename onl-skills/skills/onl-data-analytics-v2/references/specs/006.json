@@ -1,0 +1,90 @@
+{
+  "number": 6,
+  "title": "智能数据枢纽",
+  "trigger": "为 AI 应用设计/搭建采集、清洗、探索和检索的数据工程底座",
+  "mode": "local-code",
+  "role": "主流程",
+  "unique_position": "可回溯数据工程合同",
+  "upgrade": "加原始快照哈希、增量水位、主键去重和失败隔离；定义生成或回滚数据集版本",
+  "acceptance": "同一输入重跑不重复写入，失败不破坏上一版本",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "数据源、字段格式与刷新需求"
+    },
+    {
+      "id": "I02",
+      "description": "查询和多模态需求"
+    },
+    {
+      "id": "I03",
+      "description": "可用数据库/部署环境"
+    },
+    {
+      "id": "I04",
+      "description": "访问控制和留存要求"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "画四层数据流：采集落地原始数据、标准化加工、探索统计、检索服务；定义每层输入输出与主键"
+    },
+    {
+      "id": "S02",
+      "description": "开发可重入的采集器和增量水位，保存时间、来源、版本与失败日志，重跑不会重复写入"
+    },
+    {
+      "id": "S03",
+      "description": "为文本、图片、结构化表设计清洗/归一化和 schema 检查；仅使用已批准嵌入模型，否则先做本地全文检索"
+    },
+    {
+      "id": "S04",
+      "description": "按规模选 SQLite/PostgreSQL 等关系存储和可选向量索引，分租户标记并处理删除同步"
+    },
+    {
+      "id": "S05",
+      "description": "实现探索查询和检索 API；自然语言转 SQL 仅允许白名单表及 SELECT，限制行数与超时"
+    },
+    {
+      "id": "S06",
+      "description": "V2差异化增强：加原始快照哈希、增量水位、主键去重和失败隔离；定义生成或回滚数据集版本。"
+    },
+    {
+      "id": "S07",
+      "description": "用小样例运行端到端，检查异常输入、断点恢复、重复写入、索引一致性与检索召回"
+    }
+  ],
+  "outputs": [
+    "数据流与 schema",
+    "可运行管道和检索API（按环境）",
+    "本地样例和测试",
+    "部署/运维说明",
+    "差异化执行记录：可回溯数据工程合同；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "幂等性和增量游标实际测试"
+    },
+    {
+      "id": "C02",
+      "description": "权限隔离且日志不含密钥或未经授权的私有文本"
+    },
+    {
+      "id": "C03",
+      "description": "付费嵌入/搜索资源禁用直到批准"
+    },
+    {
+      "id": "C04",
+      "description": "V2验收：同一输入重跑不重复写入，失败不破坏上一版本。"
+    }
+  ],
+  "domain": "data-analytics",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/AI_data_hub",
+    "commit": "2fa383b2fd9dad64e074119285c1ad590784c8e0",
+    "original_skill_paths": [],
+    "source_status": "success"
+  }
+}

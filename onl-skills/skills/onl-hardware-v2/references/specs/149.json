@@ -1,0 +1,92 @@
+{
+  "number": 149,
+  "title": "智能编程桌面宠物",
+  "trigger": "开发 ESP-Mosaico 桌面宠物，用状态事件展示 AI 编程助手工作进度",
+  "mode": "local-code",
+  "role": "专用",
+  "unique_position": "编程状态可视化硬件桌宠",
+  "upgrade": "只传工作状态枚举、不传源代码，设计事件丢失/重连及触控优先级",
+  "acceptance": "不泄露项目内容，断网后状态恢复",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "ESP-Mosaico具体板型、固件SDK及屏幕规格"
+    },
+    {
+      "id": "I02",
+      "description": "电脑端代理事件合法读取方式"
+    },
+    {
+      "id": "I03",
+      "description": "宠物素材和通知需求"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "确认目标 ESP32-S31、480×480 等实际设备规格并建立固件与主机桥接的模块方案"
+    },
+    {
+      "id": "S02",
+      "description": "定义脱敏、有限状态事件协议（空闲/工作/等待/完成/错误），不传会话正文或私密日志；实现队列和节流"
+    },
+    {
+      "id": "S03",
+      "description": "在电脑端仅监听用户允许的公开状态接口，映射为统一事件；连接断开时发离线状态"
+    },
+    {
+      "id": "S04",
+      "description": "固件实现480×480宠物状态机、资源动画和气泡布局；状态切换防抖，超时回到安全态"
+    },
+    {
+      "id": "S05",
+      "description": "先以模拟器和本地假事件测试多状态、触控及网络断线；检查内存与日志"
+    },
+    {
+      "id": "S06",
+      "description": "V2差异化增强：只传工作状态枚举、不传源代码，设计事件丢失/重连及触控优先级。"
+    },
+    {
+      "id": "S07",
+      "description": "构建固件，并在用户明确授权的设备上做安装/回滚检查，语音输入只在明确授权时连接并发送"
+    }
+  ],
+  "outputs": [
+    "主机桥接协议及代码",
+    "宠物固件工程和原创资产",
+    "模拟器或屏幕验收记录",
+    "构建与回滚说明",
+    "差异化执行记录：编程状态可视化硬件桌宠；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "只发送最小状态信息、没有密钥或私密会话正文"
+    },
+    {
+      "id": "C02",
+      "description": "断网和多事件时UI稳定，内存受限"
+    },
+    {
+      "id": "C03",
+      "description": "480×480与触控测试结果具体"
+    },
+    {
+      "id": "C04",
+      "description": "未刷机不宣称硬件实测"
+    },
+    {
+      "id": "C05",
+      "description": "V2验收：不泄露项目内容，断网后状态恢复。"
+    }
+  ],
+  "domain": "hardware",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/esp-mosaico-HachimoDock",
+    "commit": "bbdd8c33ec172c90d34ab2cea89b687d7ee36c1a",
+    "original_skill_paths": [
+      "pc-client-fork/skills/petui/SKILL.md"
+    ],
+    "source_status": "success"
+  }
+}

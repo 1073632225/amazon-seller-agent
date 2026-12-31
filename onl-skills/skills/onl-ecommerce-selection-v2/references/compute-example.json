@@ -1,0 +1,14 @@
+{
+  "price_usd": 29.99,
+  "procurement_cny": 15,
+  "cny_per_usd": 7.2,
+  "referral_rate": 0.15,
+  "fba_usd": 5,
+  "first_mile_usd": 1.5,
+  "packaging_usd": 0.2,
+  "duty_usd": 0.1,
+  "storage_usd": 0.2,
+  "returns_reserve_usd": 0.5,
+  "other_usd": 0.1,
+  "ad_sales_share": 0.5
+}

@@ -1,0 +1,12 @@
+{
+  "required_cases": [
+    "a",
+    "b"
+  ],
+  "results": [
+    {
+      "case": "a",
+      "status": "pass"
+    }
+  ]
+}

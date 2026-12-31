@@ -1,0 +1,96 @@
+{
+  "number": 64,
+  "title": "手绘日记漫画视频生成器",
+  "trigger": "把原创/授权中文故事或手绘稿做成文字→线稿→彩色的手绘日记动画。",
+  "mode": "local-code",
+  "role": "专用",
+  "unique_position": "手绘日记叙事",
+  "upgrade": "按人物内心状态、日期和视觉隐喻形成独立画风锚点与逐页镜头",
+  "acceptance": "各页叙事推进，风格一致且原创",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "故事文本/用户手绘扫描稿"
+    },
+    {
+      "id": "I02",
+      "description": "目标时长、画面风格、比例"
+    },
+    {
+      "id": "I03",
+      "description": "角色一致性或真实插图"
+    },
+    {
+      "id": "I04",
+      "description": "本地配音/素材是否可用"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "将故事拆成有清晰动作/情绪的自然段和短句；按人物、环境、道具设置统一画面参考及色板。"
+    },
+    {
+      "id": "S02",
+      "description": "为每段制作文字卡、同一构图线稿和彩色插画，用户扫描稿优先清理背景并保留原线条；新图只用原创素材或授权生成。"
+    },
+    {
+      "id": "S03",
+      "description": "按每句真实配音时长分配三个揭示阶段，文字先出现、线稿笔触/遮罩逐渐显现、色彩随遮罩展开。"
+    },
+    {
+      "id": "S04",
+      "description": "使用本地可用 TTS 或用户录音，生成字幕与动画时序，默认为硬切，可选翻页转场；无免费额度不自动付费。"
+    },
+    {
+      "id": "S05",
+      "description": "若是英语学习故事加关键词闪卡、慢速朗读和原句释义，不让译文覆盖关键图形。"
+    },
+    {
+      "id": "S06",
+      "description": "V2差异化增强：按人物内心状态、日期和视觉隐喻形成独立画风锚点与逐页镜头。"
+    },
+    {
+      "id": "S07",
+      "description": "用预览逐句检查字形、插画连续性和揭示节奏，完成 Remotion/可用本地渲染并导出。"
+    }
+  ],
+  "outputs": [
+    "故事分镜与三阶段美术表",
+    "音频与字幕时间轴",
+    "线稿/彩图资产",
+    "可选动态成片与工程",
+    "差异化执行记录：手绘日记叙事；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "线稿和彩色版本保持构图相符"
+    },
+    {
+      "id": "C02",
+      "description": "每句结束前插画与台词完成揭示"
+    },
+    {
+      "id": "C03",
+      "description": "角色服装和比例一致"
+    },
+    {
+      "id": "C04",
+      "description": "无授权不使用收费模型、背景音乐或他人插图"
+    },
+    {
+      "id": "C05",
+      "description": "V2验收：各页叙事推进，风格一致且原创。"
+    }
+  ],
+  "domain": "video-production",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/story-handdrawn-remotion",
+    "commit": "fe576daeac371cf258331ca6dbfd6e37ed234024",
+    "original_skill_paths": [
+      "SKILL.md"
+    ],
+    "source_status": "success"
+  }
+}

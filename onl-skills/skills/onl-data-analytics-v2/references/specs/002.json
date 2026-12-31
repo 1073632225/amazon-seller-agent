@@ -1,0 +1,86 @@
+{
+  "number": 2,
+  "title": "智能数据分析助手",
+  "trigger": "对 CSV、Excel 或数据库导出数据进行通用探索、制图、统计和报告",
+  "mode": "local-code",
+  "role": "主流程",
+  "unique_position": "可复现统计审计",
+  "upgrade": "增加数据合同、固定清洗规则及独立复算表；每张图绑定源字段和计算式",
+  "acceptance": "相同输入再次运行得到一致总量与统计",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "数据文件或只读数据源"
+    },
+    {
+      "id": "I02",
+      "description": "业务问题、字段定义和目标指标"
+    },
+    {
+      "id": "I03",
+      "description": "所需输出格式"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "确认粒度、唯一键、日期、币种、数据权限与指标分母，做缺失、重复、异常、类型及范围检查"
+    },
+    {
+      "id": "S02",
+      "description": "记录数据字典和清洗规则，保留原文件；用可重跑 Python/R/SQL 生成清洗后的分析表"
+    },
+    {
+      "id": "S03",
+      "description": "根据业务问题研究分布、趋势和分组；对假设预先规定检验方案，区分描述、统计推断和预测"
+    },
+    {
+      "id": "S04",
+      "description": "选择合适图表，带单位、样本量与必要误差区间；说明过滤日期和筛选规则"
+    },
+    {
+      "id": "S05",
+      "description": "独立复算关键总计、检查行数守恒和分组分母；敏感性测试不同异常处理方式"
+    },
+    {
+      "id": "S06",
+      "description": "V2差异化增强：增加数据合同、固定清洗规则及独立复算表；每张图绑定源字段和计算式。"
+    },
+    {
+      "id": "S07",
+      "description": "输出分析报告、下一步建议以及生成表格/图表的脚本和运行方法"
+    }
+  ],
+  "outputs": [
+    "数据质量报告与数据字典",
+    "清洗表和图表",
+    "分析结论、假设与限制",
+    "可复跑代码",
+    "差异化执行记录：可复现统计审计；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "源文件不被覆盖"
+    },
+    {
+      "id": "C02",
+      "description": "脚本在样例上实际执行且关键指标与独立聚合一致"
+    },
+    {
+      "id": "C03",
+      "description": "检验使用适用假设并明确相关不等于因果"
+    },
+    {
+      "id": "C04",
+      "description": "V2验收：相同输入再次运行得到一致总量与统计。"
+    }
+  ],
+  "domain": "data-analytics",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/claude-data-analysis",
+    "commit": "4aad571f9644b5c91a7159c06054c71430489a6c",
+    "original_skill_paths": [],
+    "source_status": "success"
+  }
+}

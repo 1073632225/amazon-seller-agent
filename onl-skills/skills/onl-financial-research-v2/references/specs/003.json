@@ -1,0 +1,89 @@
+{
+  "number": 3,
+  "title": "股票智能分析系统",
+  "trigger": "基于行情、财报、资金和情绪对 A 股上市公司进行研究",
+  "mode": "hybrid",
+  "role": "专用",
+  "unique_position": "A股行情、财务及资金面当日快照",
+  "upgrade": "固定交易日与复权方式，分别建立指标异常和驱动因子表，给出行业对照",
+  "acceptance": "财务期、价格日期和预测情景不混用",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "股票代码与交易所"
+    },
+    {
+      "id": "I02",
+      "description": "截至日期、研究周期"
+    },
+    {
+      "id": "I03",
+      "description": "风险承受水平和关注维度"
+    },
+    {
+      "id": "I04",
+      "description": "授权的公开行情/公告或用户数据"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "检查证券身份、停复牌、除权复权及最新数据日期；从交易所公告、公司报告和可用免费渠道取得行情"
+    },
+    {
+      "id": "S02",
+      "description": "计算同期收益率、波动、成交量、均线及相对市场表现；区分涨跌停约束和普通技术信号"
+    },
+    {
+      "id": "S03",
+      "description": "梳理营收利润、自由现金流、债务及估值，跟同业统一期间和口径比较"
+    },
+    {
+      "id": "S04",
+      "description": "分开研究可核实资金流、政策公告和新闻/舆情；未公开数据标记不可得，不猜测大户交易"
+    },
+    {
+      "id": "S05",
+      "description": "综合基本面、技术、资金和情绪，用三种情景解释可能驱动与下行风险，引入不同意见"
+    },
+    {
+      "id": "S06",
+      "description": "V2差异化增强：固定交易日与复权方式，分别建立指标异常和驱动因子表，给出行业对照。"
+    },
+    {
+      "id": "S07",
+      "description": "给出研究判断、触发复核条件及风险监控清单；不自动执行证券买卖"
+    }
+  ],
+  "outputs": [
+    "行情与指标表",
+    "财务和同业对照",
+    "多维研究报告、情景及风险条件",
+    "差异化执行记录：A股行情、财务及资金面当日快照；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "代码和数据日期一致"
+    },
+    {
+      "id": "C02",
+      "description": "复权口径/财报期间/币种可追溯"
+    },
+    {
+      "id": "C03",
+      "description": "区分事实、估算与个人研究意见，不承诺收益"
+    },
+    {
+      "id": "C04",
+      "description": "V2验收：财务期、价格日期和预测情景不混用。"
+    }
+  ],
+  "domain": "financial-research",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/easy_investment_Agent_crewai",
+    "commit": "ec73a6cb337ff8d6d18040c4893efe16bada5df3",
+    "original_skill_paths": [],
+    "source_status": "success"
+  }
+}

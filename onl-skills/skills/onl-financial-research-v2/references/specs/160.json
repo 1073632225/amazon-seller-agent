@@ -1,0 +1,98 @@
+{
+  "number": 160,
+  "title": "八阶段股票尽调对话工具",
+  "trigger": "对股票代码或公司名称进行八阶段尽调，检查风险和估值假设",
+  "mode": "native-workflow",
+  "role": "适配",
+  "unique_position": "八阶段尽调交互及敏感性复算",
+  "upgrade": "以内核119证据评级为主，用户变更一个估值变量只重算受影响部分，记录情景版本",
+  "acceptance": "同截止日参数可复算，未获准不交易",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "股票代码、交易所、币种与投资周期"
+    },
+    {
+      "id": "I02",
+      "description": "用户希望研究的问题"
+    },
+    {
+      "id": "I03",
+      "description": "最近公开财报、公告或获准数据源"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "首先确认标的和日期，以交易所/监管公告及公司财报为基准，明确报告期与计价币种"
+    },
+    {
+      "id": "S02",
+      "description": "完成公司事实、行业周期和业务拆解，按收入利润来源和业务地理分部建立数据表"
+    },
+    {
+      "id": "S03",
+      "description": "核对财务质量、经营现金流、非经常项目、杠杆与流动性，避免把会计利润等同可分配现金"
+    },
+    {
+      "id": "S04",
+      "description": "分析所有权、治理、关联交易、监管风险、竞争优势与市场分歧，引用具体公告或数据"
+    },
+    {
+      "id": "S05",
+      "description": "在估值阶段用至少两种合适的估值方法并进行增长率、利润率、折现率等场景敏感度；价格数据标日期"
+    },
+    {
+      "id": "S06",
+      "description": "V2差异化增强：以内核119证据评级为主，用户变更一个估值变量只重算受影响部分，记录情景版本。"
+    },
+    {
+      "id": "S07",
+      "description": "综合8个阶段形成风险、催化条件、未知项、看多看空情景及进一步验证方向，不直接交易或承诺收益"
+    }
+  ],
+  "outputs": [
+    "八阶段股票尽调报告",
+    "财务指标及来源表",
+    "估值情景与假设",
+    "主要风险和跟进清单",
+    "差异化执行记录：八阶段尽调交互及敏感性复算；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "最新数据、行情及关键法律监管信息经官方核对"
+    },
+    {
+      "id": "C02",
+      "description": "所有估值假设注明，预测非承诺"
+    },
+    {
+      "id": "C03",
+      "description": "单位、会计期与币种不混用"
+    },
+    {
+      "id": "C04",
+      "description": "只作资讯研究，证券下单必须用户亲自完成"
+    },
+    {
+      "id": "C05",
+      "description": "V2验收：同截止日参数可复算，未获准不交易。"
+    }
+  ],
+  "domain": "financial-research",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/claudesdk-stock-chat",
+    "commit": "15cb816cb609535dc7bd663f8a5f038b78326e58",
+    "original_skill_paths": [
+      ".claude/skills/citation-validator/SKILL.md",
+      ".claude/skills/got-controller/SKILL.md",
+      ".claude/skills/question-refiner/SKILL.md",
+      ".claude/skills/research-executor/SKILL.md",
+      ".claude/skills/stock-question-refiner/SKILL.md",
+      ".claude/skills/stock-research-executor/SKILL.md",
+      ".claude/skills/synthesizer/SKILL.md"
+    ],
+    "source_status": "success"
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "number": 41,
+  "title": "智能体检索知识库",
+  "trigger": "需要让知识库服务支持多轮问答、证据检索、工具式导航和 API，而非逐页上传。",
+  "mode": "local-code",
+  "role": "专用",
+  "unique_position": "知识库服务与会话隔离",
+  "upgrade": "测试索引版本、会话隔离、引用字段和超时；保留追踪ID",
+  "acceptance": "不同会话无串线，索引版本对应原文",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "已授权的现有 Wiki 或原始语料"
+    },
+    {
+      "id": "I02",
+      "description": "问题/调用者需要的访问层级"
+    },
+    {
+      "id": "I03",
+      "description": "服务形式 CLI/API"
+    },
+    {
+      "id": "I04",
+      "description": "回答严格程度"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "将资料先编译成可追踪来源的层级 Wiki：主题索引、实体页、事实/时间线、引用和未知项。"
+    },
+    {
+      "id": "S02",
+      "description": "实现只读导航工具：索引搜索、全文查找、读取条目与其原始链接；每种工具限制访问范围及返回大小。"
+    },
+    {
+      "id": "S03",
+      "description": "构建查询循环：先明确问题并检索主题→判断证据不足之处→只查缺失条目→输出回答与证据；设置调用步数和超时。"
+    },
+    {
+      "id": "S04",
+      "description": "对跨主题问题汇总关键条目，保留冲突观点，不用自己的推断填补缺失证据。"
+    },
+    {
+      "id": "S05",
+      "description": "实现按会话隔离的 CLI 或 API，请求与响应含追踪 ID，密钥从环境变量读取；未配置真正模型时可交付本地可测的检索/模拟接口。"
+    },
+    {
+      "id": "S06",
+      "description": "V2差异化增强：测试索引版本、会话隔离、引用字段和超时；保留追踪ID。"
+    },
+    {
+      "id": "S07",
+      "description": "测试无答案题、矛盾题、多跳题及越权读取，保存评测样本；需要变更知识库时另走审阅更新流程。"
+    }
+  ],
+  "outputs": [
+    "Wiki 编译产物",
+    "导航工具和查询实现",
+    "CLI/API 接口示例与证据答复",
+    "多跳和越权测试结果",
+    "差异化执行记录：知识库服务与会话隔离；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "回答中的引用落到实际条目及来源"
+    },
+    {
+      "id": "C02",
+      "description": "未越权访问其他人的资料"
+    },
+    {
+      "id": "C03",
+      "description": "会话及 token/步数可控"
+    },
+    {
+      "id": "C04",
+      "description": "未授权不自动改写知识库或使用收费模型"
+    },
+    {
+      "id": "C05",
+      "description": "V2验收：不同会话无串线，索引版本对应原文。"
+    }
+  ],
+  "domain": "research-knowledge",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/llm-wiki-claude-agent-sdk-agentic-rag",
+    "commit": "b9f401140bb51a24b4820d24615a3138b8b3b4f7",
+    "original_skill_paths": [
+      ".claude/skills/llm-wiki-skill/SKILL.md"
+    ],
+    "source_status": "success"
+  }
+}

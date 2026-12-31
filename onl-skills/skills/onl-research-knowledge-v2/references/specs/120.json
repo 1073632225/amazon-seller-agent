@@ -1,0 +1,87 @@
+{
+  "number": 120,
+  "title": "深度研究报告生成器",
+  "trigger": "对复杂主题做分支研究、证据核对，生成引用完整的研究报告文件夹",
+  "mode": "native-workflow",
+  "role": "主流程",
+  "unique_position": "交付完整研究报告",
+  "upgrade": "将关键主张ID对应摘要、证据表、反例和建议，各章去重，输出复用目录",
+  "acceptance": "引用实际支持原句，结论和证据级别一致",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "研究问题、目标读者、地区与时间窗口"
+    },
+    {
+      "id": "I02",
+      "description": "需答问题、格式和来源要求"
+    },
+    {
+      "id": "I03",
+      "description": "资源限制"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "将主题细化为若干可回答问题，设定停止条件（关键结论已证实或证据不可得）与证据级别"
+    },
+    {
+      "id": "S02",
+      "description": "画研究依赖图，先查原始资料与事实基线，将互不依赖的问题并行或顺序独立研究"
+    },
+    {
+      "id": "S03",
+      "description": "维护候选链接、访问状态、日期、证据摘记、可信度与冲突关系，新的线索按决策价值选择性深入"
+    },
+    {
+      "id": "S04",
+      "description": "对重要结论回查来源原文与数字计算口径；冲突分别呈现双方并解释可靠性，避免硬凑共识"
+    },
+    {
+      "id": "S05",
+      "description": "撰写执行摘要、分主题正文、关键数据表及反例与研究局限"
+    },
+    {
+      "id": "S06",
+      "description": "V2差异化增强：将关键主张ID对应摘要、证据表、反例和建议，各章去重，输出复用目录。"
+    },
+    {
+      "id": "S07",
+      "description": "生成参考文献和引用校验记录，明确无法完成项；付费工具只有获准后才调用"
+    }
+  ],
+  "outputs": [
+    "执行摘要、完整报告",
+    "关键数据CSV",
+    "参考文献、证据质量表、引用核验表",
+    "差异化执行记录：交付完整研究报告；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "主张与引用标题、内容、日期一致"
+    },
+    {
+      "id": "C02",
+      "description": "每个数字可追溯，推论明确标注"
+    },
+    {
+      "id": "C03",
+      "description": "信息缺失不填充随机数据"
+    },
+    {
+      "id": "C04",
+      "description": "V2验收：引用实际支持原句，结论和证据级别一致。"
+    }
+  ],
+  "domain": "research-knowledge",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/deep-research-agent-skill",
+    "commit": "904762fef335043915c4612685fc00661a35ce8d",
+    "original_skill_paths": [
+      "SKILL.md"
+    ],
+    "source_status": "success"
+  }
+}

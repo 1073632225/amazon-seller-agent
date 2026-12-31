@@ -1,0 +1,87 @@
+{
+  "number": 132,
+  "title": "手绘讲解微动效视频",
+  "trigger": "制作SVG逐笔绘制且叠加GIF微动效的可确定性白板讲解视频",
+  "mode": "local-code",
+  "role": "专用",
+  "unique_position": "SVG白板叠加局部运动",
+  "upgrade": "按背景线条与独立透明动效图层分离；断点复现同帧并测试alpha",
+  "acceptance": "叠加位置、透明度、帧率和讲解时码一致",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "讲解文本、参考示意和素材"
+    },
+    {
+      "id": "I02",
+      "description": "时间轴、分辨率、音轨及渲染环境"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "把解释拆为分镜画板，制作原创SVG路径、文字图层及可选的微动作素材"
+    },
+    {
+      "id": "S02",
+      "description": "清理SVG中的脚本、外链、无效数值和不支持的动画，图形文字必须可测量且无依赖；记录素材哈希"
+    },
+    {
+      "id": "S03",
+      "description": "把GIF按帧延迟拆解成独立PNG，所有画笔进度和微动效帧索引由绝对时间t计算，不依赖浏览器真实时钟或随机值"
+    },
+    {
+      "id": "S04",
+      "description": "对每张画板安排语音和字幕时间点，按固定采样帧率渲染，缓存键记录脚本与素材哈希以便修改后刷新"
+    },
+    {
+      "id": "S05",
+      "description": "运行跨时序相同帧的像素比对，检查帧加载与透明度；长片按片段渲染，控制并发和内存"
+    },
+    {
+      "id": "S06",
+      "description": "V2差异化增强：按背景线条与独立透明动效图层分离；断点复现同帧并测试alpha。"
+    },
+    {
+      "id": "S07",
+      "description": "将片段与音频合成，检查素材变更后的重渲，并交本地源码及离线素材"
+    }
+  ],
+  "outputs": [
+    "SVG及GIF帧序列",
+    "分镜与确定时间轴；本地渲染代码及测试",
+    "可行时MP4",
+    "差异化执行记录：SVG白板叠加局部运动；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "同一t在重复/乱序渲染时帧内容一致"
+    },
+    {
+      "id": "C02",
+      "description": "替换素材会使缓存失效"
+    },
+    {
+      "id": "C03",
+      "description": "SVG无执行脚本与外链，GIF不按自主时钟播放"
+    },
+    {
+      "id": "C04",
+      "description": "声音和动画时序对应"
+    },
+    {
+      "id": "C05",
+      "description": "V2验收：叠加位置、透明度、帧率和讲解时码一致。"
+    }
+  ],
+  "domain": "video-production",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/whiteboard-teacher-video-motion",
+    "commit": "b19409957a9b08a3ae5e779a04f2f42559dc84d8",
+    "original_skill_paths": [
+      "SKILL.md"
+    ],
+    "source_status": "success"
+  }
+}

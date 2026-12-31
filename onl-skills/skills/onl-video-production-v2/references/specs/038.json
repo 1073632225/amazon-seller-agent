@@ -1,0 +1,91 @@
+{
+  "number": 38,
+  "title": "超帧视频修复工具",
+  "trigger": "当用户要快速制作中文资讯风短视频、公众号内容转视频或横竖屏动态画面。",
+  "mode": "local-code",
+  "role": "专用",
+  "unique_position": "HyperFrames资讯动态模板",
+  "upgrade": "固定安全区与数据组件，先渲染长短字幕和极值数据测试再整片",
+  "acceptance": "画面不同画幅测试无溢出、时间戳同步",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "用户提供/有权改编的文章、文稿"
+    },
+    {
+      "id": "I02",
+      "description": "画幅、时长、语速、目标受众"
+    },
+    {
+      "id": "I03",
+      "description": "允许使用的本地字体、图像、视频、声音素材"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "抽取用户授权材料的事实要点与关键数字，标注引用；改写为短句口播和开场钩子。"
+    },
+    {
+      "id": "S02",
+      "description": "按事件发生顺序或因果切分，设计新闻闪报风格的标题卡、数据模块、图片段及结束卡，避免未经证实的新闻断言。"
+    },
+    {
+      "id": "S03",
+      "description": "为每镜编写场景 JSON：台词、图像 URI、字幕、动画和时长；原文图像许可不清用原创图形替代。"
+    },
+    {
+      "id": "S04",
+      "description": "通过本地 TTS 或已许可语音引擎生成音频；测量波形时长并生成字幕时间轴，若无法生成语音先交付完整配音稿。"
+    },
+    {
+      "id": "S05",
+      "description": "在可用 HyperFrames 环境中实现模板、响应式安全区、字幕动画和渐显动态数据；若无该环境可生成通用 HTML 动画并说明差异。"
+    },
+    {
+      "id": "S06",
+      "description": "V2差异化增强：固定安全区与数据组件，先渲染长短字幕和极值数据测试再整片。"
+    },
+    {
+      "id": "S07",
+      "description": "先渲染前 10 秒低清样片验证节奏和中文显示，再输出横版/竖版完整文件。"
+    }
+  ],
+  "outputs": [
+    "短视频口播脚本及分镜时间轴",
+    "可选 HyperFrames/HTML 动画工程",
+    "低清预览与完整 MP4（工具可用时）",
+    "差异化执行记录：HyperFrames资讯动态模板；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "音画时长及字幕在一帧范围内对齐"
+    },
+    {
+      "id": "C02",
+      "description": "避免乱码、溢屏和遮挡"
+    },
+    {
+      "id": "C03",
+      "description": "事实数字有出处、公开素材许可明确"
+    },
+    {
+      "id": "C04",
+      "description": "不自动调用收费 TTS 或图库接口"
+    },
+    {
+      "id": "C05",
+      "description": "V2验收：画面不同画幅测试无溢出、时间戳同步。"
+    }
+  ],
+  "domain": "video-production",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/hyperframes-fix",
+    "commit": "542b835dc188b78a37868e9b02913a9e7167751f",
+    "original_skill_paths": [
+      "skill/video-spec-builder/SKILL.md"
+    ],
+    "source_status": "success"
+  }
+}

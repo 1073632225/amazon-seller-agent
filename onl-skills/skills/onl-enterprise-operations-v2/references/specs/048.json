@@ -1,0 +1,133 @@
+{
+  "number": 48,
+  "title": "飞书智能效率系统",
+  "trigger": "在已授权飞书工作区处理 CRM、会议待办、文档、表格/库存、简报和流程协作。",
+  "mode": "hybrid",
+  "role": "适配",
+  "unique_position": "飞书统一办公入口",
+  "upgrade": "统一记录身份和操作权限，按业务路由到117 CRM等专用模块；输出变化对照",
+  "acceptance": "重复提交去重，写入后核验且权限不扩大",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "飞书工作区/已有表格标识与访问权限"
+    },
+    {
+      "id": "I02",
+      "description": "任务类型、时间范围和责任人"
+    },
+    {
+      "id": "I03",
+      "description": "用户期望的产物和允许变更范围"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "路由任务到联系人/CRM、会议待办、知识库、日程、群汇总、审批、跨表同步、ERP 等明确子流程。"
+    },
+    {
+      "id": "S02",
+      "description": "先通过可用飞书连接器或官方接口清点目标文档/多维表格字段和访问范围，限制读取与用户任务相关的数据。"
+    },
+    {
+      "id": "S03",
+      "description": "会议类抽取行动项、责任人和日期；CRM 按联系人/公司键合并去重；跨表按稳定主键建立映射；库存按交易流水算余额。"
+    },
+    {
+      "id": "S04",
+      "description": "生成变更预览，新增表或字段前核对现有结构；读取、分析和草案可先完成，发布群公告、发消息及审批/权限变更须授权。"
+    },
+    {
+      "id": "S05",
+      "description": "已授权且工具支持时提交明确的字段变更，逐条核查结果，防止重复创建与覆盖；不支持则提供可导入 CSV。"
+    },
+    {
+      "id": "S06",
+      "description": "V2差异化增强：统一记录身份和操作权限，按业务路由到117 CRM等专用模块；输出变化对照。"
+    },
+    {
+      "id": "S07",
+      "description": "呈现任务状态、阻塞和需要人工跟进项；长期简报需要由用户明确选择接收范围和时机。"
+    }
+  ],
+  "outputs": [
+    "飞书工作流结果、草案或 CSV",
+    "任务/数据字段映射",
+    "操作记录与变更回读",
+    "异常及人工交接清单",
+    "差异化执行记录：飞书统一办公入口；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "目标工作区和表格匹配，最小权限"
+    },
+    {
+      "id": "C02",
+      "description": "同一任务/联系人/交易不重复入表"
+    },
+    {
+      "id": "C03",
+      "description": "群发/审批/权限改变有明确授权"
+    },
+    {
+      "id": "C04",
+      "description": "更新后验证实际显示状态"
+    },
+    {
+      "id": "C05",
+      "description": "V2验收：重复提交去重，写入后核验且权限不扩大。"
+    }
+  ],
+  "domain": "enterprise-operations",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/lark-workflow-feishu-cli",
+    "commit": "0899052d93aa8e2052d7776f7dab5aa206f43f90",
+    "original_skill_paths": [
+      ".claude/skills/lark-base/SKILL.md",
+      ".claude/skills/lark-calendar/SKILL.md",
+      ".claude/skills/lark-contact/SKILL.md",
+      ".claude/skills/lark-doc/SKILL.md",
+      ".claude/skills/lark-drive/SKILL.md",
+      ".claude/skills/lark-event/SKILL.md",
+      ".claude/skills/lark-im/SKILL.md",
+      ".claude/skills/lark-mail/SKILL.md",
+      ".claude/skills/lark-minutes/SKILL.md",
+      ".claude/skills/lark-openapi-explorer/SKILL.md",
+      ".claude/skills/lark-shared/SKILL.md",
+      ".claude/skills/lark-sheets/SKILL.md",
+      ".claude/skills/lark-skill-maker/SKILL.md",
+      ".claude/skills/lark-task/SKILL.md",
+      ".claude/skills/lark-vc/SKILL.md",
+      ".claude/skills/lark-whiteboard/SKILL.md",
+      ".claude/skills/lark-wiki/SKILL.md",
+      ".claude/skills/lark-workflow-announce/SKILL.md",
+      ".claude/skills/lark-workflow-approval-reminder/SKILL.md",
+      ".claude/skills/lark-workflow-bitable-sync/SKILL.md",
+      ".claude/skills/lark-workflow-business-advisor/SKILL.md",
+      ".claude/skills/lark-workflow-chat-digest/SKILL.md",
+      ".claude/skills/lark-workflow-content-pipeline/SKILL.md",
+      ".claude/skills/lark-workflow-crm/SKILL.md",
+      ".claude/skills/lark-workflow-doc-perm/SKILL.md",
+      ".claude/skills/lark-workflow-erp-inventory/SKILL.md",
+      ".claude/skills/lark-workflow-form-builder/SKILL.md",
+      ".claude/skills/lark-workflow-health-diary/SKILL.md",
+      ".claude/skills/lark-workflow-knowledge-base/SKILL.md",
+      ".claude/skills/lark-workflow-meeting-finder/SKILL.md",
+      ".claude/skills/lark-workflow-meeting-notes/SKILL.md",
+      ".claude/skills/lark-workflow-meeting-summary/SKILL.md",
+      ".claude/skills/lark-workflow-meeting-todo/SKILL.md",
+      ".claude/skills/lark-workflow-morning-brief/SKILL.md",
+      ".claude/skills/lark-workflow-multi-agent-dev/SKILL.md",
+      ".claude/skills/lark-workflow-onboard/SKILL.md",
+      ".claude/skills/lark-workflow-personal-crm/SKILL.md",
+      ".claude/skills/lark-workflow-social-tracker/SKILL.md",
+      ".claude/skills/lark-workflow-standup-report/SKILL.md",
+      ".claude/skills/lark-workflow-stock-analyzer/SKILL.md",
+      ".claude/skills/lark-workflow-task-digest/SKILL.md",
+      ".claude/skills/planning-with-files/SKILL.md"
+    ],
+    "source_status": "success"
+  }
+}

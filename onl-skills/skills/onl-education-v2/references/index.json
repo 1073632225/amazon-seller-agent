@@ -1,0 +1,146 @@
+[
+  {
+    "number": 27,
+    "title": "乐高积木拼搭手册",
+    "id": "lego-ai-handbook",
+    "trigger": "为自有积木规划原创创意模型、机构拼搭或STEM学习方案",
+    "role": "专用",
+    "unique_position": "积木机构与实体搭建",
+    "mode": "native-workflow"
+  },
+  {
+    "number": 42,
+    "title": "乐高积木知识库",
+    "id": "legowiki",
+    "trigger": "用户想建立乐高零件、套装、拼搭指引或经验主题的个人 Wiki。",
+    "role": "专用",
+    "unique_position": "积木套装与零件知识库",
+    "mode": "local-code"
+  },
+  {
+    "number": 66,
+    "title": "数学证明动画生成器",
+    "id": "geometry-math-proof-remotion",
+    "trigger": "将数学证明或几何概念转成分步绘制的 SVG 数学教学动画。",
+    "role": "专用",
+    "unique_position": "数学证明可视化",
+    "mode": "local-code"
+  },
+  {
+    "number": 68,
+    "title": "互动教学技能套件",
+    "id": "edulab",
+    "trigger": "将化学、物理、几何题目或科普概念制作成可交互教学网页。",
+    "role": "主流程",
+    "unique_position": "互动课程任务与反馈",
+    "mode": "hybrid"
+  },
+  {
+    "number": 71,
+    "title": "几何绘图对话助手",
+    "id": "geogebra-webchat",
+    "trigger": "把自然语言、几何题图或公式转换成可拖拽、可导出的GeoGebra 2D/3D交互白板。",
+    "role": "专用",
+    "unique_position": "交互式几何绘图",
+    "mode": "hybrid"
+  },
+  {
+    "number": 72,
+    "title": "互动数学教科书",
+    "id": "textbooks",
+    "trigger": "按Mathigon式互动教科书结构创作或扩展中学STEM课程。",
+    "role": "专用",
+    "unique_position": "互动数学教科书",
+    "mode": "hybrid"
+  },
+  {
+    "number": 74,
+    "title": "课程网站制作技能",
+    "id": "course-site-skill",
+    "trigger": "把Markdown资料仓库转换为课程网站，包含阶段、测试、进度和全局搜索。",
+    "role": "专用",
+    "unique_position": "课程网站与学习进度",
+    "mode": "local-code"
+  },
+  {
+    "number": 75,
+    "title": "科学技术工程数学插图生成技能",
+    "id": "stem-illustration-skill",
+    "trigger": "生成可验证的STEM教学插图、科研示意图、技术图表和论文图组。",
+    "role": "专用",
+    "unique_position": "STEM静态插图",
+    "mode": "hybrid"
+  },
+  {
+    "number": 90,
+    "title": "数学概念短片生成器",
+    "id": "math-concept-film",
+    "trigger": "使用数学可视化动画与清晰中文旁白制作经过验算的概念短片。",
+    "role": "专用",
+    "unique_position": "可验证数学概念短片",
+    "mode": "local-code"
+  },
+  {
+    "number": 94,
+    "title": "生词捕获工具",
+    "id": "seekword",
+    "trigger": "从用户提供的文章、PDF、视频字幕或划词内容提取生词，生成按来源复习的记忆卡。",
+    "role": "专用",
+    "unique_position": "生词捕获与间隔复习",
+    "mode": "hybrid"
+  },
+  {
+    "number": 108,
+    "title": "智能体技术教学站",
+    "id": "liangdabiao-github-io",
+    "trigger": "学习或搭建Agent技术教学课程，按框架形成可操作课程与小项目",
+    "role": "主流程",
+    "unique_position": "Agent技术教学路线",
+    "mode": "hybrid"
+  },
+  {
+    "number": 122,
+    "title": "智能工程从零学教程",
+    "id": "ai-engineering-from-scratch",
+    "trigger": "从零制定AI工程学习路线，按数学推导、代码实现与项目产出逐阶段教学",
+    "role": "专用",
+    "unique_position": "AI工程从零到生产教程",
+    "mode": "local-code"
+  },
+  {
+    "number": 124,
+    "title": "新概念英语在线点读",
+    "id": "nce-flow",
+    "trigger": "为用户自有或明确许可的英语音频、双语文本构建可点句连读的离线学习网页",
+    "role": "专用",
+    "unique_position": "授权英语学习素材点读",
+    "mode": "local-code"
+  },
+  {
+    "number": 125,
+    "title": "科学技术工程数学概念动画",
+    "id": "stemviz",
+    "trigger": "将科学或数学概念制作成有讲解字幕和实际动画的教学视频",
+    "role": "专用",
+    "unique_position": "确定性概念动画",
+    "mode": "hybrid"
+  },
+  {
+    "number": 138,
+    "title": "科学技术工程数学科普视频",
+    "id": "stem-explainer-video",
+    "trigger": "制作结构严谨的理工科科普短片，讲解科学现象并确保图文和动画不误导",
+    "role": "专用",
+    "unique_position": "科学事实约束的科普影视",
+    "mode": "hybrid"
+  },
+  {
+    "number": 139,
+    "title": "三维实验课件",
+    "id": "3d-courseware",
+    "trigger": "开发可在浏览器旋转、操作、观察数据的 3D 理科互动实验课件",
+    "role": "专用",
+    "unique_position": "互动三维实验课件",
+    "mode": "local-code"
+  }
+]

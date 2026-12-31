@@ -1,0 +1,89 @@
+{
+  "number": 111,
+  "title": "语义搜索对话调研平台",
+  "trigger": "对企业、目标国家市场或竞品进行对话式证据研究",
+  "mode": "native-workflow",
+  "role": "适配",
+  "unique_position": "企业调研对话的证据缓存",
+  "upgrade": "用25的实体键和来源账本保存问答，展示已验证、冲突、未验证",
+  "acceptance": "同名主体不串，关键数字有可点击出处",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "企业/市场/产品名及研究问题"
+    },
+    {
+      "id": "I02",
+      "description": "行业、国家、时间范围"
+    },
+    {
+      "id": "I03",
+      "description": "可用公开来源或获准搜索工具"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "识别同名公司和地域歧义，先建立官方主体信息及研究问题树"
+    },
+    {
+      "id": "S02",
+      "description": "按公司官网/公告、监管统计、行业协会、专业报告及新闻分别检索关键词与同义词"
+    },
+    {
+      "id": "S03",
+      "description": "采集业务、产品、市场规模口径、竞争者、定价、渠道等可核验事实，登记链接、发布日期和证据质量"
+    },
+    {
+      "id": "S04",
+      "description": "对涉及外贸的研究补进口要求、物流、渠道与买方需求，并标注法规生效日"
+    },
+    {
+      "id": "S05",
+      "description": "将来源相互核对，明确不同口径和信息不足，允许用免费语义替代搜索；Exa付费接口不自动使用"
+    },
+    {
+      "id": "S06",
+      "description": "V2差异化增强：用25的实体键和来源账本保存问答，展示已验证、冲突、未验证。"
+    },
+    {
+      "id": "S07",
+      "description": "按研究问题输出摘要、竞争对比和可验证的行动建议"
+    }
+  ],
+  "outputs": [
+    "企业事实表或市场机会矩阵",
+    "结构化研究报告",
+    "引用清单与开放问题",
+    "差异化执行记录：企业调研对话的证据缓存；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "不使用错名主体或陈旧公司名称"
+    },
+    {
+      "id": "C02",
+      "description": "每个关键数字与引用对应"
+    },
+    {
+      "id": "C03",
+      "description": "市场规模区分估算、官方统计、预测"
+    },
+    {
+      "id": "C04",
+      "description": "V2验收：同名主体不串，关键数字有可点击出处。"
+    }
+  ],
+  "domain": "market-research",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/claudesdk-exa-chat",
+    "commit": "a86e4fa37f5e0783d9b615659c20bdf91bc03d8b",
+    "original_skill_paths": [
+      ".claude/skills/company-research/SKILL.md",
+      ".claude/skills/effective-harnesses/SKILL.md",
+      ".claude/skills/foreign-trade-research/SKILL.md"
+    ],
+    "source_status": "success"
+  }
+}

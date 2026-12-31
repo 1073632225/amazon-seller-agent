@@ -1,0 +1,81 @@
+{
+  "number": 104,
+  "title": "双智能体写作方案",
+  "trigger": "结合资料检索与内容创作，生成可审稿的公众号、小红书或博客图文",
+  "mode": "native-workflow",
+  "role": "专用",
+  "unique_position": "研究与写作分离",
+  "upgrade": "研究员交证据表，写作者独立起稿，复核不篡改来源；对照版本保留修订理由",
+  "acceptance": "核心主张能定位证据，未验证观点标假设",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "选题、目标读者、发布平台、期望字数与语气"
+    },
+    {
+      "id": "I02",
+      "description": "已有资料、品牌规范和素材权限"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "将选题拆成核心主张、待证实事实及读者问题，定义不使用的来源"
+    },
+    {
+      "id": "S02",
+      "description": "研究环节检索授权资料及公开可信来源，登记日期、URL、事实摘要和图片授权"
+    },
+    {
+      "id": "S03",
+      "description": "按平台安排标题、引子、主体层次、实例、结尾，先以事实素材搭建提纲"
+    },
+    {
+      "id": "S04",
+      "description": "独立起草表达，事实引文邻近标注，涉及产品时以用户提供或核实的规格为准"
+    },
+    {
+      "id": "S05",
+      "description": "为每节规划原创建图或授权素材，写替代文本和尺寸，调用收费服务前先确认"
+    },
+    {
+      "id": "S06",
+      "description": "V2差异化增强：研究员交证据表，写作者独立起稿，复核不篡改来源；对照版本保留修订理由。"
+    },
+    {
+      "id": "S07",
+      "description": "完成编辑复核、平台排版及可选的标题变体，将文章与素材作为审核草稿交付"
+    }
+  ],
+  "outputs": [
+    "带引用的文章草稿",
+    "配图清单、原图文件或设计提示词",
+    "事实核查表",
+    "差异化执行记录：研究与写作分离；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "逐句检查数据、引语和出处"
+    },
+    {
+      "id": "C02",
+      "description": "图片来源及商用权限明确"
+    },
+    {
+      "id": "C03",
+      "description": "未审核不自动发布"
+    },
+    {
+      "id": "C04",
+      "description": "V2验收：核心主张能定位证据，未验证观点标假设。"
+    }
+  ],
+  "domain": "writing-marketing",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/deep_search_write",
+    "commit": "ecd82ac9a80bab7f08024b1b7bcbea29771022a3",
+    "original_skill_paths": [],
+    "source_status": "success"
+  }
+}

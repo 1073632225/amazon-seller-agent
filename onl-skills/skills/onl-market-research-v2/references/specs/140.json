@@ -1,0 +1,96 @@
+{
+  "number": 140,
+  "title": "招聘线索客户开发",
+  "trigger": "根据招聘需求和公开地图门店反推 B2B 潜在客户，制作有据可查的线索清单",
+  "mode": "native-workflow",
+  "role": "专用",
+  "unique_position": "B2B客户线索研究",
+  "upgrade": "主体键对照招聘、官网和门店，按业务扩张时效评分；仅公开企业联系资料",
+  "acceptance": "每条线索有双源或降级，不自动私信",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "你的产品或服务"
+    },
+    {
+      "id": "I02",
+      "description": "客户类型、城市/省份"
+    },
+    {
+      "id": "I03",
+      "description": "目标条数和筛选要求"
+    },
+    {
+      "id": "I04",
+      "description": "允许使用的公开数据源"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "分别设计招聘查询词（新市场、组建团队、销售体系、工程安装等）与地图查询词（经销、代理、施工、门店等）"
+    },
+    {
+      "id": "S02",
+      "description": "检索公开企业招聘及商业门店，记录企业名、证据链接、发布时间、公开电话及地址，勿抓个人联系方式"
+    },
+    {
+      "id": "S03",
+      "description": "剔除虚假招聘、外包中介、无关经营范围、异地及重复主体；识别企业官网或公开登记信息"
+    },
+    {
+      "id": "S04",
+      "description": "招聘线根据需求强度、岗位时效、城市匹配、企业规模和资金信号评级；地图线看品类覆盖、资质、服务、多品牌空间、公开联系方式与规模"
+    },
+    {
+      "id": "S05",
+      "description": "合并同一主体的两类证据，输出 A/B/C/D 级名单，D级列明淘汰原因，不为凑数降低标准"
+    },
+    {
+      "id": "S06",
+      "description": "V2差异化增强：主体键对照招聘、官网和门店，按业务扩张时效评分；仅公开企业联系资料。"
+    },
+    {
+      "id": "S07",
+      "description": "生成首次联系提纲供用户审核，不拨电话、不发营销消息"
+    }
+  ],
+  "outputs": [
+    "潜客 CSV/Excel",
+    "分级、证据及淘汰清单",
+    "公司联系信息与核验状态",
+    "人工联系话术",
+    "差异化执行记录：B2B客户线索研究；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "公开企业资料有出处和核验日期"
+    },
+    {
+      "id": "C02",
+      "description": "排名体现真实采购相关性而非仅有职位"
+    },
+    {
+      "id": "C03",
+      "description": "联系方式仅公开的企业业务途径，未授权不联系"
+    },
+    {
+      "id": "C04",
+      "description": "重复企业合并或注明分店关系"
+    },
+    {
+      "id": "C05",
+      "description": "V2验收：每条线索有双源或降级，不自动私信。"
+    }
+  ],
+  "domain": "market-research",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/hiring-signal-leadgen",
+    "commit": "6bdcd13287837937f88a71a8bd94090929de1cf1",
+    "original_skill_paths": [
+      "SKILL.md"
+    ],
+    "source_status": "success"
+  }
+}

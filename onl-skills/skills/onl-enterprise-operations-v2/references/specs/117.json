@@ -1,0 +1,87 @@
+{
+  "number": 117,
+  "title": "飞书多维表格客户管理",
+  "trigger": "把飞书多维表格用于客户、商机、跟进、合同、销售组织与统计管理",
+  "mode": "hybrid",
+  "role": "专用",
+  "unique_position": "飞书多维表格CRM运营",
+  "upgrade": "定义商机、合同、跟进和成员关联键，按队列回验写入；提供阶段转化与逾期基线",
+  "acceptance": "表字段/关联ID可核验，不创造重复记录",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "已授权飞书Base链接"
+    },
+    {
+      "id": "I02",
+      "description": "查询目标、字段筛选或明确要变更的值"
+    },
+    {
+      "id": "I03",
+      "description": "权限和时间范围"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "读取Base和表结构，不写入猜测的token；映射客户、商机、跟进记录、合同、销售成员及操作说明表，允许实际名称不同"
+    },
+    {
+      "id": "S02",
+      "description": "解析请求为只读查询、聚合或修改，映射可写/计算字段及选项与日期格式；未经授权不写"
+    },
+    {
+      "id": "S03",
+      "description": "查询客户/商机的稳定记录ID并按页读取，重复名称要求用城市或负责人区分"
+    },
+    {
+      "id": "S04",
+      "description": "新增或更改业务记录时展示影响字段与关联ID，按用户明确授权执行，避免重复创建并读取回验"
+    },
+    {
+      "id": "S05",
+      "description": "按阶段、人员、区域、行业生成漏斗、金额及丢单原因统计，保留币种、未填数据和权限限制"
+    },
+    {
+      "id": "S06",
+      "description": "V2差异化增强：定义商机、合同、跟进和成员关联键，按队列回验写入；提供阶段转化与逾期基线。"
+    },
+    {
+      "id": "S07",
+      "description": "若无连接权限输出导入表格及审批草案，绝不声称已修改"
+    }
+  ],
+  "outputs": [
+    "CRM查询结果或变更预览/回执",
+    "销售漏斗和业绩表",
+    "字段映射及数据问题",
+    "差异化执行记录：飞书多维表格CRM运营；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "关联记录确实存在，公式/lookup字段不手写"
+    },
+    {
+      "id": "C02",
+      "description": "写入后读取指定记录验证，重复运行不重复建单"
+    },
+    {
+      "id": "C03",
+      "description": "禁止使用未经授权的token或改变共享范围"
+    },
+    {
+      "id": "C04",
+      "description": "V2验收：表字段/关联ID可核验，不创造重复记录。"
+    }
+  ],
+  "domain": "enterprise-operations",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/lark-crm-feishu-cli",
+    "commit": "9e42fab6a8db2c6dc175ef78b00a9991fd2e1572",
+    "original_skill_paths": [
+      "SKILL.md"
+    ],
+    "source_status": "success"
+  }
+}

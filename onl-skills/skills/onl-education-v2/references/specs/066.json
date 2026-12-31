@@ -1,0 +1,92 @@
+{
+  "number": 66,
+  "title": "数学证明动画生成器",
+  "trigger": "将数学证明或几何概念转成分步绘制的 SVG 数学教学动画。",
+  "mode": "local-code",
+  "role": "专用",
+  "unique_position": "数学证明可视化",
+  "upgrade": "标明假设、推导依据、每帧几何关系和最终结论，先验算符号再动",
+  "acceptance": "每个过渡保持等式或几何约束",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "数学命题、对象、受众和已知程度"
+    },
+    {
+      "id": "I02",
+      "description": "用户要的证明思路/参考资料"
+    },
+    {
+      "id": "I03",
+      "description": "语言、配音时长与画幅"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "先独立验证命题、适用条件及证明逻辑，明确符号、每步推理和需要解释的先决知识。"
+    },
+    {
+      "id": "S02",
+      "description": "把证明拆为章节，从已知、辅助构造、关系推导、关键过渡，到结论；每一关键推导与对应图形或公式绑定。"
+    },
+    {
+      "id": "S03",
+      "description": "用 SVG/代码定义坐标、角、线、多边形、面积及变量关系，采用线条逐段绘制和颜色高亮，不伪造几何等式。"
+    },
+    {
+      "id": "S04",
+      "description": "设计深色/高对比画面和公式面板，仅强调当前步骤，淡化其他图层；使用标准数学排版或可渲染公式。"
+    },
+    {
+      "id": "S05",
+      "description": "根据实际音频测得的帧数写入场景和字幕时间轴，测试关键帧、图形透明叠层和边缘裁切。"
+    },
+    {
+      "id": "S06",
+      "description": "V2差异化增强：标明假设、推导依据、每帧几何关系和最终结论，先验算符号再动。"
+    },
+    {
+      "id": "S07",
+      "description": "输出低清样片复核数学和叙述，修正后渲染完整成片；历史背景和署名仅在有证据时加。"
+    }
+  ],
+  "outputs": [
+    "严谨证明及逐步脚本",
+    "可编辑 SVG 图形及公式",
+    "Remotion 工程和低清预览",
+    "可用环境中的完整视频",
+    "差异化执行记录：数学证明可视化；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "逻辑步骤与几何条件正确无跳步"
+    },
+    {
+      "id": "C02",
+      "description": "坐标与比例不误导"
+    },
+    {
+      "id": "C03",
+      "description": "符号前后一致、字幕无乱码"
+    },
+    {
+      "id": "C04",
+      "description": "帧时长按真实配音计算"
+    },
+    {
+      "id": "C05",
+      "description": "V2验收：每个过渡保持等式或几何约束。"
+    }
+  ],
+  "domain": "education",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/geometry-math-proof-remotion",
+    "commit": "141e23bc7d289217968d50b383458708d61ec568",
+    "original_skill_paths": [
+      "SKILL.md"
+    ],
+    "source_status": "success"
+  }
+}

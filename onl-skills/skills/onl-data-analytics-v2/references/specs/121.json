@@ -1,0 +1,95 @@
+{
+  "number": 121,
+  "title": "数据分析实战教程",
+  "trigger": "评估增长裂变策略、用户分层、因果增量与XGBoost uplift模型",
+  "mode": "local-code",
+  "role": "专用",
+  "unique_position": "增量因果与增长实战",
+  "upgrade": "检查随机分配和时间切分，比较基线、随机、全投放与增量策略成本；做离线留出评估",
+  "acceptance": "Qini/AUUC可复算，非随机数据不宣称因果",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "用户级匿名行为表、随机实验分组或观察数据"
+    },
+    {
+      "id": "I02",
+      "description": "转化窗口、获客成本、收入与策略定义"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "清洗用户主键、曝光/分组、转化、成本与时间，排除窗口外和重复；检查实验分配是否真正随机"
+    },
+    {
+      "id": "S02",
+      "description": "按无策略、单策略、组合策略（如有）计算转化率、差异、区间及成本收益，标明人群基数"
+    },
+    {
+      "id": "S03",
+      "description": "按设备、城市、RFM及历史行为分层，控制多重比较并检查策略交互，避免观察性相关当因果"
+    },
+    {
+      "id": "S04",
+      "description": "样本支持时用双模型或XGBoost构建uplift，特征只使用曝光前信息；隔离训练、验证与测试"
+    },
+    {
+      "id": "S05",
+      "description": "用测试组的Qini/AUUC、分箱增量和利润曲线评估，再与随机、全投放、基础策略比较"
+    },
+    {
+      "id": "S06",
+      "description": "V2差异化增强：检查随机分配和时间切分，比较基线、随机、全投放与增量策略成本；做离线留出评估。"
+    },
+    {
+      "id": "S07",
+      "description": "将阈值、实验设计、分层建议及限制汇总，数据不足时只输出描述性结果"
+    }
+  ],
+  "outputs": [
+    "清洗及分组CSV",
+    "策略AB统计与图",
+    "可复现建模代码、Qini/AUUC图",
+    "增量收益建议",
+    "差异化执行记录：增量因果与增长实战；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "检查泄漏、分组失衡与反事实不可观测性"
+    },
+    {
+      "id": "C02",
+      "description": "无随机或可信识别假设不声称因果"
+    },
+    {
+      "id": "C03",
+      "description": "复验成本、分母、留出集及置信区间"
+    },
+    {
+      "id": "C04",
+      "description": "V2验收：Qini/AUUC可复算，非随机数据不宣称因果。"
+    }
+  ],
+  "domain": "data-analytics",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/datalogic",
+    "commit": "022b896d57f2034f4345cee1715bf4e2104ef86f",
+    "original_skill_paths": [
+      "skills.claude/skills/ab-testing-analyzer/SKILL.md",
+      "skills.claude/skills/attribution-analysis-modeling/SKILL.md",
+      "skills.claude/skills/content-analysis/SKILL.md",
+      "skills.claude/skills/data-exploration-visualization/SKILL.md",
+      "skills.claude/skills/funnel-analysis/SKILL.md",
+      "skills.claude/skills/growth-model-analyzer/SKILL.md",
+      "skills.claude/skills/ltv-predictor/SKILL.md",
+      "skills.claude/skills/recommender-system/SKILL.md",
+      "skills.claude/skills/regression-analysis-modeling/SKILL.md",
+      "skills.claude/skills/retention-analysis/SKILL.md",
+      "skills.claude/skills/rfm-customer-segmentation/SKILL.md",
+      "skills.claude/skills/user-profiling-analysis/SKILL.md"
+    ],
+    "source_status": "success"
+  }
+}

@@ -1,0 +1,101 @@
+[
+  {
+    "number": 16,
+    "title": "深度研究智能体",
+    "id": "claude-code-deep-research",
+    "trigger": "对复杂问题执行图结构、可交叉验证、有来源的多阶段深度研究",
+    "role": "主流程",
+    "unique_position": "多阶段问题图与反证研究",
+    "mode": "native-workflow"
+  },
+  {
+    "number": 17,
+    "title": "轻量深度研究智能体",
+    "id": "simple-claude-deep-research-agent",
+    "trigger": "以较短时间从公开来源给出带引用的直接、广度或深度研究",
+    "role": "专用",
+    "unique_position": "有限预算快答",
+    "mode": "native-workflow"
+  },
+  {
+    "number": 36,
+    "title": "多模态检索增强生成系统",
+    "id": "multimodal-rag",
+    "trigger": "用户有图表、扫描件或复杂版式 PDF，要求基于页面内容问答、搭建图像级 RAG 时使用。",
+    "role": "专用",
+    "unique_position": "扫描PDF页面级RAG",
+    "mode": "hybrid"
+  },
+  {
+    "number": 40,
+    "title": "大模型知识库",
+    "id": "llm-wiki",
+    "trigger": "需要把网页、PDF、手稿、聊天笔记等长期编成可维护的个人 Markdown Wiki。",
+    "role": "主流程",
+    "unique_position": "个人Markdown知识库",
+    "mode": "local-code"
+  },
+  {
+    "number": 41,
+    "title": "智能体检索知识库",
+    "id": "llm-wiki-agentic-rag",
+    "trigger": "需要让知识库服务支持多轮问答、证据检索、工具式导航和 API，而非逐页上传。",
+    "role": "专用",
+    "unique_position": "知识库服务与会话隔离",
+    "mode": "local-code"
+  },
+  {
+    "number": 87,
+    "title": "深度求索视频视觉问答",
+    "id": "deepseek-v4-flash-vision-video-rag",
+    "trigger": "为用户有权提供的视频建立时间轴视觉索引，回答含证据时间戳的问题并切出相关片段。",
+    "role": "专用",
+    "unique_position": "视频时间轴视觉问答",
+    "mode": "hybrid"
+  },
+  {
+    "number": 91,
+    "title": "智谱视觉检索技能集",
+    "id": "glm-5.3-flash-vision-rag",
+    "trigger": "为PDF、视频进行可追溯视觉检索或电商视频拆解，支持精读和分镜提示词。",
+    "role": "适配",
+    "unique_position": "智谱视觉模型检索适配",
+    "mode": "hybrid"
+  },
+  {
+    "number": 92,
+    "title": "深度求索视觉检索问答系统",
+    "id": "deepseek-v4-flash-vision-rag",
+    "trigger": "以页码索引方式检索和精读授权PDF（含图表及扫描件），输出可逐页核对的答案。",
+    "role": "适配",
+    "unique_position": "深度求索视觉问答适配",
+    "mode": "hybrid"
+  },
+  {
+    "number": 120,
+    "title": "深度研究报告生成器",
+    "id": "deep-research-agent",
+    "trigger": "对复杂主题做分支研究、证据核对，生成引用完整的研究报告文件夹",
+    "role": "主流程",
+    "unique_position": "交付完整研究报告",
+    "mode": "native-workflow"
+  },
+  {
+    "number": 157,
+    "title": "多智能体网页研究平台",
+    "id": "claudesdk-research-chat",
+    "trigger": "将模糊调研问题细化，分视角研究、交叉验证并形成有来源的深度报告",
+    "role": "适配",
+    "unique_position": "多视角研究对话平台",
+    "mode": "native-workflow"
+  },
+  {
+    "number": 161,
+    "title": "多智能体深度研究流水线",
+    "id": "claudesdk-deep-research-chat",
+    "trigger": "为复杂问题制定多路独立研究策略、汇总证据与引用的详细研究报告",
+    "role": "主流程",
+    "unique_position": "按证据路径分工的深度研究流水线",
+    "mode": "native-workflow"
+  }
+]

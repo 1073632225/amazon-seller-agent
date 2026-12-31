@@ -1,0 +1,92 @@
+{
+  "number": 24,
+  "title": "市场洞察技能",
+  "trigger": "将市场事实和用户洞察转成优先级明确的商业机会及小规模验证",
+  "mode": "native-workflow",
+  "role": "主流程",
+  "unique_position": "市场洞察到商业机会",
+  "upgrade": "输出客户任务地图、差异化利益点、愿付价格证据和最低成本MVP对照",
+  "acceptance": "P0机会有证伪条件和成本/收益敏感性",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "目标市场/创业问题"
+    },
+    {
+      "id": "I02",
+      "description": "用户访谈、评论、行业资料或公开数据"
+    },
+    {
+      "id": "I03",
+      "description": "预算、团队能力、业务边界"
+    },
+    {
+      "id": "I04",
+      "description": "期望输出格式"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "阶段1事实：明确人群、真实任务、现用方案；核验市场规模、增长、竞争及监管数据的地域和时间"
+    },
+    {
+      "id": "S02",
+      "description": "阶段2洞察：把用户描述分为严重痛点、期望改善、正向价值；区分具体行为、表达偏好和推断，识别未解决任务"
+    },
+    {
+      "id": "S03",
+      "description": "阶段3机会：将需求转为产品/服务假设，比较可替代方案、差异化、付费信号、获客成本和交付风险"
+    },
+    {
+      "id": "S04",
+      "description": "按预期影响、证据强度、投入和风险对P0/P1/P2排序，列出ROI假设与可证伪条件"
+    },
+    {
+      "id": "S05",
+      "description": "可选阶段4落地：为最优候选制定最小可用版本、访谈/试销方案、预算限制、里程碑及停止阈值"
+    },
+    {
+      "id": "S06",
+      "description": "V2差异化增强：输出客户任务地图、差异化利益点、愿付价格证据和最低成本MVP对照。"
+    },
+    {
+      "id": "S07",
+      "description": "按需要输出执行摘要、完整版报告或演示稿，每个机会说明为什么优先和还缺什么"
+    }
+  ],
+  "outputs": [
+    "事实与用户需求证据表",
+    "机会优先级清单",
+    "ROI假设与MVP实验",
+    "商业洞察报告",
+    "差异化执行记录：市场洞察到商业机会；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "观察与推断明确区分"
+    },
+    {
+      "id": "C02",
+      "description": "ROI只有在成本收益假设明确时测算"
+    },
+    {
+      "id": "C03",
+      "description": "结论能够追溯到用户/市场证据"
+    },
+    {
+      "id": "C04",
+      "description": "V2验收：P0机会有证伪条件和成本/收益敏感性。"
+    }
+  ],
+  "domain": "market-research",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/market-insight-claude-skill",
+    "commit": "c996d2c94b0b1f42f4aa1ad33d56be9f88814d8f",
+    "original_skill_paths": [
+      ".claude/skills/insight/SKILL.md"
+    ],
+    "source_status": "success"
+  }
+}

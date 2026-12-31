@@ -1,0 +1,12 @@
+{
+  "records": [
+    {
+      "id": "a",
+      "status": "open"
+    },
+    {
+      "id": "a",
+      "status": "closed"
+    }
+  ]
+}

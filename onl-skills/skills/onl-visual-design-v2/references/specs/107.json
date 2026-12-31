@@ -1,0 +1,83 @@
+{
+  "number": 107,
+  "title": "产品动图生成器",
+  "trigger": "把产品照片或原创角色制作成短循环动图、旋转展示或动作素材",
+  "mode": "hybrid",
+  "role": "专用",
+  "unique_position": "商品微动效GIF交付",
+  "upgrade": "固定真实商品不变量，选择一个使用动作演示，比较帧率、文件体积和清晰度",
+  "acceptance": "导出实际可播放且循环无突跳",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "商品照片或原创角色设计"
+    },
+    {
+      "id": "I02",
+      "description": "动作类型、目标尺寸、帧率/时长、透明背景需求"
+    },
+    {
+      "id": "I03",
+      "description": "可用编辑或图像工具"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "先确定展示目的（旋转、开合、移动、表情等），定义起始和结束一致的循环状态"
+    },
+    {
+      "id": "S02",
+      "description": "若为普通平移、缩放或图层运动，用来源图与局部遮罩做本地确定性动画；需要新视角时先输出关键帧方案或用授权图片工具生成"
+    },
+    {
+      "id": "S03",
+      "description": "对多格帧按网格切图、排序和对齐，锁定产品轮廓、LOGO、颜色及背景，去除边界杂点"
+    },
+    {
+      "id": "S04",
+      "description": "预览所有帧，调整位置及节奏，确保末帧接首帧连续，不虚构产品结构"
+    },
+    {
+      "id": "S05",
+      "description": "V2差异化增强：固定真实商品不变量，选择一个使用动作演示，比较帧率、文件体积和清晰度。"
+    },
+    {
+      "id": "S06",
+      "description": "合成GIF，控制帧率、色板、透明度与文件大小，并可同时导出MP4"
+    }
+  ],
+  "outputs": [
+    "帧序列与动作参数",
+    "循环GIF",
+    "可选MP4预览",
+    "差异化执行记录：商品微动效GIF交付；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "逐帧对照产品真实参考图，不换包装或商标"
+    },
+    {
+      "id": "C02",
+      "description": "末首帧无明显跳变"
+    },
+    {
+      "id": "C03",
+      "description": "真实播放测试帧率、尺寸、透明度与文件体积"
+    },
+    {
+      "id": "C04",
+      "description": "V2验收：导出实际可播放且循环无突跳。"
+    }
+  ],
+  "domain": "visual-design",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/product-motion-gif",
+    "commit": "93675bbc20e748c6ea415bb2fe15dc95fcba33e9",
+    "original_skill_paths": [
+      "SKILL.md"
+    ],
+    "source_status": "success"
+  }
+}

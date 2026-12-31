@@ -1,0 +1,91 @@
+{
+  "number": 26,
+  "title": "个人客户关系管理技能",
+  "trigger": "通过对话新增或更新经授权的客户联系人、跟进事项、标签或提醒",
+  "mode": "hybrid",
+  "role": "专用",
+  "unique_position": "个人CRM关系与跟进管理",
+  "upgrade": "先确认唯一ID及目标字段旧值，预览差异，再按授权保存和回读",
+  "acceptance": "重复运行不重复建记录、未知姓名不写入",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "本人授权CRM实例或现有客户表"
+    },
+    {
+      "id": "I02",
+      "description": "目标联系人姓名/ID和请求变更"
+    },
+    {
+      "id": "I03",
+      "description": "地区、时间、标签及联系信息（按需）"
+    },
+    {
+      "id": "I04",
+      "description": "权限与数据保留政策"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "判定读联系人、更新资料、记录笔记、设置提醒或添加待办；根据ID/原记录核实对象，重名先澄清"
+    },
+    {
+      "id": "S02",
+      "description": "访问仅本次所需字段，标准化日期与时区，检查重复联系人及重复提醒"
+    },
+    {
+      "id": "S03",
+      "description": "对新增/修改生成最小变更摘要；涉及外部消息、共享或不明确删除需授权，不从其他资料补猜隐私"
+    },
+    {
+      "id": "S04",
+      "description": "用户已授权的明确更改可通过现有CRM API执行；若无已授权接口则生成本地可导入CSV或待办清单，不宣称已写入"
+    },
+    {
+      "id": "S05",
+      "description": "核对实际保存结果、对象ID和提醒触发时间；记录未完成与可撤销信息"
+    },
+    {
+      "id": "S06",
+      "description": "V2差异化增强：先确认唯一ID及目标字段旧值，预览差异，再按授权保存和回读。"
+    },
+    {
+      "id": "S07",
+      "description": "输出简洁结果，敏感电话号码/生日按私聊权限展示，日志不含Token"
+    }
+  ],
+  "outputs": [
+    "联系人/跟进摘要",
+    "已核实的记录ID或待导入文件",
+    "提醒时间与状态",
+    "差异化执行记录：个人CRM关系与跟进管理；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "联系人和变更对象准确"
+    },
+    {
+      "id": "C02",
+      "description": "提醒的日期、时区及重复状态核对"
+    },
+    {
+      "id": "C03",
+      "description": "没有接口时不得声称CRM写入成功"
+    },
+    {
+      "id": "C04",
+      "description": "V2验收：重复运行不重复建记录、未知姓名不写入。"
+    }
+  ],
+  "domain": "enterprise-operations",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/monica-crm-claude-skill",
+    "commit": "5204a52e55d9876e957e92c9a4eb520f611753d3",
+    "original_skill_paths": [
+      ".claude/skills/crm/skill.md"
+    ],
+    "source_status": "success"
+  }
+}

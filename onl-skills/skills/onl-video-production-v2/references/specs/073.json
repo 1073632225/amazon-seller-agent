@@ -1,0 +1,84 @@
+{
+  "number": 73,
+  "title": "视频技能工具包",
+  "trigger": "从脚本或资料生成Remotion短视频流水线，支持口播、文章、数学证明、剪纸、手绘和字幕提取。",
+  "mode": "local-code",
+  "role": "主流程",
+  "unique_position": "通用视频工具链路由与拼接",
+  "upgrade": "按输入媒体/目标时长选择仅需修剪、字幕、语音、合成或本地渲染模块，保留源文件",
+  "acceptance": "各阶段时长、音轨、输出容器实际校验",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "原始资料和声音/图片、用途、比例、目标时长、字幕语言"
+    },
+    {
+      "id": "I02",
+      "description": "选择口播、文章卡片、数学推理、分层剪纸、故事或仅字幕模式"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "选择六条路线：口播保持说话人所在安全框；长文章切成信息卡；数学将每个推导对应到视觉变化；剪纸用分层景深；手绘逐笔叙事；字幕仅转录和标时间。"
+    },
+    {
+      "id": "S02",
+      "description": "分段撰写或确认脚本，先确定旁白实际音轨与句级时间戳，再由时长计算帧数、转场、画面动作和字幕时间。不得为节奏硬删关键语句或复制原视频音乐。"
+    },
+    {
+      "id": "S03",
+      "description": "建立Remotion项目的Composition、素材目录和可编辑的timeline JSON；根据模式为组件分配startFrame/durationInFrames。文章图片按比例contain，不拉伸裁剪；数学中同步推导与图形。"
+    },
+    {
+      "id": "S04",
+      "description": "按音频生成SRT/VTT/JSON；非授权旁白不上传给收费转录服务；新增配乐默认用Sound插件创作或使用合法用户素材，避免原作品旋律。"
+    },
+    {
+      "id": "S05",
+      "description": "V2差异化增强：按输入媒体/目标时长选择仅需修剪、字幕、语音、合成或本地渲染模块，保留源文件。"
+    },
+    {
+      "id": "S06",
+      "description": "先本地预览关键帧和转场，发现错误只调整明确时间片段，然后渲染MP4并检查音画同步、字幕遮挡、可见性。"
+    }
+  ],
+  "outputs": [
+    "可编辑Remotion工程、素材和时间轴",
+    "成片MP4与字幕SRT/VTT/JSON；仅字幕模式不额外渲染",
+    "关键帧和渲染验收记录",
+    "差异化执行记录：通用视频工具链路由与拼接；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "音频长度、总视频帧数与字幕最后结束时间一致"
+    },
+    {
+      "id": "C02",
+      "description": "字幕安全边距、UTF-8中文、公式渲染和图片比例正常"
+    },
+    {
+      "id": "C03",
+      "description": "转场与动作连续，不以静帧冒充动态；原创声画权利标注"
+    },
+    {
+      "id": "C04",
+      "description": "V2验收：各阶段时长、音轨、输出容器实际校验。"
+    }
+  ],
+  "domain": "video-production",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/video-skills-toolkit",
+    "commit": "06e2c71ec9bf372389312274f1d2f4cc4f224747",
+    "original_skill_paths": [
+      "skills/audio-to-subtitles/SKILL.md",
+      "skills/geometry-math-proof-remotion/SKILL.md",
+      "skills/paper-cutout-remotion/SKILL.md",
+      "skills/sketch-story-remotion/SKILL.md",
+      "skills/talking-head-remotion/SKILL.md",
+      "skills/wechat-article-remotion/SKILL.md"
+    ],
+    "source_status": "success"
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "number": 30,
+  "title": "故事转视频分镜工作流",
+  "trigger": "将小说或原创故事改编为多集连续视频脚本、资产表和 Seedance 多段提示词",
+  "mode": "native-workflow",
+  "role": "主流程",
+  "unique_position": "故事连续多集分镜制片",
+  "upgrade": "建立角色、场景、道具状态账本和集间悬念；逐段合计时长",
+  "acceptance": "资产ID和剧情伏笔可追溯，片段时长正确",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "故事文本与版权许可"
+    },
+    {
+      "id": "I02",
+      "description": "集数、目标时长、尺寸"
+    },
+    {
+      "id": "I03",
+      "description": "视觉风格及角色参考"
+    },
+    {
+      "id": "I04",
+      "description": "目标模型当前限制、声音及字幕策略"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "梳理主题、人物动机、起承转合与情节节点，分集设置悬念或收束，保留原创情节需求"
+    },
+    {
+      "id": "S02",
+      "description": "创建角色C编号、场景S编号、道具P编号；每个资产记录身份、形状、材质、光线、不同角度和持续状态"
+    },
+    {
+      "id": "S03",
+      "description": "将每集拆为模型可支持的镜头时段；为每段写时间码、画面事实、动作顺序、镜头位置与连续性，台词按实际语速留足时间"
+    },
+    {
+      "id": "S04",
+      "description": "对每段列出需要的资产引用、首尾帧状态和切换方式；续接片段上一尾帧作下一首帧，处理人物轴线和道具方向"
+    },
+    {
+      "id": "S05",
+      "description": "给出资产图提示词与各段正/负约束，使用原创建议配乐或授权音频，避免未经许可的原作复制"
+    },
+    {
+      "id": "S06",
+      "description": "V2差异化增强：建立角色、场景、道具状态账本和集间悬念；逐段合计时长。"
+    },
+    {
+      "id": "S07",
+      "description": "检查剧情书、资产编号、镜头时间、对白及引用；生成制作计划，真实付费模型先确认额度再调用"
+    }
+  ],
+  "outputs": [
+    "分集剧本",
+    "C/S/P资产登记表和生成提示词",
+    "逐集逐段时间轴脚本",
+    "生成和剪辑计划",
+    "差异化执行记录：故事连续多集分镜制片；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "人物/场景/道具编号前后相符"
+    },
+    {
+      "id": "C02",
+      "description": "段时长合计与目标一致、动作可在指定时段执行"
+    },
+    {
+      "id": "C03",
+      "description": "实际模型限制根据官方文档核实，不承诺未生成效果"
+    },
+    {
+      "id": "C04",
+      "description": "V2验收：资产ID和剧情伏笔可追溯，片段时长正确。"
+    }
+  ],
+  "domain": "video-production",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/Seedance2-Storyboard-Generator",
+    "commit": "72bf8e6532850891c4d89fa27ed992efc21ad740",
+    "original_skill_paths": [
+      ".claude/skills/seedance-storyboard-generator/SKILL.md"
+    ],
+    "source_status": "success"
+  }
+}

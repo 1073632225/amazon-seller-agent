@@ -1,0 +1,89 @@
+{
+  "number": 18,
+  "title": "红迪商业创意验证器",
+  "trigger": "用 Reddit 社区讨论验证出海产品点子或开发需求",
+  "mode": "hybrid",
+  "role": "专用",
+  "unique_position": "Reddit创业需求反证",
+  "upgrade": "分不同subreddit和真实需求帖/展示帖；找仍不买的反例与替代工具",
+  "acceptance": "独立作者去重，给社区覆盖与样本偏差",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "产品点子及目标细分市场"
+    },
+    {
+      "id": "I02",
+      "description": "英文关键词、目标subreddit、时间范围"
+    },
+    {
+      "id": "I03",
+      "description": "排序方式及样本上限"
+    },
+    {
+      "id": "I04",
+      "description": "已授权公开数据或导出"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "设计问题/替代/购买意图搜索词，确定 subreddit 及按最新、Top或相关性采样的配额"
+    },
+    {
+      "id": "S02",
+      "description": "记录帖子/评论ID、时间、社区、score及可见互动，去除重复跨帖、广告和机器人；不绕过认证与访问限制"
+    },
+    {
+      "id": "S03",
+      "description": "对帖子与评论分别编码痛点、现用解决方案、价格反馈、愤怒或赞赏；同一独立评论可多标签"
+    },
+    {
+      "id": "S04",
+      "description": "按社区和月份对比独立讨论次数、中位score、回复量和具体付费意图；不要把score当真实赞比率"
+    },
+    {
+      "id": "S05",
+      "description": "保留最有证据的三条讨论链接和反例，量化需求/替代难度/付费/市场风险置信度"
+    },
+    {
+      "id": "S06",
+      "description": "V2差异化增强：分不同subreddit和真实需求帖/展示帖；找仍不买的反例与替代工具。"
+    },
+    {
+      "id": "S07",
+      "description": "将采集、标签和报告分阶段落地可续跑记录，输出结论及下一步验证试验，禁止自动推广和联系参与者"
+    }
+  ],
+  "outputs": [
+    "原始证据索引、评论标签",
+    "互动及时间分布",
+    "商业验证报告和试验计划",
+    "差异化执行记录：Reddit创业需求反证；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "去重后独立发帖与评论数可复算"
+    },
+    {
+      "id": "C02",
+      "description": "不将匿名内容身份化、点赞推算销量"
+    },
+    {
+      "id": "C03",
+      "description": "说明公开数据缺失及倾向性"
+    },
+    {
+      "id": "C04",
+      "description": "V2验收：独立作者去重，给社区覆盖与样本偏差。"
+    }
+  ],
+  "domain": "market-research",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/Reddit_Business_Idea_Validator",
+    "commit": "73dd98c523c5e682ab7a49e31a30bd2af3bc9ec0",
+    "original_skill_paths": [],
+    "source_status": "success"
+  }
+}

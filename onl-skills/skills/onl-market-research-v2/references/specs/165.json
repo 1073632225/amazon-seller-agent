@@ -1,0 +1,93 @@
+{
+  "number": 165,
+  "title": "海外社交媒体调研",
+  "trigger": "从 TikTok、Instagram、YouTube、Reddit、X 验证美国或海外市场需求与出海产品机会",
+  "mode": "hybrid",
+  "role": "主流程",
+  "unique_position": "美国/海外市场原始需求验证",
+  "upgrade": "用近7/30天独立创作者与同品ID；对Amazon区分相似品/同款，独立购买信号再做利润与IP验证",
+  "acceptance": "热度/销量严格分栏，未达硬指标仅观察",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "产品或商业点子、市场及语言"
+    },
+    {
+      "id": "I02",
+      "description": "监测窗口、平台和样本规模"
+    },
+    {
+      "id": "I03",
+      "description": "已有公开链接/ASIN（可选）"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "设计使用场景、痛点、品名、替代方案和求推荐等检索词，优先近期7/30天并区分发布时间与产品上市"
+    },
+    {
+      "id": "S02",
+      "description": "从免费可见或用户授权渠道取五个平台公开帖、互动值、日期、原始链接与作者；用户没有要求评论时对TikTok按最新偏好跳过评论"
+    },
+    {
+      "id": "S03",
+      "description": "按帖子、来源与独立创作者去重，归一时区与字段；剔除转载、广告、无商品或虚假素材，单独标识互动来源"
+    },
+    {
+      "id": "S04",
+      "description": "按需求热度25、痛点25、竞争空隙20、付费商业路径15、趋势动能15聚合，维度至少一条可追溯证据，无数据则标缺失且不当零"
+    },
+    {
+      "id": "S05",
+      "description": "Amazon类机会另验证近似/同款ASIN、实际价格与子体销量证据，不把社媒声量当销量；核查采购、专利、合规及利润门槛"
+    },
+    {
+      "id": "S06",
+      "description": "V2差异化增强：用近7/30天独立创作者与同品ID；对Amazon区分相似品/同款，独立购买信号再做利润与IP验证。"
+    },
+    {
+      "id": "S07",
+      "description": "交付报告和0–100评分说明、样本规模置信度、建议下一步；Monid等按次扣费工具须事先列价并获准才调用"
+    }
+  ],
+  "outputs": [
+    "五平台来源及指标CSV",
+    "需求/痛点/竞争信号矩阵",
+    "0–100评分与置信度",
+    "可自包含HTML研究报告",
+    "亚马逊交叉验证（如适用）",
+    "差异化执行记录：美国/海外市场原始需求验证；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "缺失平台显著标注，非所有平台都访问则不冒称五平台完成"
+    },
+    {
+      "id": "C02",
+      "description": "分项证据可追溯，互动数不等于订单"
+    },
+    {
+      "id": "C03",
+      "description": "评论与付费规则尊重用户最新指示"
+    },
+    {
+      "id": "C04",
+      "description": "不编造销量、日期、成本或ASIN"
+    },
+    {
+      "id": "C05",
+      "description": "V2验收：热度/销量严格分栏，未达硬指标仅观察。"
+    }
+  ],
+  "domain": "market-research",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/overseas-social-research-skill",
+    "commit": "2daacb35819c567c79b6615761f4bc9717a36053",
+    "original_skill_paths": [
+      "SKILL.md"
+    ],
+    "source_status": "success"
+  }
+}

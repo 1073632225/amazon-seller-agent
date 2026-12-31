@@ -1,0 +1,100 @@
+{
+  "number": 146,
+  "title": "亚马逊运营智能助手",
+  "trigger": "开发或使用本地运营 AI 助手，完成 Amazon US 选品、Listing、图片和广告诊断",
+  "mode": "hybrid",
+  "role": "适配",
+  "unique_position": "本地Amazon运营驾驶舱",
+  "upgrade": "把已授权真实业务报表映射到销售/广告/库存合同，指标更新日志、缺货风险和人工审阅",
+  "acceptance": "不同币种、日期和销量不混算；不自动提交运营变更",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "任务描述、ASIN、站点、目标价格、成本、尺寸重量"
+    },
+    {
+      "id": "I02",
+      "description": "自有店铺导出或授权只读连接"
+    },
+    {
+      "id": "I03",
+      "description": "模型与数据服务可用状态"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "任务路由到选品、竞品、Listing、广告或图片模块；优先公开页面和用户已给数据，店铺数据仅用户授权"
+    },
+    {
+      "id": "S02",
+      "description": "建立证据表，明确父/子 ASIN、日期、公开估计与真实后台订单区别；无法确认的子体销量列待验证"
+    },
+    {
+      "id": "S03",
+      "description": "选品计算销售佣金、实际 FBA 尺寸分级、头程、货成本、退货预留、广告费用（ACOS30%作用于广告销售额）和利润；门槛子体月销量≥50、净利≥20%、价优先20–30美元、尺寸≤38cm与2kg"
+    },
+    {
+      "id": "S04",
+      "description": "Listing 基于产品事实与词表生成题目、卖点、描述和图片需求，保留商标、专利与认证风险"
+    },
+    {
+      "id": "S05",
+      "description": "广告模块按活动、关键词、曝光、点击、转化、CPC、ACOS/ROAS分析；只提供调价草案，不自动更改"
+    },
+    {
+      "id": "S06",
+      "description": "V2差异化增强：把已授权真实业务报表映射到销售/广告/库存合同，指标更新日志、缺货风险和人工审阅。"
+    },
+    {
+      "id": "S07",
+      "description": "若构建本地助手则封装模型层与工具适配层、读取 .env 安全凭据、只读操作默认开，日志脱敏；用样例和真实授权数据做测试"
+    }
+  ],
+  "outputs": [
+    "运营报告或 Listing 草稿",
+    "ASIN证据表/利润表",
+    "广告优化建议",
+    "要求开发时交付本地可运行界面与测试说明",
+    "差异化执行记录：本地Amazon运营驾驶舱；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "不声称估算为子体真实销量"
+    },
+    {
+      "id": "C02",
+      "description": "利润计算逐项可复算，广告费用口径正确"
+    },
+    {
+      "id": "C03",
+      "description": "默认不自动调用付费工具，不改店铺和广告"
+    },
+    {
+      "id": "C04",
+      "description": "本地运行与实际接口分别验证"
+    },
+    {
+      "id": "C05",
+      "description": "V2验收：不同币种、日期和销量不混算；不自动提交运营变更。"
+    }
+  ],
+  "domain": "ecommerce-selection",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/amazon-ecom-agent",
+    "commit": "77a439b267a672b9781e089c4515c4e6d9fcd3bf",
+    "original_skill_paths": [
+      "knowledge/skills/amazon-asin-cosmo-rufus-audit/SKILL.md",
+      "knowledge/skills/amazon-listing-creative/SKILL.md",
+      "knowledge/skills/budget-pacing/SKILL.md",
+      "knowledge/skills/launch-playbook/SKILL.md",
+      "knowledge/skills/listing-conversion-audit/SKILL.md",
+      "knowledge/skills/negative-keyword-guard/SKILL.md",
+      "knowledge/skills/search-term-optimizer/SKILL.md",
+      "knowledge/skills/weekly-account-review/SKILL.md",
+      "knowledge/skills/zach-search-term-report-analyzer/SKILL.md"
+    ],
+    "source_status": "success"
+  }
+}

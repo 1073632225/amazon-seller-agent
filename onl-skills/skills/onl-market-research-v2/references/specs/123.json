@@ -1,0 +1,92 @@
+{
+  "number": 123,
+  "title": "红迪公开调研方法论",
+  "trigger": "以可核实的Reddit讨论研究品类需求、用户痛点、竞品及商业机会",
+  "mode": "native-workflow",
+  "role": "专用",
+  "unique_position": "Reddit社区采样方法与口碑",
+  "upgrade": "专注可复现社区采样/过滤/引用，用18负责商业MVP，保留不相关排除原因",
+  "acceptance": "帖与评论分母独立，抽样日志可核查",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "关键词/品类、目标用户、时间与subreddit"
+    },
+    {
+      "id": "I02",
+      "description": "待决策问题"
+    },
+    {
+      "id": "I03",
+      "description": "用户提供的导出或允许的公开访问方式"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "先定义要回答的问题，选相关subreddit、同义词及时间窗口，核实社区活跃度和采样目标"
+    },
+    {
+      "id": "S02",
+      "description": "通过被授权的公开访问/官方途径或合法用户数据采集，保存帖子ID、时间、标题及链接；不绕登录、防抓取或条款限制"
+    },
+    {
+      "id": "S03",
+      "description": "清理展示帖、机器人、重复、促销、无关和疑似软文，保留排除规则与数量"
+    },
+    {
+      "id": "S04",
+      "description": "用主题词初筛并人工/语义复核帖级痛点，将高价值帖子评论树用于补充而非当成独立消费者"
+    },
+    {
+      "id": "S05",
+      "description": "按需求概览、痛点评分、现有方案、决策因素、竞品口碑、付费/流失信号、机会风险七块组织，必要时附搜索意图和用户用语"
+    },
+    {
+      "id": "S06",
+      "description": "V2差异化增强：专注可复现社区采样/过滤/引用，用18负责商业MVP，保留不相关排除原因。"
+    },
+    {
+      "id": "S07",
+      "description": "逐条检查代表性证据与分母、样本偏差及抓取时滞，来源不足标注不能代表市场"
+    }
+  ],
+  "outputs": [
+    "采样与排除日志",
+    "主题和商业信号表",
+    "七模块洞察报告",
+    "链接核验清单",
+    "差异化执行记录：Reddit社区采样方法与口碑；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "避免将展示/广告热度当需求"
+    },
+    {
+      "id": "C02",
+      "description": "评论计数和帖子计数独立，样本分母一致"
+    },
+    {
+      "id": "C03",
+      "description": "匿名引文保留原帖链接，不引用已删除隐私数据"
+    },
+    {
+      "id": "C04",
+      "description": "不转售或用于未经授权的训练"
+    },
+    {
+      "id": "C05",
+      "description": "V2验收：帖与评论分母独立，抽样日志可核查。"
+    }
+  ],
+  "domain": "market-research",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/reddit-research",
+    "commit": "e9673bc4451188b039f4f5229402a7033fec3208",
+    "original_skill_paths": [
+      "SKILL.md"
+    ],
+    "source_status": "success"
+  }
+}

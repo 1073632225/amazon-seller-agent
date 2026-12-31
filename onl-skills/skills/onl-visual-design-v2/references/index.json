@@ -1,0 +1,119 @@
+[
+  {
+    "number": 31,
+    "title": "智能拼豆底稿生成器",
+    "id": "perler-beads-ai",
+    "trigger": "把自有图片转成适合拼豆的像素底稿、色号图和采购清单",
+    "role": "专用",
+    "unique_position": "拼豆图片到网格色号",
+    "mode": "local-code"
+  },
+  {
+    "number": 35,
+    "title": "电商视觉创作技能",
+    "id": "ecom-details-image",
+    "trigger": "当用户要为真实商品创作 Amazon 主图、详情图、社媒图或成套广告图时使用。",
+    "role": "主流程",
+    "unique_position": "电商主图到详情图转换策略",
+    "mode": "hybrid"
+  },
+  {
+    "number": 39,
+    "title": "电商智能生图爆款流水线",
+    "id": "fashion-ai",
+    "trigger": "有服饰新品平铺图，需要研究同类视觉风格并制作不仿冒的独立宣传图。",
+    "role": "专用",
+    "unique_position": "服饰视觉创意对照",
+    "mode": "hybrid"
+  },
+  {
+    "number": 43,
+    "title": "乐高积木马赛克生成器",
+    "id": "brick-mosaic",
+    "trigger": "将照片或原创图像变成可实际拼装的乐高积木马赛克图纸。",
+    "role": "专用",
+    "unique_position": "实体乐高马赛克",
+    "mode": "local-code"
+  },
+  {
+    "number": 45,
+    "title": "拼豆像素画小程序",
+    "id": "perler-beads-applet",
+    "trigger": "构建或使用本地拼豆像素画编辑器，输出真实品牌色号图纸。",
+    "role": "专用",
+    "unique_position": "可编辑拼豆小程序",
+    "mode": "local-code"
+  },
+  {
+    "number": 46,
+    "title": "游戏精灵图生成器",
+    "id": "sprite-generator",
+    "trigger": "为游戏原型创作精灵图、角色行走循环、像素动画资源或帧图。",
+    "role": "专用",
+    "unique_position": "游戏精灵图atlas及循环",
+    "mode": "hybrid"
+  },
+  {
+    "number": 57,
+    "title": "电商图片对话工具",
+    "id": "claudesdk-ecom-image-chat",
+    "trigger": "需要交互式电商视觉创作工作台，可以描述商品、上传实拍、自动选模版、生成图组和提示词。",
+    "role": "适配",
+    "unique_position": "电商图片对话入口",
+    "mode": "hybrid"
+  },
+  {
+    "number": 58,
+    "title": "电商详情图操作界面",
+    "id": "ecom-details-image-ui",
+    "trigger": "需要电商图片可视化工作台，做场景模板图生图/提示词或整理用户有权访问的商品图。",
+    "role": "适配",
+    "unique_position": "详情图工作台交互",
+    "mode": "hybrid"
+  },
+  {
+    "number": 83,
+    "title": "拼豆图纸生成技能",
+    "id": "perler-beads-skill",
+    "trigger": "把图像转换为可实际拼豆制作的像素图纸、品牌颜色映射和采购清单。",
+    "role": "专用",
+    "unique_position": "离线打印拼豆图纸",
+    "mode": "local-code"
+  },
+  {
+    "number": 107,
+    "title": "产品动图生成器",
+    "id": "product-motion-gif",
+    "trigger": "把产品照片或原创角色制作成短循环动图、旋转展示或动作素材",
+    "role": "专用",
+    "unique_position": "商品微动效GIF交付",
+    "mode": "hybrid"
+  },
+  {
+    "number": 113,
+    "title": "深度求索电商图片插件",
+    "id": "ecom-details-image-plugin",
+    "trigger": "根据实物图片生成合规电商主图、详情、社媒或广告创意，必要时调用授权生图",
+    "role": "适配",
+    "unique_position": "电商图生产插件安全入口",
+    "mode": "hybrid"
+  },
+  {
+    "number": 128,
+    "title": "图片理解与风格复刻技能",
+    "id": "glm-image-skills",
+    "trigger": "给照片做视觉分析信息板，从参考图总结风格配方，并按需规划新故事风格视频",
+    "role": "专用",
+    "unique_position": "图像理解与抽象风格配方",
+    "mode": "hybrid"
+  },
+  {
+    "number": 134,
+    "title": "生图提示词工作室",
+    "id": "image-prompt-studio",
+    "trigger": "把一句需求或参考图变成可编辑、可校验的结构化生图提示词，或仅改某些字段",
+    "role": "专用",
+    "unique_position": "结构化图像提示词编辑",
+    "mode": "native-workflow"
+  }
+]

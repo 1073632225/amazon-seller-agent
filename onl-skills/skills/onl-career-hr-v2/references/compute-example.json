@@ -1,0 +1,12 @@
+{
+  "job_requirements": [
+    "Python",
+    "SQL"
+  ],
+  "evidence": [
+    {
+      "requirement": "Python",
+      "documented_example": "示例项目"
+    }
+  ]
+}

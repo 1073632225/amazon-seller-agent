@@ -1,0 +1,85 @@
+{
+  "number": 17,
+  "title": "轻量深度研究智能体",
+  "trigger": "以较短时间从公开来源给出带引用的直接、广度或深度研究",
+  "mode": "native-workflow",
+  "role": "专用",
+  "unique_position": "有限预算快答",
+  "upgrade": "按关键结论影响和证据成本决定最多三轮检索；优先能改变结论的反例",
+  "acceptance": "完成时列未覆盖范围，不能因停止而假称完整",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "查询主题"
+    },
+    {
+      "id": "I02",
+      "description": "目标时间窗口与所需深度"
+    },
+    {
+      "id": "I03",
+      "description": "免费检索能力、期望输出"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "判断问题单一、横跨多领域或需要追因；分别选择直查、按方面并列调查或逐层钻探"
+    },
+    {
+      "id": "S02",
+      "description": "设置明确查询数/来源数上限和结束条件；先查权威原始来源及当前日期"
+    },
+    {
+      "id": "S03",
+      "description": "记录每条证据的原链接、发布者、时间和能支持的断言，动态页面优先公开接口或授权浏览"
+    },
+    {
+      "id": "S04",
+      "description": "对数字和争议点寻找第二独立证据；来源不一致时呈现两种口径"
+    },
+    {
+      "id": "S05",
+      "description": "V2差异化增强：按关键结论影响和证据成本决定最多三轮检索；优先能改变结论的反例。"
+    },
+    {
+      "id": "S06",
+      "description": "合并成短答案/分主题报告，事实旁附引用，最后补充范围和待验证问题"
+    }
+  ],
+  "outputs": [
+    "简明研究答案",
+    "来源证据列表",
+    "需要时的分主题报告",
+    "差异化执行记录：有限预算快答；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "来源链接与日期核实"
+    },
+    {
+      "id": "C02",
+      "description": "仅在获得授权时调用付费研究API"
+    },
+    {
+      "id": "C03",
+      "description": "不把搜索摘要、轶事或旧资料误作当前事实"
+    },
+    {
+      "id": "C04",
+      "description": "V2验收：完成时列未覆盖范围，不能因停止而假称完整。"
+    }
+  ],
+  "domain": "research-knowledge",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/simple_claude_deep_research_agent",
+    "commit": "4f9372f740d8e74c4aea3e1e781205b73d268254",
+    "original_skill_paths": [
+      ".claude/skills/citations/SKILL.md",
+      ".claude/skills/deep-research/SKILL.md",
+      ".claude/skills/research-subagent/SKILL.md"
+    ],
+    "source_status": "success"
+  }
+}

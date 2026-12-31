@@ -1,0 +1,88 @@
+{
+  "number": 134,
+  "title": "生图提示词工作室",
+  "trigger": "把一句需求或参考图变成可编辑、可校验的结构化生图提示词，或仅改某些字段",
+  "mode": "native-workflow",
+  "role": "专用",
+  "unique_position": "结构化图像提示词编辑",
+  "upgrade": "用字段schema和局部JSON差异锁定不变量，输出变更前后数据并检验不越界",
+  "acceptance": "JSON可解析，未指定字段完全一致",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "创意描述或参考图"
+    },
+    {
+      "id": "I02",
+      "description": "目标模型、画幅与用途"
+    },
+    {
+      "id": "I03",
+      "description": "原始 JSON 和明确改动范围（如有）"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "先识别新建、参考图解析或局部编辑；把参考图可观察内容与推测分开"
+    },
+    {
+      "id": "S02",
+      "description": "选择人像、产品、场景等预设 schema，填主体、环境、构图、光影、色彩、材质、审美、文字与负面约束"
+    },
+    {
+      "id": "S03",
+      "description": "把客户品牌规格和已确定的视觉资产设为锁定字段；只有需要改的字段可变，其余先深拷贝"
+    },
+    {
+      "id": "S04",
+      "description": "按目标模型组织 JSON 及可读文本，不支持的字段转换成自然语言"
+    },
+    {
+      "id": "S05",
+      "description": "运行 JSON 解析和 schema 检查；局部改动输出逐路径 diff，发现越界回滚"
+    },
+    {
+      "id": "S06",
+      "description": "V2差异化增强：用字段schema和局部JSON差异锁定不变量，输出变更前后数据并检验不越界。"
+    },
+    {
+      "id": "S07",
+      "description": "如用户明确要求实际出图且有可用免费能力，使用授权参考图生成预览；任何付费接入先列费用、获准后才执行"
+    }
+  ],
+  "outputs": [
+    "完整 prompt.json",
+    "旧新字段差异（编辑模式）",
+    "模型适配文本及使用说明",
+    "经授权的预览图（可选）",
+    "差异化执行记录：结构化图像提示词编辑；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "JSON 可解析且画面约束不矛盾"
+    },
+    {
+      "id": "C02",
+      "description": "局部修改 diff 不超用户指定路径"
+    },
+    {
+      "id": "C03",
+      "description": "实际预览应保留既定构图、品牌外观和参考风格；不虚构包装"
+    },
+    {
+      "id": "C04",
+      "description": "V2验收：JSON可解析，未指定字段完全一致。"
+    }
+  ],
+  "domain": "visual-design",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/image-prompt-studio",
+    "commit": "52f4864e7ac27821f952e7808f527aa926fd9521",
+    "original_skill_paths": [
+      "SKILL.md"
+    ],
+    "source_status": "success"
+  }
+}

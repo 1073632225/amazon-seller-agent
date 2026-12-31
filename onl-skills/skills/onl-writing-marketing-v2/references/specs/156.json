@@ -1,0 +1,92 @@
+{
+  "number": 156,
+  "title": "生成式搜索优化对话工具",
+  "trigger": "输入网页URL，判断内容对生成式搜索引擎引用和推荐是否友好，并给出修改方案",
+  "mode": "native-workflow",
+  "role": "适配",
+  "unique_position": "单页GEO即时差异审查",
+  "upgrade": "先用37标准快速找三个最可改片段，输出原文/改稿配对与下次验证查询",
+  "acceptance": "证据来自当前页面，无收录或推荐承诺",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "网页URL或用户提供HTML"
+    },
+    {
+      "id": "I02",
+      "description": "目标市场、语言、人群和业务"
+    },
+    {
+      "id": "I03",
+      "description": "核心关键词及可用公开搜索渠道"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "读取合法可访问的页面标题、H1、正文层级、FAQ、结构化数据、作者/日期、引用和链接，记录快照时间"
+    },
+    {
+      "id": "S02",
+      "description": "以页面主题进行查询扩展，区分主查询、问题型长尾、品牌词和对比搜索，按用户意图筛选"
+    },
+    {
+      "id": "S03",
+      "description": "用免费公开搜索查看真实结果及AI概览（若可见）；记录来源和呈现地区，未出现概览标注缺失"
+    },
+    {
+      "id": "S04",
+      "description": "整理排名页面、引用来源、摘要结构、FAQ与证据，并逐项对比目标页的事实密度、清晰性、可抓取性"
+    },
+    {
+      "id": "S05",
+      "description": "列出具体可做改动：标题、定义式摘要、事实引用、表格、FAQ、schema和内部链接，标优先级和验证方法"
+    },
+    {
+      "id": "S06",
+      "description": "V2差异化增强：先用37标准快速找三个最可改片段，输出原文/改稿配对与下次验证查询。"
+    },
+    {
+      "id": "S07",
+      "description": "输出页面改写草稿与后续观察计划；未获授权不直接修改网站或发布"
+    }
+  ],
+  "outputs": [
+    "站点GEO/SEO诊断",
+    "查询与SERP证据表",
+    "优化改稿/结构化数据建议",
+    "可重复测试方案",
+    "差异化执行记录：单页GEO即时差异审查；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "每项结论区分实际看到和推断"
+    },
+    {
+      "id": "C02",
+      "description": "无AI概览不伪造引用或排名"
+    },
+    {
+      "id": "C03",
+      "description": "不承诺被AI推荐，不造伪引用"
+    },
+    {
+      "id": "C04",
+      "description": "网页改稿仅事实可靠、用户批准才发布"
+    },
+    {
+      "id": "C05",
+      "description": "V2验收：证据来自当前页面，无收录或推荐承诺。"
+    }
+  ],
+  "domain": "writing-marketing",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/claudesdk-geo-chat",
+    "commit": "9aa190e0e50b577d7d52de3c064e78adb20956ba",
+    "original_skill_paths": [
+      ".claude/skills/geo-content-optimizer/SKILL.md"
+    ],
+    "source_status": "success"
+  }
+}

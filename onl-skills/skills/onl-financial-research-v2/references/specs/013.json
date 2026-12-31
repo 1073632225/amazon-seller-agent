@@ -1,0 +1,98 @@
+{
+  "number": 13,
+  "title": "股票深度研究智能体",
+  "trigger": "对A股、港股或美股公司按八阶段做基本面尽调和估值情景分析",
+  "mode": "hybrid",
+  "role": "主流程",
+  "unique_position": "多市场公司长期基本面尽调",
+  "upgrade": "每阶段列主张、支持、反例及可推翻指标；估值用基线和两个独立情景",
+  "acceptance": "财报与价格有截止日，未证实的驱动单列",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "公司证券代码、交易所、基准日期"
+    },
+    {
+      "id": "I02",
+      "description": "价值/成长/反转/红利关注目标"
+    },
+    {
+      "id": "I03",
+      "description": "财报、公告和免费公开数据"
+    },
+    {
+      "id": "I04",
+      "description": "估值币种和风险假设"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "1业务：明确产品、客户、区域、收入确认；2行业：市场规模、产业链、供需周期及同业基准，注明年份与出处"
+    },
+    {
+      "id": "S02",
+      "description": "3拆解：按业务/地区分部量价、增长和利润驱动；4财务：三表勾稽、经营现金流、资本开支、应收存货和非经常损益"
+    },
+    {
+      "id": "S03",
+      "description": "5治理：核对股权、相关方交易、激励与资本配置；6分歧：找管理层观点、反例、监管及空头风险，不只采利好"
+    },
+    {
+      "id": "S04",
+      "description": "7估值：建立可复算DCF或适用相对估值，做折现、终值、利润率、增速敏感性和反向隐含期望"
+    },
+    {
+      "id": "S05",
+      "description": "8综合：区分事实、推断、未知；呈现牛基熊三情景、关键跟踪指标和推翻投资论点的信号"
+    },
+    {
+      "id": "S06",
+      "description": "V2差异化增强：每阶段列主张、支持、反例及可推翻指标；估值用基线和两个独立情景。"
+    },
+    {
+      "id": "S07",
+      "description": "附引用表和数据字典，对财报时间、币种、股份数、同业可比和关键结论逐一复核，不自动建议交易或下单"
+    }
+  ],
+  "outputs": [
+    "八阶段尽调报告",
+    "同业和三表分析",
+    "估值假设与敏感性模型",
+    "风险监控清单",
+    "差异化执行记录：多市场公司长期基本面尽调；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "现金流和利润、股权与股本交叉核实"
+    },
+    {
+      "id": "C02",
+      "description": "DCF 与相对估值明确变量、日期和情景，不保证收益"
+    },
+    {
+      "id": "C03",
+      "description": "不能取得完整信息时注明不确定性"
+    },
+    {
+      "id": "C04",
+      "description": "V2验收：财报与价格有截止日，未证实的驱动单列。"
+    }
+  ],
+  "domain": "financial-research",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/Claude-Code-Stock-Deep-Research-Agent",
+    "commit": "3299e26cfff82e44bfd6cf8fec9227dffd05c8e5",
+    "original_skill_paths": [
+      "1.claude/skills/citation-validator/SKILL.md",
+      "1.claude/skills/got-controller/SKILL.md",
+      "1.claude/skills/question-refiner/SKILL.md",
+      "1.claude/skills/research-executor/SKILL.md",
+      "1.claude/skills/stock-question-refiner/SKILL.md",
+      "1.claude/skills/stock-research-executor/SKILL.md",
+      "1.claude/skills/synthesizer/SKILL.md"
+    ],
+    "source_status": "success"
+  }
+}

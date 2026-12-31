@@ -1,0 +1,94 @@
+{
+  "number": 37,
+  "title": "生成式搜索内容优化工具",
+  "trigger": "用户给出网页 URL 或品牌文章，想诊断在 AI 搜索中的可发现性与引用价值。",
+  "mode": "native-workflow",
+  "role": "主流程",
+  "unique_position": "生成式搜索内容审计",
+  "upgrade": "按可发现、可理解、可引用三维创建页面基线，给改写对照与验证查询",
+  "acceptance": "引用实际页面区块，不能承诺AI搜索推荐",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "公开 URL/待审文章"
+    },
+    {
+      "id": "I02",
+      "description": "目标读者、国家、语言及品牌"
+    },
+    {
+      "id": "I03",
+      "description": "目标问题或关键词"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "获取用户指定页面的可访问内容、标题、元信息、正文、可见结构及日期，记录访问结果。"
+    },
+    {
+      "id": "S02",
+      "description": "把核心关键词扩展为定义、选购、比较、问题解决、事实求证及本地意图，形成 8–15 个代表性问题。"
+    },
+    {
+      "id": "S03",
+      "description": "在可访问的公开搜索结果中分别检查相关来源；仅记录实际看到的 AI Overview 或 AI 回答，不假造 AI 结果。"
+    },
+    {
+      "id": "S04",
+      "description": "比较目标页与被引用页面：事实密度、来源、定义、数字、步骤、独特经验、主体清晰度和页面技术可读性。"
+    },
+    {
+      "id": "S05",
+      "description": "对落差按影响、成本和证据置信度排序，撰写改写片段、内容集群及结构化数据建议。"
+    },
+    {
+      "id": "S06",
+      "description": "V2差异化增强：按可发现、可理解、可引用三维创建页面基线，给改写对照与验证查询。"
+    },
+    {
+      "id": "S07",
+      "description": "建立同一地区和相同提问的基线复测表，记录提及、引用和来源变化，不承诺排名。"
+    }
+  ],
+  "outputs": [
+    "单页 GEO 审计",
+    "问题集及可复测证据",
+    "内容结构和文案改写建议",
+    "优先级行动清单",
+    "差异化执行记录：生成式搜索内容审计；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "每个对照页面有 URL 与检查日期"
+    },
+    {
+      "id": "C02",
+      "description": "搜索结果和 AI 实际回答分开"
+    },
+    {
+      "id": "C03",
+      "description": "不要将相关性当成因果，也不伪造引用来源"
+    },
+    {
+      "id": "C04",
+      "description": "不发布网页修改"
+    },
+    {
+      "id": "C05",
+      "description": "V2验收：引用实际页面区块，不能承诺AI搜索推荐。"
+    }
+  ],
+  "domain": "writing-marketing",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/GEO-Content-Optimizer-Skill",
+    "commit": "f56124f0583a7c5e9642637f2cc1034811860caf",
+    "original_skill_paths": [
+      "skills/geo-content-optimizer/SKILL.md",
+      "skills/geo-optimizer/SKILL.md",
+      "skills/geolook/SKILL.md"
+    ],
+    "source_status": "success"
+  }
+}

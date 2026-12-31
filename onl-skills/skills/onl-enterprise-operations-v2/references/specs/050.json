@@ -1,0 +1,102 @@
+{
+  "number": 50,
+  "title": "钉钉智能效率系统",
+  "trigger": "使用已授权钉钉资料整理晨报、会议待办、个人 CRM、知识库、审批和日程。",
+  "mode": "hybrid",
+  "role": "适配",
+  "unique_position": "钉钉办公数据适配",
+  "upgrade": "确认组织及记录ID，先生成拟更新字段和权限检查，再授权执行",
+  "acceptance": "不误发群、不扩权，重复运行不重复建单",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "钉钉组织/空间与权限"
+    },
+    {
+      "id": "I02",
+      "description": "任务、项目组和时间范围"
+    },
+    {
+      "id": "I03",
+      "description": "可用 CLI/连接器及授权边界"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "核对目标组织、可用操作及数据范围，读取相关日程、消息、会议纪要、文档和待办摘要。"
+    },
+    {
+      "id": "S02",
+      "description": "按目标模式组织流水：晨报汇总日程冲突与未完任务；会议记录抽取责任人/截止时间；CRM 按客户键去重；知识库生成来源引用。"
+    },
+    {
+      "id": "S03",
+      "description": "合并同一任务并保留原始链接，给未指派事项标为待确认；审批仅给当前状态、缺件及建议，不自行提交或催办。"
+    },
+    {
+      "id": "S04",
+      "description": "生成可操作的草案和变更清单，用户明确授权后才写对应钉钉文档、待办或发送消息。"
+    },
+    {
+      "id": "S05",
+      "description": "回读检查目标记录、权限和状态；不可用接口提供手工导入表。"
+    },
+    {
+      "id": "S06",
+      "description": "V2差异化增强：确认组织及记录ID，先生成拟更新字段和权限检查，再授权执行。"
+    },
+    {
+      "id": "S07",
+      "description": "以表格或条目输出异常、责任人、截止日和优先级；仅用户请求时设置定期摘要。"
+    }
+  ],
+  "outputs": [
+    "会议/晨报/知识库或CRM产物",
+    "可导入待办与变更预览",
+    "审批状态和冲突清单",
+    "经授权的操作回读",
+    "差异化执行记录：钉钉办公数据适配；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "会议中的实际承诺和推测分开"
+    },
+    {
+      "id": "C02",
+      "description": "日程时区正确，不替用户审批"
+    },
+    {
+      "id": "C03",
+      "description": "任务键和联系人键可去重"
+    },
+    {
+      "id": "C04",
+      "description": "未授权不得发钉钉消息或扩权"
+    },
+    {
+      "id": "C05",
+      "description": "V2验收：不误发群、不扩权，重复运行不重复建单。"
+    }
+  ],
+  "domain": "enterprise-operations",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/dingtalk-cli-workflow",
+    "commit": "0b91f5fec52091191ddbe35167bc07918c9af36f",
+    "original_skill_paths": [
+      ".claude/skills/dingtalk-workflow-business-advisor/SKILL.md",
+      ".claude/skills/dingtalk-workflow-content-pipeline/SKILL.md",
+      ".claude/skills/dingtalk-workflow-health-diary/SKILL.md",
+      ".claude/skills/dingtalk-workflow-knowledge-base/SKILL.md",
+      ".claude/skills/dingtalk-workflow-meeting-todo/SKILL.md",
+      ".claude/skills/dingtalk-workflow-morning-brief/SKILL.md",
+      ".claude/skills/dingtalk-workflow-multi-agent-dev/SKILL.md",
+      ".claude/skills/dingtalk-workflow-personal-crm/SKILL.md",
+      ".claude/skills/dingtalk-workflow-social-tracker/SKILL.md",
+      ".claude/skills/dingtalk-workflow-stock-analyzer/SKILL.md",
+      ".claude/skills/skill-creator/SKILL.md"
+    ],
+    "source_status": "success"
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "number": 71,
+  "title": "几何绘图对话助手",
+  "trigger": "把自然语言、几何题图或公式转换成可拖拽、可导出的GeoGebra 2D/3D交互白板。",
+  "mode": "hybrid",
+  "role": "专用",
+  "unique_position": "交互式几何绘图",
+  "upgrade": "按构造依赖表逐步增加点线与约束，验证拖动时不变量",
+  "acceptance": "拖动关键点仍满足约束，边界退化有提示",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "几何题/函数或图片、2D还是3D目标、坐标系与导出格式"
+    },
+    {
+      "id": "I02",
+      "description": "希望呈现的推理步骤、已有GeoGebra运行环境"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "从题目逐条抽取点、线、圆、角、约束和单位；图像读题标注模糊符号，先消除歧义，不把示意图测量当已知。"
+    },
+    {
+      "id": "S02",
+      "description": "区分精确作图与示意：先求数学关系，再生成按依赖拓扑排序的GeoGebra命令，声明变量，校验命令适用于当前版本。"
+    },
+    {
+      "id": "S03",
+      "description": "在沙箱本地或已授权的画板先执行若干命令，确认对象出现且代数面板匹配；2D对象和3D坐标系不混用。"
+    },
+    {
+      "id": "S04",
+      "description": "添加拖拽点、滑块或参数域，以及与代数/图像同步的标注；说明不变量，验证拖动后约束。"
+    },
+    {
+      "id": "S05",
+      "description": "V2差异化增强：按构造依赖表逐步增加点线与约束，验证拖动时不变量。"
+    },
+    {
+      "id": "S06",
+      "description": "根据需求导出.ggb、SVG、PNG或TikZ并保留依赖；若需聊天Web UI，密钥只放服务端，前端仅接收允许的命令与数学解释。"
+    }
+  ],
+  "outputs": [
+    "GeoGebra命令序列与推理说明",
+    "可交互画板或.ggb、指定导出图",
+    "命令执行/几何约束验证记录",
+    "差异化执行记录：交互式几何绘图；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "点在指定对象上、角度/长度/交点计算经过精确验算"
+    },
+    {
+      "id": "C02",
+      "description": "拖动自由点后约束仍成立，不出现无效GeoGebra命令"
+    },
+    {
+      "id": "C03",
+      "description": "导出图片内容与白板相同，不把API密钥注入前端"
+    },
+    {
+      "id": "C04",
+      "description": "V2验收：拖动关键点仍满足约束，边界退化有提示。"
+    }
+  ],
+  "domain": "education",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/Geogebra-WebChat",
+    "commit": "6323357bc2f6162e864e8673910dba0a011544e6",
+    "original_skill_paths": [],
+    "source_status": "success"
+  }
+}

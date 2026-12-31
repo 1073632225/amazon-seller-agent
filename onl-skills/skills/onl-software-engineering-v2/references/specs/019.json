@@ -1,0 +1,87 @@
+{
+  "number": 19,
+  "title": "短视频社媒数据接口助手",
+  "trigger": "根据任务发现 TikHub 的正确API并在获授权后调用社媒数据接口",
+  "mode": "provider-required",
+  "role": "适配",
+  "unique_position": "TikHub只读接口合同与预算",
+  "upgrade": "生成请求schema、字段映射、dry-run调用上限，分页用游标去重",
+  "acceptance": "未批准网络调用为0；限流不会无界重试",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "平台、关键词/视频或用户ID"
+    },
+    {
+      "id": "I02",
+      "description": "需要的字段和时间范围"
+    },
+    {
+      "id": "I03",
+      "description": "本人授权Token、当前API计价与最大调用预算"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "先查看 TikHub 当期官方接口文档或OpenAPI，按平台/资源类型/操作ID查找契合的只读端点"
+    },
+    {
+      "id": "S02",
+      "description": "核对版本、路径参数、分页、鉴权、权限、限速、成本和响应样例；不使用他人或仓库内的Token"
+    },
+    {
+      "id": "S03",
+      "description": "只输出请求参数、预计调用量和成本预估，若付费/不确定先等待用户同意；有免费网页和官方接口时可先用"
+    },
+    {
+      "id": "S04",
+      "description": "获得授权后从安全环境变量加载Token，使用Https请求，设置超时、有限重试、分页游标及预算停止线"
+    },
+    {
+      "id": "S05",
+      "description": "校验响应状态和字段映射，保存时间、来源、资源ID与去重结果，不暴露Token；区分用户可见互动、估计量和真实成交"
+    },
+    {
+      "id": "S06",
+      "description": "V2差异化增强：生成请求schema、字段映射、dry-run调用上限，分页用游标去重。"
+    },
+    {
+      "id": "S07",
+      "description": "输出端点说明、脱敏请求示例、结构化表与缺失字段记录"
+    }
+  ],
+  "outputs": [
+    "API候选及参数清单",
+    "费用确认和只读调用计划",
+    "脱敏示例和数据表（已授权时）",
+    "差异化执行记录：TikHub只读接口合同与预算；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "无同意不执行可能收费调用"
+    },
+    {
+      "id": "C02",
+      "description": "分页有上限且不会重复消费"
+    },
+    {
+      "id": "C03",
+      "description": "独立核对字段定义、时区、授权范围"
+    },
+    {
+      "id": "C04",
+      "description": "V2验收：未批准网络调用为0；限流不会无界重试。"
+    }
+  ],
+  "domain": "software-engineering",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/tikhub_api_skill",
+    "commit": "9618d37d9aed02cb2ba7ff50f53ea643a9730b7b",
+    "original_skill_paths": [
+      "SKILL.md"
+    ],
+    "source_status": "success"
+  }
+}

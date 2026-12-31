@@ -1,0 +1,74 @@
+[
+  {
+    "number": 148,
+    "title": "复古掌机游戏开发",
+    "id": "r36s-godot-dev",
+    "trigger": "为 R36S 掌机开发可本地运行的 Godot 3.5 游戏样机并准备上机测试",
+    "role": "专用",
+    "unique_position": "R36S设备限定开发",
+    "mode": "local-code"
+  },
+  {
+    "number": 149,
+    "title": "智能编程桌面宠物",
+    "id": "esp-mosaico-HachimoDock",
+    "trigger": "开发 ESP-Mosaico 桌面宠物，用状态事件展示 AI 编程助手工作进度",
+    "role": "专用",
+    "unique_position": "编程状态可视化硬件桌宠",
+    "mode": "local-code"
+  },
+  {
+    "number": 150,
+    "title": "三键纯音乐网络电台",
+    "id": "ai-passport-music-radio",
+    "trigger": "为 FoloToy AI Passport 三键小屏实现网络电台浏览与播放控制界面",
+    "role": "专用",
+    "unique_position": "三键设备纯音乐目录界面",
+    "mode": "local-code"
+  },
+  {
+    "number": 151,
+    "title": "央广网络电台",
+    "id": "ai-passport-cnr-radio",
+    "trigger": "在 AI Passport 上构建央广官方电台目录浏览及 HLS/AAC 播放器",
+    "role": "专用",
+    "unique_position": "央广节目目录与合法播放",
+    "mode": "local-code"
+  },
+  {
+    "number": 152,
+    "title": "全球网络电台浏览器",
+    "id": "ai-passport-radio-browser",
+    "trigger": "为 AI Passport 设计全球网络电台发现、筛选、收藏与播放界面",
+    "role": "专用",
+    "unique_position": "全球电台元数据检索",
+    "mode": "local-code"
+  },
+  {
+    "number": 153,
+    "title": "微型设备应用开发技能",
+    "id": "esp-mosaico-app-development-skill",
+    "trigger": "在 ESP-Mosaico 上编写应用或固件，优先低成本模拟验收再构建上机",
+    "role": "主流程",
+    "unique_position": "ESP-Mosaico通用应用工程",
+    "mode": "local-code"
+  },
+  {
+    "number": 154,
+    "title": "赫尔墨斯智能体终端适配",
+    "id": "hermes-passport",
+    "trigger": "把 AI Passport 作为本人自托管 Hermes Agent 的端侧语音/文本入口",
+    "role": "专用",
+    "unique_position": "Hermes智能终端适配",
+    "mode": "local-code"
+  },
+  {
+    "number": 155,
+    "title": "自托管语音智能终端",
+    "id": "octop-passport",
+    "trigger": "把 AI Passport 变成用户自托管 Octop 的按住说话语音终端",
+    "role": "专用",
+    "unique_position": "Octop按住说话终端",
+    "mode": "local-code"
+  }
+]

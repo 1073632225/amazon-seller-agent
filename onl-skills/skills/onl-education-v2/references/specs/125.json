@@ -1,0 +1,82 @@
+{
+  "number": 125,
+  "title": "科学技术工程数学概念动画",
+  "trigger": "将科学或数学概念制作成有讲解字幕和实际动画的教学视频",
+  "mode": "hybrid",
+  "role": "专用",
+  "unique_position": "确定性概念动画",
+  "upgrade": "按变量变化和数学状态构造可复算动画，用预测—观察—解释组织节奏",
+  "acceptance": "关键帧数值与公式匹配，字幕对齐",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "STEM概念、受众水平、时长、画幅"
+    },
+    {
+      "id": "I02",
+      "description": "参考教材、已验证公式和可用渲染/TTS工具"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "核对概念、数学定义和例子，确定单片核心问题，按先现象后解释与总结拆分场景"
+    },
+    {
+      "id": "S02",
+      "description": "为每场写可运行Manim或本地动画代码，标清图形、坐标、数值及演示动作，复杂部分用最小样例先试"
+    },
+    {
+      "id": "S03",
+      "description": "渲染逐场预览，检查计算、图形单位、物理规律与视觉连贯性，失败定位依赖或代码问题，不虚构输出"
+    },
+    {
+      "id": "S04",
+      "description": "基于真实画面时间点编排旁白和SRT，避免一个画面与另一个画面讲错"
+    },
+    {
+      "id": "S05",
+      "description": "用受允许的本地语音或已确认授权工具生成音轨，按字幕对齐，用FFmpeg等工具合成"
+    },
+    {
+      "id": "S06",
+      "description": "V2差异化增强：按变量变化和数学状态构造可复算动画，用预测—观察—解释组织节奏。"
+    },
+    {
+      "id": "S07",
+      "description": "抽帧与完整播放检查并输出源代码、字幕和视频，可重复渲染"
+    }
+  ],
+  "outputs": [
+    "场景脚本及数学解释",
+    "可运行Manim代码、SRT",
+    "可行时MP4与音轨",
+    "质量检查记录",
+    "差异化执行记录：确定性概念动画；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "重要公式及模拟结果正确、单位明确"
+    },
+    {
+      "id": "C02",
+      "description": "字幕与讲解动作时序吻合"
+    },
+    {
+      "id": "C03",
+      "description": "视频实际存在且可探测参数，缺依赖明确标记"
+    },
+    {
+      "id": "C04",
+      "description": "V2验收：关键帧数值与公式匹配，字幕对齐。"
+    }
+  ],
+  "domain": "education",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/STEMViz",
+    "commit": "ea82d276b58f3599063db7474fca75137a77958c",
+    "original_skill_paths": [],
+    "source_status": "success"
+  }
+}

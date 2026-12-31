@@ -1,0 +1,93 @@
+{
+  "number": 148,
+  "title": "复古掌机游戏开发",
+  "trigger": "为 R36S 掌机开发可本地运行的 Godot 3.5 游戏样机并准备上机测试",
+  "mode": "local-code",
+  "role": "专用",
+  "unique_position": "R36S设备限定开发",
+  "upgrade": "锁定Godot3.5、实际屏幕输入、资源预算及导出运行脚本，先本地兼容测试",
+  "acceptance": "无实机则明确未上机；回滚包和控制映射齐全",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "R36S系统名称、架构、PortMaster支持状态"
+    },
+    {
+      "id": "I02",
+      "description": "游戏需求、目标帧率、分辨率"
+    },
+    {
+      "id": "I03",
+      "description": "可用 Godot 3.5 工具链及设备"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "读取用户环境和 Godot 官方版本/导出条件，确认目标系统、画布比例及输入映射"
+    },
+    {
+      "id": "S02",
+      "description": "建立最小项目：主场景、玩家、地形、相机与碰撞，使用原创/授权素材"
+    },
+    {
+      "id": "S03",
+      "description": "在 InputMap 统一十字键、摇杆、确认和退出，测试死区与同时按键；如果要求动作玩法再添加敌人、关卡和得分"
+    },
+    {
+      "id": "S04",
+      "description": "在电脑上运行，验证场景切换、重开、退出及可见性能；压缩资源、控制节点数量"
+    },
+    {
+      "id": "S05",
+      "description": "导出适配版本 PCK/启动脚本，构造安全的部署清单与回滚包；不擅自刷固件或写用户未批准设备"
+    },
+    {
+      "id": "S06",
+      "description": "V2差异化增强：锁定Godot3.5、实际屏幕输入、资源预算及导出运行脚本，先本地兼容测试。"
+    },
+    {
+      "id": "S07",
+      "description": "有硬件时由用户确认部署后验收按键、分辨率、性能、音频、启动退出；无硬件明确标注未测"
+    }
+  ],
+  "outputs": [
+    "Godot 源工程",
+    "PCK/部署目录和说明（可构建时）",
+    "桌面测试记录",
+    "上机检查表",
+    "差异化执行记录：R36S设备限定开发；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "针对 Godot 3.5 而非混用新版 API"
+    },
+    {
+      "id": "C02",
+      "description": "键位、显示比例、性能适配目标"
+    },
+    {
+      "id": "C03",
+      "description": "无硬件时不声称 R36S 实测"
+    },
+    {
+      "id": "C04",
+      "description": "不修改原系统或分区，保留退出与恢复"
+    },
+    {
+      "id": "C05",
+      "description": "V2验收：无实机则明确未上机；回滚包和控制映射齐全。"
+    }
+  ],
+  "domain": "hardware",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/r36s-godot-dev",
+    "commit": "efc8a886c62a82a6dc8c7bc66d5d7a238218dd47",
+    "original_skill_paths": [
+      ".agent/skills/asset-gen/SKILL.md",
+      ".agent/skills/engine-guide/SKILL.md"
+    ],
+    "source_status": "success"
+  }
+}

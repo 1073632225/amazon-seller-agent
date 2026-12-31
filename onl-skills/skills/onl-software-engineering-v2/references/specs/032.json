@@ -1,0 +1,92 @@
+{
+  "number": 32,
+  "title": "深度智能体框架技能",
+  "trigger": "设计、实现或调试 LangChain/LangGraph DeepAgents 智能代理项目",
+  "mode": "local-code",
+  "role": "专用",
+  "unique_position": "DeepAgents最小复现框架",
+  "upgrade": "锁版本和当前API，拆分计划、子代理、文件后端测试，逐个故障注入",
+  "acceptance": "依赖版本记录、失败可恢复且不触及真实服务",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "目标任务与开发环境"
+    },
+    {
+      "id": "I02",
+      "description": "当前DeepAgents版本和官方文档"
+    },
+    {
+      "id": "I03",
+      "description": "可用模型、工具及文件权限"
+    },
+    {
+      "id": "I04",
+      "description": "预算、隔离和人工审批要求"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "先查安装版本及当前官方API，确认模型时限、规划工具、文件后端、技能扩展与流式能力，不硬编码过时函数签名"
+    },
+    {
+      "id": "S02",
+      "description": "设计任务规划、文件读写、子任务隔离、持久状态和上下文压缩；默认限定工作目录及允许的工具"
+    },
+    {
+      "id": "S03",
+      "description": "按场景选择内存、文件系统、持久存储或沙箱后端，记录存储位置及权限"
+    },
+    {
+      "id": "S04",
+      "description": "封装工具schema，编排审批/失败状态，敏感外部动作暂停；付费模型或远程资源未授权使用mock/本地测试"
+    },
+    {
+      "id": "S05",
+      "description": "编写最小代理示例、流式输出和检查点恢复；使用模拟工具测试长上下文、子任务、异常和超时"
+    },
+    {
+      "id": "S06",
+      "description": "V2差异化增强：锁版本和当前API，拆分计划、子代理、文件后端测试，逐个故障注入。"
+    },
+    {
+      "id": "S07",
+      "description": "输出结构、配置、版本和部署方式，检查模型/工具调用记录并说明未实时连接的外部服务"
+    }
+  ],
+  "outputs": [
+    "代理骨架和配置",
+    "后端与工具权限设计",
+    "本地mock测试",
+    "运行说明",
+    "差异化执行记录：DeepAgents最小复现框架；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "所有依赖API与所用版本匹配"
+    },
+    {
+      "id": "C02",
+      "description": "路径越权、无审批动作或超预算被阻止"
+    },
+    {
+      "id": "C03",
+      "description": "断点恢复与错误处理通过边界测试"
+    },
+    {
+      "id": "C04",
+      "description": "V2验收：依赖版本记录、失败可恢复且不触及真实服务。"
+    }
+  ],
+  "domain": "software-engineering",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/do-deepagents-skill",
+    "commit": "787ecabf277747dd4f14a276310a5d5d5a50b198",
+    "original_skill_paths": [
+      "SKILL.md"
+    ],
+    "source_status": "success"
+  }
+}

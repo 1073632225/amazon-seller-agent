@@ -1,0 +1,47 @@
+[
+  {
+    "number": 2,
+    "title": "智能数据分析助手",
+    "id": "claude-data-analysis",
+    "trigger": "对 CSV、Excel 或数据库导出数据进行通用探索、制图、统计和报告",
+    "role": "主流程",
+    "unique_position": "可复现统计审计",
+    "mode": "local-code"
+  },
+  {
+    "number": 6,
+    "title": "智能数据枢纽",
+    "id": "ai-data-hub",
+    "trigger": "为 AI 应用设计/搭建采集、清洗、探索和检索的数据工程底座",
+    "role": "主流程",
+    "unique_position": "可回溯数据工程合同",
+    "mode": "local-code"
+  },
+  {
+    "number": 15,
+    "title": "数据分析终极版",
+    "id": "claude-data-analysis-ultra",
+    "trigger": "为互联网业务做增长、留存、漏斗、RFM、LTV和A/B测试的综合分析",
+    "role": "主流程",
+    "unique_position": "增长、留存、漏斗与LTV联动",
+    "mode": "local-code"
+  },
+  {
+    "number": 121,
+    "title": "数据分析实战教程",
+    "id": "datalogic",
+    "trigger": "评估增长裂变策略、用户分层、因果增量与XGBoost uplift模型",
+    "role": "专用",
+    "unique_position": "增量因果与增长实战",
+    "mode": "local-code"
+  },
+  {
+    "number": 162,
+    "title": "表格数据分析对话工具",
+    "id": "claudesdk-data-chat",
+    "trigger": "用自然语言分析 CSV/Excel 数据，编写并运行分析代码后输出图表和报告",
+    "role": "适配",
+    "unique_position": "表格对话的可运行分析",
+    "mode": "local-code"
+  }
+]

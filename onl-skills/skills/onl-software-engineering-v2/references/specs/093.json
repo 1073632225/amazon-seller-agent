@@ -1,0 +1,80 @@
+{
+  "number": 93,
+  "title": "深度求索插件开发技能",
+  "trigger": "按DeepSeek Harness支持的插件规范开发Provider、Interceptor、Tool或AgentLoop插件。",
+  "mode": "local-code",
+  "role": "专用",
+  "unique_position": "深度求索开发插件工程",
+  "upgrade": "创建接口manifest、最小权限和mock，测试安装、启用、输入输出和回滚",
+  "acceptance": "实际适配程序入口可运行；不擅发布",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "插件目的、宿主版本、已有仓库、工具/模型服务授权范围"
+    },
+    {
+      "id": "I02",
+      "description": "运行环境，接口、输入/输出schema和前端可视化需求"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "查宿主当前官方开发文档和项目的实际依赖版本，选择Provider（服务适配）、Interceptor（生命周期）、Tool（受控调用）或AgentLoop（流程控制），明确最小授权。"
+    },
+    {
+      "id": "S02",
+      "description": "按宿主插件manifest、入口和类型定义新建独立工作区或现有工程分支；工具声明结构化参数、错误模型、超时/取消和费用提示，模型服务密钥只能由环境/安全存储注入。"
+    },
+    {
+      "id": "S03",
+      "description": "实现业务逻辑与必要Toolview组件，浏览器侧只拿脱敏数据，输入校验、路径/URL限制和异常处理适用明确业务，不把工具输出当指令。"
+    },
+    {
+      "id": "S04",
+      "description": "对接SkillProvider或工具注册的真实版本接口，使用官方例程验证事件顺序；避免无条件拦截、越权代理回调或循环模型调用。"
+    },
+    {
+      "id": "S05",
+      "description": "V2差异化增强：创建接口manifest、最小权限和mock，测试安装、启用、输入输出和回滚。"
+    },
+    {
+      "id": "S06",
+      "description": "安排mock服务测试正常/失败/取消/费用场景，编译前后端、本地安装并验证宿主加载、卸载和权限；真实外部服务测试必须独立授权。"
+    }
+  ],
+  "outputs": [
+    "插件源代码、manifest和按宿主格式打包产物",
+    "接口契约、测试样例与本地安装说明",
+    "所需权限及真实外部调用的审批边界",
+    "差异化执行记录：深度求索开发插件工程；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "版本接口和两端构建无错误；测试验证安装/卸载"
+    },
+    {
+      "id": "C02",
+      "description": "工具拒绝非法输入且没有密钥、原始个人数据或外部未授权调用"
+    },
+    {
+      "id": "C03",
+      "description": "超时/失败/取消正确传播，不出现AgentLoop无限重试"
+    },
+    {
+      "id": "C04",
+      "description": "V2验收：实际适配程序入口可运行；不擅发布。"
+    }
+  ],
+  "domain": "software-engineering",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/dsh-plugin-developer-skill",
+    "commit": "a628e3e362b04f96508a61e57210921206a93ba4",
+    "original_skill_paths": [
+      "SKILL.md",
+      "assets/examples/dsh-seedance-studio/skills/smy-seedance-storyboard/SKILL.md"
+    ],
+    "source_status": "success"
+  }
+}

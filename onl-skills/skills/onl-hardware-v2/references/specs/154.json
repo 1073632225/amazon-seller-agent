@@ -1,0 +1,99 @@
+{
+  "number": 154,
+  "title": "赫尔墨斯智能体终端适配",
+  "trigger": "把 AI Passport 作为本人自托管 Hermes Agent 的端侧语音/文本入口",
+  "mode": "local-code",
+  "role": "专用",
+  "unique_position": "Hermes智能终端适配",
+  "upgrade": "定义本地消息合同、鉴权、重连、文本截断和端到端隐私；不引入未批准中转",
+  "acceptance": "模拟断线、超长消息、鉴权失败有明确提示",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "AI Passport 型号及SDK"
+    },
+    {
+      "id": "I02",
+      "description": "用户已有 Hermes 服务信息及官方接口文档"
+    },
+    {
+      "id": "I03",
+      "description": "局域网连通性、交互需求、授权方式"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "核对设备能力和服务认证/协议，确定端侧和主机桥的消息边界，不经第三方中转默认"
+    },
+    {
+      "id": "S02",
+      "description": "定义会话ID、消息ID、发送/取消/重试状态、文本分片和超时，令牌通过用户安全配置提供"
+    },
+    {
+      "id": "S03",
+      "description": "实现按键输入、明确的录音状态提示、可选本地转写与文本发送；未授权不录音或上传"
+    },
+    {
+      "id": "S04",
+      "description": "实现Hermes主机端最小权限接口适配器、返回文本流及错误状态；防止重复发送同一消息"
+    },
+    {
+      "id": "S05",
+      "description": "模拟服务、延迟及断网测试，检查Unicode小屏换行、超长内容截断提示和重连"
+    },
+    {
+      "id": "S06",
+      "description": "V2差异化增强：定义本地消息合同、鉴权、重连、文本截断和端到端隐私；不引入未批准中转。"
+    },
+    {
+      "id": "S07",
+      "description": "经用户授权后在本机部署对接、实机联通验收；提供卸载与密钥轮换说明"
+    }
+  ],
+  "outputs": [
+    "设备端交互源码",
+    "Hermes连接适配层",
+    "示例脱敏配置",
+    "联通和隐私验收表",
+    "差异化执行记录：Hermes智能终端适配；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "认证凭据不进源码、日志"
+    },
+    {
+      "id": "C02",
+      "description": "录音有用户动作且取消后不传输"
+    },
+    {
+      "id": "C03",
+      "description": "超时重试使用消息ID避免重复"
+    },
+    {
+      "id": "C04",
+      "description": "未实际联通不报告接入成功"
+    },
+    {
+      "id": "C05",
+      "description": "V2验收：模拟断线、超长消息、鉴权失败有明确提示。"
+    }
+  ],
+  "domain": "hardware",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/hermes-passport",
+    "commit": "be67d1e1570b8aa562d797c65e807dc175886654",
+    "original_skill_paths": [
+      "skills/experience-pr/SKILL.md",
+      "skills/issue-suggestions/SKILL.md",
+      "skills/passport-build/SKILL.md",
+      "skills/passport-debug/SKILL.md",
+      "skills/passport-develop/SKILL.md",
+      "skills/passport-device-test/SKILL.md",
+      "skills/passport-setup/SKILL.md",
+      "skills/plays-archive/SKILL.md"
+    ],
+    "source_status": "success"
+  }
+}

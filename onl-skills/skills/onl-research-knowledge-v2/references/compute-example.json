@@ -1,0 +1,13 @@
+{
+  "claim_ids": [
+    "C1",
+    "C2"
+  ],
+  "citations": [
+    {
+      "claim_id": "C1",
+      "source": "demo",
+      "locator": "p.1"
+    }
+  ]
+}

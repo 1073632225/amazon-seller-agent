@@ -1,0 +1,96 @@
+{
+  "number": 65,
+  "title": "公众号文章视频生成器",
+  "trigger": "把用户有权改编的公众号长文转成演播厅风格竖屏短视频，保留事实和授权图像。",
+  "mode": "local-code",
+  "role": "专用",
+  "unique_position": "长文知识点短片转化",
+  "upgrade": "拆出事实主线和三段钩子，删非必要文字，用图解替代重复旁白",
+  "acceptance": "突出原文证据，播放节奏和字幕可读",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "公众号URL或文章原文（须有改编权限）"
+    },
+    {
+      "id": "I02",
+      "description": "目标长度、比例与语言"
+    },
+    {
+      "id": "I03",
+      "description": "授权原文图片/可替代素材"
+    },
+    {
+      "id": "I04",
+      "description": "配音选择"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "通过可访问合法渠道读取文章，保存标题、作者、日期和来源；页面不可达时请用户提供正文，不猜内容。"
+    },
+    {
+      "id": "S02",
+      "description": "校对事实并用独立表达提炼开场、论点、数字、比较、结尾；限定对原文引用，不复制无授权长篇文字或图片。"
+    },
+    {
+      "id": "S03",
+      "description": "构建章节场景：开场、清单、数字、比较、图像、图像组、结尾；设暖白工作室风格和顶部章节进度。"
+    },
+    {
+      "id": "S04",
+      "description": "对授权文章图像使用 contain 保持完整，必要时拆组或在留白区加说明，图片信息不得被字幕覆盖。"
+    },
+    {
+      "id": "S05",
+      "description": "利用免费可用本地 TTS/用户录音生成配音，按真实时长回写字幕和章节动画，关键词可高亮但不要影响阅读。"
+    },
+    {
+      "id": "S06",
+      "description": "V2差异化增强：拆出事实主线和三段钩子，删非必要文字，用图解替代重复旁白。"
+    },
+    {
+      "id": "S07",
+      "description": "先渲染低清测试与部分场景，确认图像比例、字体、字幕、安全区后输出竖屏工程/MP4及来源清单。"
+    }
+  ],
+  "outputs": [
+    "授权文章摘要与改编口播",
+    "章节、图像和字幕时序",
+    "Remotion/本地项目和视频",
+    "来源与权利说明",
+    "差异化执行记录：长文知识点短片转化；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "数字、归因和时间与原文对应"
+    },
+    {
+      "id": "C02",
+      "description": "无许可不复制原图或大段文字"
+    },
+    {
+      "id": "C03",
+      "description": "图像未裁切关键信息"
+    },
+    {
+      "id": "C04",
+      "description": "无收费 TTS/文章抓取接口自动调用"
+    },
+    {
+      "id": "C05",
+      "description": "V2验收：突出原文证据，播放节奏和字幕可读。"
+    }
+  ],
+  "domain": "video-production",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/wechat-article-remotion",
+    "commit": "7fdba0b52abe144cdede1b3938c9fa32c38fa97b",
+    "original_skill_paths": [
+      "SKILL.md"
+    ],
+    "source_status": "success"
+  }
+}

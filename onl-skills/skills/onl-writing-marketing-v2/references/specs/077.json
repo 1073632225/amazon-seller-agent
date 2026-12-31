@@ -1,0 +1,80 @@
+{
+  "number": 77,
+  "title": "多语言翻译技能合集",
+  "trigger": "为静态HTML/Markdown站点或框架源代码实施增量国际化和本地化。",
+  "mode": "local-code",
+  "role": "专用",
+  "unique_position": "多语言术语与本地化QA",
+  "upgrade": "建立术语表、占位符、特殊符号和语言地区规则，回译高风险句",
+  "acceptance": "翻译键值、数字、变量与包结构不丢失",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "源文件目录、源语言、目标语言与区域、术语表"
+    },
+    {
+      "id": "I02",
+      "description": "现有框架/i18n方案、需保留的代码和文件、输出方式"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "识别工程类型：静态站模式处理可见内容、alt、title、SEO和本地链接；框架模式先定位已有locale字典、模板字符串和组件，使用原生i18n方式管理键值。"
+    },
+    {
+      "id": "S02",
+      "description": "提取待翻译字符串，记录稳定路径/键、源文hash和上下文，保护代码块、frontmatter结构、变量占位符、URL、命令、品牌名及HTML标签。"
+    },
+    {
+      "id": "S03",
+      "description": "先翻译术语表和少量代表页，选择符合目标地区的日期、数字、货币、复数与敬语规则；对新或变化字符串增量翻译，保留审校过的旧值。"
+    },
+    {
+      "id": "S04",
+      "description": "静态站生成语言目录和语言切换、canonical/hreflang；框架项目补齐locale资源、回退逻辑与必要动态文本绑定，不直接翻译源代码标识符。"
+    },
+    {
+      "id": "S05",
+      "description": "V2差异化增强：建立术语表、占位符、特殊符号和语言地区规则，回译高风险句。"
+    },
+    {
+      "id": "S06",
+      "description": "运行构建/格式检查和链接检查，验证变量数量、语言切换、中文编码、RTL（如需）与溢出；交付翻译差异、未完成字符串和术语表。"
+    }
+  ],
+  "outputs": [
+    "本地化HTML/Markdown或框架i18n资源",
+    "术语表与翻译状态清单",
+    "可重跑增量记录、编译与链接测试报告",
+    "差异化执行记录：多语言术语与本地化QA；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "源和目标占位符、代码块、链接和标签数一致"
+    },
+    {
+      "id": "C02",
+      "description": "不存在缺失locale key或翻译覆盖用户原文件"
+    },
+    {
+      "id": "C03",
+      "description": "目标地区格式和术语准确，多语言页面构建成功"
+    },
+    {
+      "id": "C04",
+      "description": "V2验收：翻译键值、数字、变量与包结构不丢失。"
+    }
+  ],
+  "domain": "writing-marketing",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/i18n-helper-skills",
+    "commit": "e8032c118e9bb76fe9d21e8d43eceef096833fa8",
+    "original_skill_paths": [
+      "skills/html-i18n/SKILL.md",
+      "skills/i18n-helper/SKILL.md"
+    ],
+    "source_status": "success"
+  }
+}

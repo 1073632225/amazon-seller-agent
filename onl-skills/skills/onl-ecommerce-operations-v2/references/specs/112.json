@@ -1,0 +1,88 @@
+{
+  "number": 112,
+  "title": "亚马逊竞品详情页穿透分析",
+  "trigger": "以ASIN、关键词或类目触发亚马逊Listing、市场、评论和关键词深度调研",
+  "mode": "hybrid",
+  "role": "专用",
+  "unique_position": "Amazon Listing缺口与对照",
+  "upgrade": "选择同规格竞品和替代品，按功能、图组、价值表达、用户异议建立对照，产出独立改版试验",
+  "acceptance": "同款/替代款分开，改版策略不虚构功能",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "ASIN/关键词/类目及站点，变体"
+    },
+    {
+      "id": "I02",
+      "description": "自有产品成本、包装；公开或授权数据"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "按任务分为ASIN穿透、类目筛选、关键词分群、选品机会、评论诊断五种，可串联执行"
+    },
+    {
+      "id": "S02",
+      "description": "读取Amazon公开详情或用户授权数据，分离商品信息、变体、历史销量估算、广告与实际订单"
+    },
+    {
+      "id": "S03",
+      "description": "拆解标题、五点、A+、图片表达及卖点证据，按用户需求建立文案差距表"
+    },
+    {
+      "id": "S04",
+      "description": "建立关键词族及意图、相关程度、竞争覆盖，查询量未知不伪造；只用真实采样评论统计正负主题与差评痛点"
+    },
+    {
+      "id": "S05",
+      "description": "从同类样本提取售价、评分、评论、竞争与月销售信号，对盈利按ACOS30%基准及净利≥20%评估，判定是否值得验证"
+    },
+    {
+      "id": "S06",
+      "description": "V2差异化增强：选择同规格竞品和替代品，按功能、图组、价值表达、用户异议建立对照，产出独立改版试验。"
+    },
+    {
+      "id": "S07",
+      "description": "按ASIN、站点、日期归档Markdown及必要的CSV/HTML原始证据，付费数据接口先询问"
+    }
+  ],
+  "outputs": [
+    "Listing结构对照",
+    "关键词分群表与评论痛点",
+    "类目/选品报告",
+    "可追溯归档",
+    "差异化执行记录：Amazon Listing缺口与对照；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "子体和父体不可混淆；不把BSR估算说成真实销售"
+    },
+    {
+      "id": "C02",
+      "description": "关键词搜索量与日期、站点对应"
+    },
+    {
+      "id": "C03",
+      "description": "不凭相同功能判断同款或无专利风险"
+    },
+    {
+      "id": "C04",
+      "description": "V2验收：同款/替代款分开，改版策略不虚构功能。"
+    }
+  ],
+  "domain": "ecommerce-operations",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/claudesdk-amazon-chat",
+    "commit": "d69024085026ce07640c800042dce419d2b0a6c2",
+    "original_skill_paths": [
+      ".claude/skills/amazon-analyse/SKILL.md",
+      ".claude/skills/category-selection/SKILL.md",
+      ".claude/skills/keyword-research/SKILL.md",
+      ".claude/skills/product-research/SKILL.md",
+      ".claude/skills/review-analysis/SKILL.md"
+    ],
+    "source_status": "success"
+  }
+}

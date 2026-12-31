@@ -1,0 +1,92 @@
+{
+  "number": 153,
+  "title": "微型设备应用开发技能",
+  "trigger": "在 ESP-Mosaico 上编写应用或固件，优先低成本模拟验收再构建上机",
+  "mode": "local-code",
+  "role": "主流程",
+  "unique_position": "ESP-Mosaico通用应用工程",
+  "upgrade": "确定SDK、芯片、屏幕、输入与分区，逐个验证最小样例、资源预算和回滚",
+  "acceptance": "编译与模拟结果分开，未授权不刷机",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "ESP-Mosaico实际板型与SDK/工具链版本"
+    },
+    {
+      "id": "I02",
+      "description": "应用功能、输入输出与性能约束"
+    },
+    {
+      "id": "I03",
+      "description": "现有源码和设备访问权"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "读取本机工程与板卡资料，锁定目标芯片、SDK、分区、屏幕、存储、网络和输入能力，禁止猜测硬件参数"
+    },
+    {
+      "id": "S02",
+      "description": "将UI、业务状态、设备适配逻辑拆层，抽离可本地运行的纯逻辑；用 mock 替代硬件 I/O"
+    },
+    {
+      "id": "S03",
+      "description": "先写小规模单测和模拟器脚本，覆盖输入、边界、断网、重启和消息状态"
+    },
+    {
+      "id": "S04",
+      "description": "作编译静态检查、内存和资源尺寸估算，预防阻塞UI、越界、分区不匹配等常见问题"
+    },
+    {
+      "id": "S05",
+      "description": "通过低成本检查后才完整构建固件；记录构建版本与产物摘要"
+    },
+    {
+      "id": "S06",
+      "description": "V2差异化增强：确定SDK、芯片、屏幕、输入与分区，逐个验证最小样例、资源预算和回滚。"
+    },
+    {
+      "id": "S07",
+      "description": "只有设备匹配、备份和回滚方案明确且获用户允许时才烧录，执行真实上机验收；记录未测硬件限制"
+    }
+  ],
+  "outputs": [
+    "本地应用/固件源代码",
+    "模拟与单测记录",
+    "构建产物及哈希",
+    "设备验证和回滚方案",
+    "差异化执行记录：ESP-Mosaico通用应用工程；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "工具链及驱动与实际硬件版本一致"
+    },
+    {
+      "id": "C02",
+      "description": "核心状态机通过异常测试"
+    },
+    {
+      "id": "C03",
+      "description": "烧录前备份与授权，不泄露WiFi令牌"
+    },
+    {
+      "id": "C04",
+      "description": "未实测明确写未实测"
+    },
+    {
+      "id": "C05",
+      "description": "V2验收：编译与模拟结果分开，未授权不刷机。"
+    }
+  ],
+  "domain": "hardware",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/esp-mosaico-app-development-skill",
+    "commit": "a2d994b7a51aa7013f89c854cbd3bdb21200410e",
+    "original_skill_paths": [
+      "SKILL.md"
+    ],
+    "source_status": "success"
+  }
+}

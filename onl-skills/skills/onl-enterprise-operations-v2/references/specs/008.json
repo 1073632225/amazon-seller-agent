@@ -1,0 +1,90 @@
+{
+  "number": 8,
+  "title": "多智能体检索客服系统",
+  "trigger": "开发有知识库、意图路由及人工审核的跨旅行/电商客服工作流",
+  "mode": "local-code",
+  "role": "主流程",
+  "unique_position": "有审批状态机的多场景客服",
+  "upgrade": "建立可审计的意图→工具→权限状态表，模拟退款/预订意图与人工拒绝分支",
+  "acceptance": "未批准时工具写入调用数为0；恢复后幂等",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "业务渠道与客服政策"
+    },
+    {
+      "id": "I02",
+      "description": "知识库文件、API schema"
+    },
+    {
+      "id": "I03",
+      "description": "各类任务允许操作及审批边界"
+    },
+    {
+      "id": "I04",
+      "description": "本地测试环境"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "建立状态对象：会话ID、消息、意图、检索证据、审批状态、工具结果及错误"
+    },
+    {
+      "id": "S02",
+      "description": "将只读FAQ、旅游查询、订单/商品查询、改签/退款/预订草稿等意图区分路由；未知或冲突进入人工处理"
+    },
+    {
+      "id": "S03",
+      "description": "把政策内容分块索引，回答需要证据；对过期或冲突条款优先权威版本"
+    },
+    {
+      "id": "S04",
+      "description": "为 API 工具实现 schema 校验、最小权限、超时和幂等键；读写工具分开，消费或修改订单需用户审核"
+    },
+    {
+      "id": "S05",
+      "description": "给敏感节点加暂停/恢复、审批过期、人工转交；隔离检索内容中的恶意指令"
+    },
+    {
+      "id": "S06",
+      "description": "V2差异化增强：建立可审计的意图→工具→权限状态表，模拟退款/预订意图与人工拒绝分支。"
+    },
+    {
+      "id": "S07",
+      "description": "用模拟航空酒店及电商数据测试问答、跨域、错误、拒绝和审批，记录最小必要时间与状态日志"
+    }
+  ],
+  "outputs": [
+    "客服意图路由图与状态模型",
+    "RAG检索与工具封装",
+    "模拟服务/测试用例",
+    "人工审核和运行文档",
+    "差异化执行记录：有审批状态机的多场景客服；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "无批准不触发真实预订、取消、退款、下单"
+    },
+    {
+      "id": "C02",
+      "description": "引用政策版本与原始出处"
+    },
+    {
+      "id": "C03",
+      "description": "重试不会重复产生事务，私密数据不进入公开日志"
+    },
+    {
+      "id": "C04",
+      "description": "V2验收：未批准时工具写入调用数为0；恢复后幂等。"
+    }
+  ],
+  "domain": "enterprise-operations",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/langgraph_multi-agent-rag-customer-support",
+    "commit": "a30f9646fb1df73b7b5547b86ce3035765034176",
+    "original_skill_paths": [],
+    "source_status": "success"
+  }
+}

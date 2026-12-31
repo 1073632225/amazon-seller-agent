@@ -1,0 +1,95 @@
+{
+  "number": 22,
+  "title": "社媒调研智能体",
+  "trigger": "跨 TikTok、抖音、Reddit 等社媒分析舆情、产品需求与竞品",
+  "mode": "hybrid",
+  "role": "主流程",
+  "unique_position": "社媒舆情与趋势采样",
+  "upgrade": "建立统一证据ID、平台独立热度分数与作者复用簇，再比较时间增量",
+  "acceptance": "同一个素材转发不得重复计算独立需求",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "调研主题、地区、语言和日期"
+    },
+    {
+      "id": "I02",
+      "description": "目标平台与样本上限"
+    },
+    {
+      "id": "I03",
+      "description": "授权的公开帖子或用户文件"
+    },
+    {
+      "id": "I04",
+      "description": "期望趋势和报告字段"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "建立同义词、品牌、事件与竞品词，确定每个平台检索时间范围和采样方式，记录地区可见性差异"
+    },
+    {
+      "id": "S02",
+      "description": "在免费公开界面或授权数据源按平台采集可见帖子、发帖时间、互动及链接，避免自动付费或越权"
+    },
+    {
+      "id": "S03",
+      "description": "去重转载和近重复内容，标广告/合集与用户自发内容；对原创账号及内容类型分组"
+    },
+    {
+      "id": "S04",
+      "description": "按正/负/中性及痛点、功能需求、购买询问、反对意见标注证据，跨平台用内部占比和时间趋势而不混合原始热度"
+    },
+    {
+      "id": "S05",
+      "description": "交叉验证热点与独立创作者重复出现，若研究商品区分视频点赞、收藏、分享与真实成交；给出反例及未覆盖平台"
+    },
+    {
+      "id": "S06",
+      "description": "V2差异化增强：建立统一证据ID、平台独立热度分数与作者复用簇，再比较时间增量。"
+    },
+    {
+      "id": "S07",
+      "description": "生成舆情雷达、增长变化、证据和可执行跟进对象及条件，无有效样本时明确阻塞"
+    }
+  ],
+  "outputs": [
+    "帖子证据库",
+    "平台与日期分组趋势图",
+    "情绪/痛点/竞品矩阵",
+    "有来源的研究简报",
+    "差异化执行记录：社媒舆情与趋势采样；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "同一视频或跨平台转载不得充当独立证据"
+    },
+    {
+      "id": "C02",
+      "description": "采样窗口和缺失指标明确"
+    },
+    {
+      "id": "C03",
+      "description": "未获授权不抓私密评论或使用收费API"
+    },
+    {
+      "id": "C04",
+      "description": "V2验收：同一个素材转发不得重复计算独立需求。"
+    }
+  ],
+  "domain": "market-research",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/social_research_agent",
+    "commit": "2c91fc0496aada07e33d954f9c4e730bcfe20aaf",
+    "original_skill_paths": [
+      ".claude/skills/citations/SKILL.md",
+      ".claude/skills/deep-research/SKILL.md",
+      ".claude/skills/research-subagent/SKILL.md",
+      ".claude/skills/tikhub-api-helper/SKILL.md"
+    ],
+    "source_status": "success"
+  }
+}

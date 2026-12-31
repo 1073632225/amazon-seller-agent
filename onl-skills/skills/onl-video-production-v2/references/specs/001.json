@@ -1,0 +1,90 @@
+{
+  "number": 1,
+  "title": "智能定格动画生成器",
+  "trigger": "把一张角色或产品照片变成可编辑的连续定格动画/GIF",
+  "mode": "hybrid",
+  "role": "专用",
+  "unique_position": "可编辑定格帧与动作连续性",
+  "upgrade": "为每个关键姿态建立轮廓锚点和帧差阈值，先试3帧再选本地变换或真正生成；输出可替换帧清单",
+  "acceptance": "首尾构图一致、循环无突跳、实际帧率与时长复核",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "自有或获授权图片"
+    },
+    {
+      "id": "I02",
+      "description": "动作起点终点、帧数与时长"
+    },
+    {
+      "id": "I03",
+      "description": "目标尺寸与背景约束"
+    },
+    {
+      "id": "I04",
+      "description": "可选已授权图像生成服务"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "分析参考图中人物、物体轮廓、视角和光线，建立不变的角色/产品描述"
+    },
+    {
+      "id": "S02",
+      "description": "先画首尾关键姿态，再按动作轨迹插入中间姿态；标注每帧序号、变化区域与保持区域"
+    },
+    {
+      "id": "S03",
+      "description": "简单平移旋转可用本地 Pillow 实现；真实姿态变化须使用已授权图像模型，先估算每轮费用并等待同意才提交"
+    },
+    {
+      "id": "S04",
+      "description": "固定画布与参考图，逐批生成或变换，保留失败帧并允许替换、删帧、重排，避免全片重做"
+    },
+    {
+      "id": "S05",
+      "description": "校正帧尺寸、颜色与位置，制作低清预览；在 1–30 FPS 中按期望时长选择帧率并导出 GIF/可选 MP4"
+    },
+    {
+      "id": "S06",
+      "description": "V2差异化增强：为每个关键姿态建立轮廓锚点和帧差阈值，先试3帧再选本地变换或真正生成；输出可替换帧清单。"
+    },
+    {
+      "id": "S07",
+      "description": "交付帧目录和顺序清单，说明本地几何动画不等于真人动态生成"
+    }
+  ],
+  "outputs": [
+    "编号图像帧",
+    "帧时间轴",
+    "GIF 预览或成片",
+    "可编辑帧序清单",
+    "差异化执行记录：可编辑定格帧与动作连续性；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "解码 GIF 核对实际帧数、循环与时长"
+    },
+    {
+      "id": "C02",
+      "description": "逐帧检查轮廓一致性、闪烁与错位"
+    },
+    {
+      "id": "C03",
+      "description": "无授权模型时仅提供可执行本地方式并标明效果边界"
+    },
+    {
+      "id": "C04",
+      "description": "V2验收：首尾构图一致、循环无突跳、实际帧率与时长复核。"
+    }
+  ],
+  "domain": "video-production",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/ai-make-face-meme",
+    "commit": "166ad0b7d2b15841bae4e223fbc057cf7cabfa80",
+    "original_skill_paths": [],
+    "source_status": "success"
+  }
+}

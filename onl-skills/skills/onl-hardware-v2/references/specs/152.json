@@ -1,0 +1,99 @@
+{
+  "number": 152,
+  "title": "全球网络电台浏览器",
+  "trigger": "为 AI Passport 设计全球网络电台发现、筛选、收藏与播放界面",
+  "mode": "local-code",
+  "role": "专用",
+  "unique_position": "全球电台元数据检索",
+  "upgrade": "按国家、语言和标签做分页、收藏、缓存淘汰；不保证所有流都可播",
+  "acceptance": "低内存与断网模拟，坏条目自动失效",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "AI Passport设备型号、固件能力"
+    },
+    {
+      "id": "I02",
+      "description": "radio-browser.info公开目录文档"
+    },
+    {
+      "id": "I03",
+      "description": "国家、语言、节目类别偏好"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "以官方公开目录为元数据源，设计按国别、语言、标签和站名查询及分页；控制速率，不声称所有台都可播"
+    },
+    {
+      "id": "S02",
+      "description": "建立频道结构（UUID、名称、国别、标签、流格式、来源），过滤重复和标记格式不支持者，允许添加用户授权频道"
+    },
+    {
+      "id": "S03",
+      "description": "制作三键列表、收藏、搜索筛选、播放状态和失败提示，收藏用本地小文件存储"
+    },
+    {
+      "id": "S04",
+      "description": "根据设备音频协议实现用户选择后播放路径及超时重连；默认只查询目录，不在研究阶段抓取受保护音乐"
+    },
+    {
+      "id": "S05",
+      "description": "使用本地生成音或用户拥有的测试流验证状态机及资源占用，模拟目录断网和损坏记录"
+    },
+    {
+      "id": "S06",
+      "description": "V2差异化增强：按国家、语言和标签做分页、收藏、缓存淘汰；不保证所有流都可播。"
+    },
+    {
+      "id": "S07",
+      "description": "生成可编译代码、部署与重置方法；硬件可用且获准安装后才实测"
+    }
+  ],
+  "outputs": [
+    "播放器源码与目录接入模块",
+    "频道元数据与收藏配置",
+    "离线/网络异常测试报告",
+    "设备部署说明",
+    "差异化执行记录：全球电台元数据检索；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "可用台数不凭目录总量推断"
+    },
+    {
+      "id": "C02",
+      "description": "三键浏览和收藏操作可逆"
+    },
+    {
+      "id": "C03",
+      "description": "只做目录研究与授权音频测试，不获取或分发受保护音乐"
+    },
+    {
+      "id": "C04",
+      "description": "网络故障不丢收藏状态"
+    },
+    {
+      "id": "C05",
+      "description": "V2验收：低内存与断网模拟，坏条目自动失效。"
+    }
+  ],
+  "domain": "hardware",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/ai-passport-radio-browser",
+    "commit": "ecfae587a8fe7773b887305e4d00602b917eabca",
+    "original_skill_paths": [
+      "skills/experience-pr/SKILL.md",
+      "skills/issue-suggestions/SKILL.md",
+      "skills/passport-build/SKILL.md",
+      "skills/passport-debug/SKILL.md",
+      "skills/passport-develop/SKILL.md",
+      "skills/passport-device-test/SKILL.md",
+      "skills/passport-setup/SKILL.md",
+      "skills/plays-archive/SKILL.md"
+    ],
+    "source_status": "success"
+  }
+}

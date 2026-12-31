@@ -1,0 +1,99 @@
+{
+  "number": 56,
+  "title": "智能体开发套件技能",
+  "trigger": "把现有 Skill 封装为可被 Web UI/外部程序使用的 Claude Agent SDK 应用。",
+  "mode": "local-code",
+  "role": "专用",
+  "unique_position": "智能体SDK接入与能力边界",
+  "upgrade": "建立模型、流式调用和工具契约适配层，并模拟异常响应",
+  "acceptance": "输出消息、工具参数、错误处理接口一致",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "已授权 Skill 文件/业务规则"
+    },
+    {
+      "id": "I02",
+      "description": "用户故事与请求/响应格式"
+    },
+    {
+      "id": "I03",
+      "description": "已有 SDK 版本和运行环境"
+    },
+    {
+      "id": "I04",
+      "description": "身份、工具、预算及部署约束"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "逐段审阅现有技能，分拆工作流指令、工具可执行部分和数据权限；Skill 是任务规范，不等于 MCP Tool 或独立服务。"
+    },
+    {
+      "id": "S02",
+      "description": "依据官方 SDK 当前文档选取 Agent loop、Skill 加载、Session、工具调用方式，明确工具访问和事件类型。"
+    },
+    {
+      "id": "S03",
+      "description": "设计后端 Express/Python 等适合项目的 API 与前端会话界面，实现流式消息（WebSocket/SSE 二选一）、取消和授权确认。"
+    },
+    {
+      "id": "S04",
+      "description": "工具调用先校验 schema 和权限，使用环境变量保存密钥，日志遮蔽令牌/私密内容；本地默认 mock 外部服务。"
+    },
+    {
+      "id": "S05",
+      "description": "执行端到端测试：普通问题、多轮、工具错误、用户拒绝、断线重连、并发隔离、超时和取消。"
+    },
+    {
+      "id": "S06",
+      "description": "V2差异化增强：建立模型、流式调用和工具契约适配层，并模拟异常响应。"
+    },
+    {
+      "id": "S07",
+      "description": "生成可运行工程、依赖锁和说明，展示实际测试结果；未配商业 API 则不宣称完整线上能力。"
+    }
+  ],
+  "outputs": [
+    "技能封装设计",
+    "可启动 Web API 和最小前端",
+    "会话/工具事件文档",
+    "端到端测试与部署说明",
+    "差异化执行记录：智能体SDK接入与能力边界；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "实际版本支持技能加载方式"
+    },
+    {
+      "id": "C02",
+      "description": "权限检测先于有副作用的工具"
+    },
+    {
+      "id": "C03",
+      "description": "无密钥入库、跨会话不泄露数据"
+    },
+    {
+      "id": "C04",
+      "description": "付费 API 和公网上线另需授权"
+    },
+    {
+      "id": "C05",
+      "description": "V2验收：输出消息、工具参数、错误处理接口一致。"
+    }
+  ],
+  "domain": "software-engineering",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/claudesdk-skill",
+    "commit": "3d444d5389255ac7de540fe83f13b98f0ad5f295",
+    "original_skill_paths": [
+      ".claude/skills/claude-agent-sdk/SKILL.md",
+      ".claude/skills/claude-agent-sdk/scripts/research-agent/.claude/skills/executive-briefing/SKILL.md",
+      ".claude/skills/claude-agent-sdk/scripts/research-agent/.claude/skills/pdf/SKILL.md",
+      "tikhub-chat/.claude/skills/tikhub-api-helper/SKILL.md"
+    ],
+    "source_status": "success"
+  }
+}

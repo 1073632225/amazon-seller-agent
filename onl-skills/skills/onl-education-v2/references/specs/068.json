@@ -1,0 +1,89 @@
+{
+  "number": 68,
+  "title": "互动教学技能套件",
+  "trigger": "将化学、物理、几何题目或科普概念制作成可交互教学网页。",
+  "mode": "hybrid",
+  "role": "主流程",
+  "unique_position": "互动课程任务与反馈",
+  "upgrade": "设置学习目标、前测、操作、反馈、迁移题；每关需可比较学习结果",
+  "acceptance": "错误回答有解释并能纠正，不只显示对错",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "学生年级与知识点、原题文字或图片（也可指定随机题）"
+    },
+    {
+      "id": "I02",
+      "description": "交付语言、难度、希望展示的参数和课堂时长"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "提取题目已知量、未知量、单位和适用前提；图片题先人工/视觉复核OCR，随机题先生成可解的数据并验算。"
+    },
+    {
+      "id": "S02",
+      "description": "选择八种路线之一：化学微观3D/步进课程、物理2D/3D、平面/立体/解析几何或单页科普；按涉及的空间维度与教学目的选择，不能为了炫技全用3D。"
+    },
+    {
+      "id": "S03",
+      "description": "建立数学/物理/化学计算模型；解析几何和精确数值可用SymPy校验，反应演示核对配平与原子守恒。以概念讲解、预测、动手、验证、总结组织步进。"
+    },
+    {
+      "id": "S04",
+      "description": "用Canvas或SVG构建2D图形，Three.js构建必要3D；加入可访问的滑块、播放/暂停、复位、数值与单位同步显示、帮助提示。公式以KaTeX或可靠等效方案渲染。"
+    },
+    {
+      "id": "S05",
+      "description": "生成自包含HTML并尽量本地打包依赖；仅在授权情况下部署。给用户提供操作说明、简短习题和答案。"
+    },
+    {
+      "id": "S06",
+      "description": "V2差异化增强：设置学习目标、前测、操作、反馈、迁移题；每关需可比较学习结果。"
+    },
+    {
+      "id": "S07",
+      "description": "在浏览器逐一拖动边界值，验证状态更新、求解结果、复位和手机屏幕布局。"
+    }
+  ],
+  "outputs": [
+    "可双击运行的互动HTML教学页",
+    "数学或科学模型说明、交互参数表、测验与参考答案",
+    "差异化执行记录：互动课程任务与反馈；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "初始和极端滑块值满足适用公式与单位关系"
+    },
+    {
+      "id": "C02",
+      "description": "几何3D旋转不改变物理量，化学原子数量/电荷一致"
+    },
+    {
+      "id": "C03",
+      "description": "网络断开时核心课程可用，按钮有名称且键盘可操作"
+    },
+    {
+      "id": "C04",
+      "description": "V2验收：错误回答有解释并能纠正，不只显示对错。"
+    }
+  ],
+  "domain": "education",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/edulab",
+    "commit": "1bb4dd30c435216f6ab23cb9da5f0e9fa7c01926",
+    "original_skill_paths": [
+      "skills/edu-analytic-geometry/SKILL.md",
+      "skills/edu-chem-reaction/SKILL.md",
+      "skills/edu-chem-tutorial/SKILL.md",
+      "skills/edu-physics-3d/SKILL.md",
+      "skills/edu-physics/SKILL.md",
+      "skills/edu-plane-geometry/SKILL.md",
+      "skills/edu-sci-viz/SKILL.md",
+      "skills/edu-solid-geometry/SKILL.md"
+    ],
+    "source_status": "success"
+  }
+}

@@ -1,0 +1,299 @@
+[
+  {
+    "number": 1,
+    "title": "智能定格动画生成器",
+    "id": "ai-stop-motion",
+    "trigger": "把一张角色或产品照片变成可编辑的连续定格动画/GIF",
+    "role": "专用",
+    "unique_position": "可编辑定格帧与动作连续性",
+    "mode": "hybrid"
+  },
+  {
+    "number": 7,
+    "title": "英语播客视频生成器",
+    "id": "ai-generated-english-podcast-videos",
+    "trigger": "把文章改编成英语双人播客并合成为有字幕的横屏或竖屏视频",
+    "role": "专用",
+    "unique_position": "英语双人播客对白及声画同步",
+    "mode": "hybrid"
+  },
+  {
+    "number": 29,
+    "title": "字节视频模型分镜提示词对话助手",
+    "id": "seedance-prompt-chat",
+    "trigger": "把图片、视频参考或创意改写成 Seedance 2.0 分镜、续写和剧情编辑提示词",
+    "role": "专用",
+    "unique_position": "字节视频模型续写与局部编辑",
+    "mode": "native-workflow"
+  },
+  {
+    "number": 30,
+    "title": "故事转视频分镜工作流",
+    "id": "seedance2-storyboard-generator",
+    "trigger": "将小说或原创故事改编为多集连续视频脚本、资产表和 Seedance 多段提示词",
+    "role": "主流程",
+    "unique_position": "故事连续多集分镜制片",
+    "mode": "native-workflow"
+  },
+  {
+    "number": 38,
+    "title": "超帧视频修复工具",
+    "id": "hyperframes-fix",
+    "trigger": "当用户要快速制作中文资讯风短视频、公众号内容转视频或横竖屏动态画面。",
+    "role": "专用",
+    "unique_position": "HyperFrames资讯动态模板",
+    "mode": "local-code"
+  },
+  {
+    "number": 63,
+    "title": "播客短视频生成器",
+    "id": "podcast-shorts-remotion",
+    "trigger": "将用户授权的播客、讲解音频或配音稿变成有动态排版和中文字幕的竖屏视频。",
+    "role": "专用",
+    "unique_position": "已有播客音频切片制作",
+    "mode": "local-code"
+  },
+  {
+    "number": 64,
+    "title": "手绘日记漫画视频生成器",
+    "id": "story-handdrawn-remotion",
+    "trigger": "把原创/授权中文故事或手绘稿做成文字→线稿→彩色的手绘日记动画。",
+    "role": "专用",
+    "unique_position": "手绘日记叙事",
+    "mode": "local-code"
+  },
+  {
+    "number": 65,
+    "title": "公众号文章视频生成器",
+    "id": "wechat-article-remotion",
+    "trigger": "把用户有权改编的公众号长文转成演播厅风格竖屏短视频，保留事实和授权图像。",
+    "role": "专用",
+    "unique_position": "长文知识点短片转化",
+    "mode": "local-code"
+  },
+  {
+    "number": 67,
+    "title": "剪纸分层动画生成器",
+    "id": "paper-cutout-remotion",
+    "trigger": "把故事/诗词做成有真实分层遮挡和连续运动的剪纸风动画。",
+    "role": "专用",
+    "unique_position": "剪纸分层动画",
+    "mode": "local-code"
+  },
+  {
+    "number": 73,
+    "title": "视频技能工具包",
+    "id": "video-skills-toolkit",
+    "trigger": "从脚本或资料生成Remotion短视频流水线，支持口播、文章、数学证明、剪纸、手绘和字幕提取。",
+    "role": "主流程",
+    "unique_position": "通用视频工具链路由与拼接",
+    "mode": "local-code"
+  },
+  {
+    "number": 81,
+    "title": "字节视频模型广告制作助手",
+    "id": "seedance-prompt-ads",
+    "trigger": "制作适配Seedance 2.0品牌广告或带货广告的原创视频提示词与分镜。",
+    "role": "专用",
+    "unique_position": "视频广告结构与卖点测试",
+    "mode": "native-workflow"
+  },
+  {
+    "number": 82,
+    "title": "故事手绘视频生成器",
+    "id": "story-handdrawn-video",
+    "trigger": "将原创故事和英文知识点生成竖屏手绘叙事视频或英文教材式短片。",
+    "role": "专用",
+    "unique_position": "原创手绘叙事短片",
+    "mode": "hybrid"
+  },
+  {
+    "number": 88,
+    "title": "上美影风格短剧生成器",
+    "id": "smy-seedance-storyboard",
+    "trigger": "为原创故事设计中国传统手绘动画气质的短剧剧本、角色资产与连续视频分镜。",
+    "role": "专用",
+    "unique_position": "原创传统平面动画分镜",
+    "mode": "native-workflow"
+  },
+  {
+    "number": 89,
+    "title": "带货爆款视频复刻器",
+    "id": "ecom-video-seedance-prompt",
+    "trigger": "拆解参考电商视频的结构与有效沟通手法，为自己的产品重新设计带货视频提示词。",
+    "role": "专用",
+    "unique_position": "带货视频结构解构与差异化重创",
+    "mode": "hybrid"
+  },
+  {
+    "number": 95,
+    "title": "白板讲解动画",
+    "id": "whiteboard-explainer",
+    "trigger": "创作讲到哪画到哪的白板手写讲解动画，支持连续单画布或多页故事版。",
+    "role": "专用",
+    "unique_position": "白板概念图解节奏",
+    "mode": "local-code"
+  },
+  {
+    "number": 96,
+    "title": "字节视频模型分镜提示词助手",
+    "id": "make-prompt-seedance2",
+    "trigger": "把产品图、创作意向或授权参考视频转换为可直接用的Seedance 2.0分镜提示词。",
+    "role": "专用",
+    "unique_position": "单镜头生成提示词工程",
+    "mode": "native-workflow"
+  },
+  {
+    "number": 99,
+    "title": "轻量视频复刻工具",
+    "id": "video-clone-lite",
+    "trigger": "以参考视频的传播结构为启发，换成自己的商品与独立画面制作带货短片。",
+    "role": "专用",
+    "unique_position": "授权素材节奏与构图分析",
+    "mode": "hybrid"
+  },
+  {
+    "number": 105,
+    "title": "字节视频模型脚本分镜对话应用",
+    "id": "claudesdk-seedance-chat",
+    "trigger": "用对话将题材、小说或大纲转成Seedance视频脚本、分镜和制作提示词",
+    "role": "适配",
+    "unique_position": "可多轮编辑的视频分镜工作台",
+    "mode": "native-workflow"
+  },
+  {
+    "number": 114,
+    "title": "乐高积木动画制片技能",
+    "id": "lego-cinematic-remix",
+    "trigger": "将原创或授权故事拍成积木玩具质感的电影短片分镜和制作包",
+    "role": "专用",
+    "unique_position": "积木电影制片与镜头设计",
+    "mode": "hybrid"
+  },
+  {
+    "number": 118,
+    "title": "小黑动画视频导演",
+    "id": "directing-xiaohei-videos",
+    "trigger": "把抽象知识主题制作成简笔黑色原创角色手绘动画的导演方案及竖屏讲解视频",
+    "role": "专用",
+    "unique_position": "原创简笔角色科普导演",
+    "mode": "hybrid"
+  },
+  {
+    "number": 126,
+    "title": "手绘讲解动画视频",
+    "id": "whiteboard-teacher-video",
+    "trigger": "把讲解稿变成逐笔绘图、文字同步出现的可反复修改白板教学视频",
+    "role": "专用",
+    "unique_position": "SVG逐笔可重渲制片",
+    "mode": "local-code"
+  },
+  {
+    "number": 127,
+    "title": "真人实拍短剧分镜器",
+    "id": "seedance-storyboard-generator-realman",
+    "trigger": "为写实真人短剧生成剧本、资产、电影分镜和可执行视频提示词",
+    "role": "专用",
+    "unique_position": "原创写实真人剧情导演",
+    "mode": "native-workflow"
+  },
+  {
+    "number": 130,
+    "title": "漫画故事视频工具",
+    "id": "comic-story-video",
+    "trigger": "把故事做成60–90秒竖屏走读漫画动画，带描线效果、对白气泡和同步旁白",
+    "role": "专用",
+    "unique_position": "竖屏走读漫画连续剧",
+    "mode": "hybrid"
+  },
+  {
+    "number": 131,
+    "title": "真人感肖像视频",
+    "id": "realistic-portrait-video",
+    "trigger": "根据人物照片制作真人质感图生视频提示词或多镜头短片全流程方案",
+    "role": "专用",
+    "unique_position": "授权人像图生真人动态",
+    "mode": "hybrid"
+  },
+  {
+    "number": 132,
+    "title": "手绘讲解微动效视频",
+    "id": "whiteboard-teacher-video-motion",
+    "trigger": "制作SVG逐笔绘制且叠加GIF微动效的可确定性白板讲解视频",
+    "role": "专用",
+    "unique_position": "SVG白板叠加局部运动",
+    "mode": "local-code"
+  },
+  {
+    "number": 142,
+    "title": "汉风工笔动画分镜器",
+    "id": "han-gongbi-seedance-storyboard",
+    "trigger": "把故事改编成原创绢本工笔重彩风动画分镜，适合国风叙事与动画短剧",
+    "role": "专用",
+    "unique_position": "原创汉风重彩动画",
+    "mode": "native-workflow"
+  },
+  {
+    "number": 143,
+    "title": "品牌商业短片制作",
+    "id": "tvc-ad",
+    "trigger": "由一张商品实物照设计15秒品牌广告片，逐镜确认商品外观和商业卖点",
+    "role": "专用",
+    "unique_position": "15秒商品英雄镜头商业片",
+    "mode": "hybrid"
+  },
+  {
+    "number": 144,
+    "title": "可灵极端表演分镜技能",
+    "id": "kling-extreme-performance",
+    "trigger": "生成适用于可灵的3–45秒原创动作表演短片导演提示词",
+    "role": "专用",
+    "unique_position": "可灵原创舞台动作表现",
+    "mode": "native-workflow"
+  },
+  {
+    "number": 145,
+    "title": "真人口播风格视频",
+    "id": "liang-ugc-video",
+    "trigger": "用真实商品制作有自然动作、口型和真人口播感的 UGC 带货短视频",
+    "role": "专用",
+    "unique_position": "真人感口播商业视频",
+    "mode": "hybrid"
+  },
+  {
+    "number": 147,
+    "title": "智能商业广告片制作",
+    "id": "ai-ad-film",
+    "trigger": "把商品和广告 Brief 制成可审片的原创商业广告短片方案",
+    "role": "主流程",
+    "unique_position": "商业广告创意与制作规划",
+    "mode": "hybrid"
+  },
+  {
+    "number": 163,
+    "title": "动作片提示词专家",
+    "id": "anime-action-sakuga",
+    "trigger": "用原创动画或CG风格创作15–45秒动作短片导演提示词",
+    "role": "专用",
+    "unique_position": "原创动作短片视觉风格提示词",
+    "mode": "native-workflow"
+  },
+  {
+    "number": 164,
+    "title": "打斗设计引擎",
+    "id": "fight-design-engine",
+    "trigger": "把虚构打斗或追逐构想编成可拍分镜，不依赖生成模型",
+    "role": "专用",
+    "unique_position": "纯虚构舞台分镜设计",
+    "mode": "native-workflow"
+  },
+  {
+    "number": 166,
+    "title": "复古水彩分镜器",
+    "id": "seedance-storyboard-generator-retro-watercolor",
+    "trigger": "将故事、文章或大纲改编成原创复古水彩绘本风短剧分镜",
+    "role": "专用",
+    "unique_position": "原创欧洲复古水彩故事风格",
+    "mode": "native-workflow"
+  }
+]

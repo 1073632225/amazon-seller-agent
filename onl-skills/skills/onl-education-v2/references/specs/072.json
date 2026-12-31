@@ -1,0 +1,79 @@
+{
+  "number": 72,
+  "title": "互动数学教科书",
+  "trigger": "按Mathigon式互动教科书结构创作或扩展中学STEM课程。",
+  "mode": "hybrid",
+  "role": "专用",
+  "unique_position": "互动数学教科书",
+  "upgrade": "对章节设概念、交互例子、即时反馈与迁移练习，区分已有授权内容",
+  "acceptance": "交互输入与数学结果相符，练习可重复",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "教学主题、目标年级、先修课程、语言"
+    },
+    {
+      "id": "I02",
+      "description": "已有课程目录、内容授权与互动练习/旁白需求"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "建立知识目标、先修依赖和诊断题，划分从直观现象到形式证明的课程段落。"
+    },
+    {
+      "id": "S02",
+      "description": "遵循当前Mathigon项目资源 schema：content.md 写正文、公式、问题与互动锚点；functions.ts 为对应步骤实现活动、反馈与进度；独立SCSS限定样式作用域。"
+    },
+    {
+      "id": "S03",
+      "description": "按活动定义填空/选择/拖拽反馈、失败提示、逐步解题与合理的替代手段，重要结论附严谨推导与反例。"
+    },
+    {
+      "id": "S04",
+      "description": "构建共享术语表、传记卡或教师提示YAML；按稳定字符串ID本地化，不改数学符号和互动引用；旁白仅用获授权的合成或用户自有音频。"
+    },
+    {
+      "id": "S05",
+      "description": "V2差异化增强：对章节设概念、交互例子、即时反馈与迁移练习，区分已有授权内容。"
+    },
+    {
+      "id": "S06",
+      "description": "本地渲染预览并跑TypeScript类型检查，逐个触发每一步完成条件和复位，测试键盘、手机布局、翻译和色盲友好性。"
+    }
+  ],
+  "outputs": [
+    "可复用课程模块 content.md/functions.ts/styles.scss",
+    "术语、导师提示、练习题与答案",
+    "本地预览及课程结构验证记录",
+    "差异化执行记录：互动数学教科书；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "课程段落的互动ID与TypeScript绑定一一对应"
+    },
+    {
+      "id": "C02",
+      "description": "进度只在有效完成后更新，错误答案给提示而非泄露正确答案"
+    },
+    {
+      "id": "C03",
+      "description": "推导及数字例题一致，所有使用的图片和字体有授权"
+    },
+    {
+      "id": "C04",
+      "description": "V2验收：交互输入与数学结果相符，练习可重复。"
+    }
+  ],
+  "domain": "education",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/textbooks",
+    "commit": "fd77972716f0ec5f8474917da3086aaccadd6109",
+    "original_skill_paths": [
+      ".agents/skills/mathigon-skill/SKILL.md"
+    ],
+    "source_status": "success"
+  }
+}

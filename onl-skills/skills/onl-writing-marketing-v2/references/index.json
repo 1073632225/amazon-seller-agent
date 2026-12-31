@@ -1,0 +1,74 @@
+[
+  {
+    "number": 20,
+    "title": "智能提示词对话工具",
+    "id": "prompt-chat",
+    "trigger": "为图像、视频、编程、数据、写作、搜索或对话优化可复制提示词",
+    "role": "专用",
+    "unique_position": "对话式提示词编辑",
+    "mode": "native-workflow"
+  },
+  {
+    "number": 21,
+    "title": "提示词生成技能",
+    "id": "skill-ten-prompt-generator",
+    "trigger": "将自然语言需求自动路由到十类专门提示词框架并产出可测试提示词",
+    "role": "主流程",
+    "unique_position": "任务类型路由及提示词基准",
+    "mode": "native-workflow"
+  },
+  {
+    "number": 37,
+    "title": "生成式搜索内容优化工具",
+    "id": "geo-content-optimizer",
+    "trigger": "用户给出网页 URL 或品牌文章，想诊断在 AI 搜索中的可发现性与引用价值。",
+    "role": "主流程",
+    "unique_position": "生成式搜索内容审计",
+    "mode": "native-workflow"
+  },
+  {
+    "number": 62,
+    "title": "生成式搜索全流程平台",
+    "id": "geolook",
+    "trigger": "为品牌实施可持续 GEO 诊断、改善、工单和验收，追踪多个 AI 搜索引擎中的真实提及。",
+    "role": "主流程",
+    "unique_position": "生成式搜索跨页面内容运营",
+    "mode": "hybrid"
+  },
+  {
+    "number": 77,
+    "title": "多语言翻译技能合集",
+    "id": "i18n-helper-skills",
+    "trigger": "为静态HTML/Markdown站点或框架源代码实施增量国际化和本地化。",
+    "role": "专用",
+    "unique_position": "多语言术语与本地化QA",
+    "mode": "local-code"
+  },
+  {
+    "number": 78,
+    "title": "双风格长文写作技能集",
+    "id": "liurun-bookwriter-skills",
+    "trigger": "按结构化商业洞察或故事驱动启发两种原创长文路线创作、编辑和排版。",
+    "role": "专用",
+    "unique_position": "原创双风格长文结构",
+    "mode": "native-workflow"
+  },
+  {
+    "number": 104,
+    "title": "双智能体写作方案",
+    "id": "deep-search-write",
+    "trigger": "结合资料检索与内容创作，生成可审稿的公众号、小红书或博客图文",
+    "role": "专用",
+    "unique_position": "研究与写作分离",
+    "mode": "native-workflow"
+  },
+  {
+    "number": 156,
+    "title": "生成式搜索优化对话工具",
+    "id": "claudesdk-geo-chat",
+    "trigger": "输入网页URL，判断内容对生成式搜索引擎引用和推荐是否友好，并给出修改方案",
+    "role": "适配",
+    "unique_position": "单页GEO即时差异审查",
+    "mode": "native-workflow"
+  }
+]

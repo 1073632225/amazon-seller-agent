@@ -1,0 +1,94 @@
+{
+  "number": 54,
+  "title": "亚马逊流量与关键词研究平台",
+  "trigger": "用户希望诊断 Amazon 关键词排名、渠道结构、子体流量/广告以及竞品和增长机会，尤其是已有 Sif 数据。",
+  "mode": "hybrid",
+  "role": "专用",
+  "unique_position": "Sif关键词归因与流量诊断",
+  "upgrade": "按自然/广告来源和子体分拆指标，做排名/CPC/CVR根因树；给一次变量试验",
+  "acceptance": "来源分母不同不合算，缺少后台不虚报订单",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "ASIN/站点/竞品集合"
+    },
+    {
+      "id": "I02",
+      "description": "目标关键词、时间窗口和目标订单"
+    },
+    {
+      "id": "I03",
+      "description": "授权 Sif/商家广告报表或现有 CSV"
+    },
+    {
+      "id": "I04",
+      "description": "售价成本与 CVR（盈亏测算可选）"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "确定目标商品/子体、地区、观察期限及基准竞品；无可用授权 Sif 时先读取公开页面与用户给的导出数据，注明缺失项。"
+    },
+    {
+      "id": "S02",
+      "description": "分别获取自然/广告来源、关键词排名趋势、曝光/点击/转化、变体构成等数据；分清流量份额、广告单占比与销售占比。"
+    },
+    {
+      "id": "S03",
+      "description": "关键词按需求、排名趋势、相关度、广告密度和竞品强弱分为核心、长尾、增长和无效；标明来源口径。"
+    },
+    {
+      "id": "S04",
+      "description": "对流量下降或广告异常做根因树：需求变化、排名/CTR、CPC、转化、库存和价格，检查相同日期及促销冲击。"
+    },
+    {
+      "id": "S05",
+      "description": "用 CM 与 CVR 推盈亏 CPC，ACoS 按广告归因销售额计算；默认 ACoS30%、净利20%，可用 TACoS 作整体对照，不以 ACoS直接乘全站营收冒充实际广告费。"
+    },
+    {
+      "id": "S06",
+      "description": "V2差异化增强：按自然/广告来源和子体分拆指标，做排名/CPC/CVR根因树；给一次变量试验。"
+    },
+    {
+      "id": "S07",
+      "description": "给出优先级关键词机会、诊断证据、分渠道行动及验证周期；报告保留数值来源与未确认变量，不自动调价或启动广告。"
+    }
+  ],
+  "outputs": [
+    "流量和变体归因分析",
+    "关键词审计/竞争矩阵",
+    "广告诊断和盈亏CPC情景表",
+    "优先级行动报告",
+    "差异化执行记录：Sif关键词归因与流量诊断；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "相同站点、时间范围、子体口径"
+    },
+    {
+      "id": "C02",
+      "description": "自然与广告份额合计逻辑正确"
+    },
+    {
+      "id": "C03",
+      "description": "ACoS、TACoS、CPC、CVR 各按正确分母"
+    },
+    {
+      "id": "C04",
+      "description": "Sif费用未批准不得调用"
+    },
+    {
+      "id": "C05",
+      "description": "V2验收：来源分母不同不合算，缺少后台不虚报订单。"
+    }
+  ],
+  "domain": "ecommerce-operations",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/sif-amazon-research",
+    "commit": "169baf4c7a0f3473761fe345fa5e4d0f67f9b3c3",
+    "original_skill_paths": [],
+    "source_status": "success"
+  }
+}

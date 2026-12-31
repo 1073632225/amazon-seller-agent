@@ -1,0 +1,74 @@
+[
+  {
+    "number": 5,
+    "title": "亚马逊商品评论分析系统",
+    "id": "easy-amazon-voc",
+    "trigger": "将 Amazon 评论CSV转化为客户画像、产品痛点和开发建议",
+    "role": "专用",
+    "unique_position": "亚马逊评论到产品需求规格",
+    "mode": "local-code"
+  },
+  {
+    "number": 11,
+    "title": "脸书广告分析器",
+    "id": "facebook-ads-analyzer",
+    "trigger": "分析 Meta/Facebook 广告数据，识别预算浪费和优化试验",
+    "role": "专用",
+    "unique_position": "Meta广告素材及漏斗实验",
+    "mode": "local-code"
+  },
+  {
+    "number": 54,
+    "title": "亚马逊流量与关键词研究平台",
+    "id": "sif-amazon-research",
+    "trigger": "用户希望诊断 Amazon 关键词排名、渠道结构、子体流量/广告以及竞品和增长机会，尤其是已有 Sif 数据。",
+    "role": "专用",
+    "unique_position": "Sif关键词归因与流量诊断",
+    "mode": "hybrid"
+  },
+  {
+    "number": 61,
+    "title": "亚马逊商品详情页语音搜索优化检查器",
+    "id": "amazon-listing-alexa-optimizer",
+    "trigger": "诊断 Amazon Listing 文案和结构，强调自然语言购物助手可理解的真实产品及购买边界。",
+    "role": "专用",
+    "unique_position": "Amazon Alexa口语问题优化",
+    "mode": "native-workflow"
+  },
+  {
+    "number": 102,
+    "title": "电商评论客户之声分析工具",
+    "id": "simple-review-analyzer",
+    "trigger": "把电商评论表转成结构化VOC标签、用户画像和竞品差异化报告",
+    "role": "专用",
+    "unique_position": "通用电商跨平台评论聚类",
+    "mode": "local-code"
+  },
+  {
+    "number": 112,
+    "title": "亚马逊竞品详情页穿透分析",
+    "id": "claudesdk-amazon-chat",
+    "trigger": "以ASIN、关键词或类目触发亚马逊Listing、市场、评论和关键词深度调研",
+    "role": "专用",
+    "unique_position": "Amazon Listing缺口与对照",
+    "mode": "hybrid"
+  },
+  {
+    "number": 135,
+    "title": "闲鱼卖家助手",
+    "id": "xianyu-assistant",
+    "trigger": "用本人闲鱼账号生成上架草稿、巡检消息并对账，用户自己审核发布",
+    "role": "专用",
+    "unique_position": "闲鱼经营草稿与对账",
+    "mode": "hybrid"
+  },
+  {
+    "number": 158,
+    "title": "电商评论画像与看板",
+    "id": "claudesdk-review-chat",
+    "trigger": "上传电商评论 CSV/Excel，完成 VOC 标签、人群画像、可视化和产品改进分析",
+    "role": "专用",
+    "unique_position": "可筛选VOC趋势看板",
+    "mode": "local-code"
+  }
+]

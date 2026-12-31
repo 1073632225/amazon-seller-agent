@@ -1,0 +1,83 @@
+{
+  "number": 84,
+  "title": "桌游开发技能",
+  "trigger": "用boardgame.io构建和调试可测试的回合制、隐藏信息或多人棋盘游戏。",
+  "mode": "local-code",
+  "role": "专用",
+  "unique_position": "桌游规则引擎",
+  "upgrade": "将规则转状态转移、回合顺序、合法动作与胜负判定，测试异常操作",
+  "acceptance": "相同初始状态和动作序列产生相同结果",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "游戏规则、玩家数量、公开/隐藏状态、回合、计分和结束条件"
+    },
+    {
+      "id": "I02",
+      "description": "现有JS/TS项目、目标boardgame.io版本和部署范围"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "先把规则转换为状态机：状态G、每玩家可见数据、回合/阶段/行动、非法行动和终止函数，使所有胜负在服务端权威规则下判定。"
+    },
+    {
+      "id": "S02",
+      "description": "查当前项目使用的boardgame.io官方文档/API与package锁定版本（如0.50.x）；不要把旧教程签名直接粘贴。构建Game的setup、move、turn、phase/endIf等真实接口。"
+    },
+    {
+      "id": "S03",
+      "description": "实现纯粹、可复现的状态更新和随机种子；用playerView剥离私有手牌、秘密任务、日志敏感字段，服务器上验证playerID和行动资格，客户端不可信。"
+    },
+    {
+      "id": "S04",
+      "description": "搭建UI渲染组件和本地/hotseat模式，再根据明确需求配置多人服务端、游戏房间和凭据；AI对手仅在合法行动集合中决策。"
+    },
+    {
+      "id": "S05",
+      "description": "编写单元测试覆盖轮流、非法move、阶段变化、秘密信息不可见、平局/终局；运行两客户端本地集成测试和断线重连。"
+    },
+    {
+      "id": "S06",
+      "description": "V2差异化增强：将规则转状态转移、回合顺序、合法动作与胜负判定，测试异常操作。"
+    },
+    {
+      "id": "S07",
+      "description": "交付代码、启动命令、规则文档和测试结果；未获用户同意不发布在线多人服务。"
+    }
+  ],
+  "outputs": [
+    "可运行boardgame.io游戏项目与界面",
+    "游戏状态规则、测试集和运行说明",
+    "若需要，经过本地验证的多人模式预览",
+    "差异化执行记录：桌游规则引擎；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "服务端拒绝越权和非法行动；隐藏数据从其他客户端网络响应中剥离"
+    },
+    {
+      "id": "C02",
+      "description": "固定种子重复相同回合得到同一结果"
+    },
+    {
+      "id": "C03",
+      "description": "版本、TypeScript/构建、两人对局与终局测试通过"
+    },
+    {
+      "id": "C04",
+      "description": "V2验收：相同初始状态和动作序列产生相同结果。"
+    }
+  ],
+  "domain": "software-engineering",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/boardgame-io-skill",
+    "commit": "309065f12573f69b526f96b2240337554dfb4813",
+    "original_skill_paths": [
+      "SKILL.md"
+    ],
+    "source_status": "success"
+  }
+}

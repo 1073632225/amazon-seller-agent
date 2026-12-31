@@ -1,0 +1,149 @@
+{
+  "number": 44,
+  "title": "亚马逊深度分析技能",
+  "trigger": "用户要以真实 Amazon US 数据开展 ASIN 深度研究、关键词、竞品、Listing、广告或利润工作。",
+  "mode": "hybrid",
+  "role": "主流程",
+  "unique_position": "Amazon免费证据驱动的综合快速决策",
+  "upgrade": "作为首选免付费入口；用子体、需求、价格、利润硬闸和差异化矩阵筛查后才交给53深研或79取数",
+  "acceptance": "父体/历史估算与实际子体分开，未过闸不荐货",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "ASIN/关键词/类目/站点"
+    },
+    {
+      "id": "I02",
+      "description": "采购成本、包装规格、重量和目标售价（利润分析时）"
+    },
+    {
+      "id": "I03",
+      "description": "授权卖家精灵或卖家后台数据（可选）"
+    },
+    {
+      "id": "I04",
+      "description": "业务目标"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "根据问题分流到选品、Listing、关键词、评论、定价、广告或监控，不把所有功能强制跑一遍。"
+    },
+    {
+      "id": "S02",
+      "description": "优先读取免费公开 Amazon 原始页、官方费用/类目文档，记录站点、时间、父子体和 ASIN；用户提供的数据与公共估算分栏。"
+    },
+    {
+      "id": "S03",
+      "description": "调研候选/竞品价格、评论、BSR、公开购买标记及搜索结果；对月销估算保留方法和误差，若需子体真实订单明确数据缺口。"
+    },
+    {
+      "id": "S04",
+      "description": "提炼关键词并比较搜索意图和竞品布局；评论按痛点、频次和影响归类，避免小样本泛化。"
+    },
+    {
+      "id": "S05",
+      "description": "用实际包装尺寸和重量匹配官方 FBA 费用，并计算采购、头程、佣金、税费、退货储备和广告；默认 ACoS30%、净利≥20%、子体月销≥50、目标价20–30美元，包装≤38cm/2kg。"
+    },
+    {
+      "id": "S06",
+      "description": "V2差异化增强：作为首选免付费入口；用子体、需求、价格、利润硬闸和差异化矩阵筛查后才交给53深研或79取数。"
+    },
+    {
+      "id": "S07",
+      "description": "根据专利/认证/运输、竞争烈度及利润压力测试给出淘汰、观察或进一步开发结论；广告建议仅草案、不提交。"
+    }
+  ],
+  "outputs": [
+    "ASIN/竞品表及来源",
+    "关键词和差评分析",
+    "单位经济与情景测算",
+    "上市、观察或淘汰建议",
+    "差异化执行记录：Amazon免费证据驱动的综合快速决策；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "严格区分 Amazon 实测、公开标记、历史估计和用户后台数据"
+    },
+    {
+      "id": "C02",
+      "description": "不得把父体销量当子体销量"
+    },
+    {
+      "id": "C03",
+      "description": "官方费率随时点变化，审核费用日期"
+    },
+    {
+      "id": "C04",
+      "description": "默认禁用付费平台和自动发广告"
+    },
+    {
+      "id": "C05",
+      "description": "V2验收：父体/历史估算与实际子体分开，未过闸不荐货。"
+    }
+  ],
+  "domain": "ecommerce-selection",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/Amazon-Skills-Liang",
+    "commit": "3dde6a7535b7140a621e13b3bfd1e838a2c082a2",
+    "original_skill_paths": [
+      "skills/amazon-a-plus-content/SKILL.md",
+      "skills/amazon-advertising-strategy/SKILL.md",
+      "skills/amazon-backend-keywords/SKILL.md",
+      "skills/amazon-brand-analytics/SKILL.md",
+      "skills/amazon-brand-registry/SKILL.md",
+      "skills/amazon-brand-tailored-promotions/SKILL.md",
+      "skills/amazon-buy-box/SKILL.md",
+      "skills/amazon-category-research/SKILL.md",
+      "skills/amazon-category-ungating/SKILL.md",
+      "skills/amazon-competitor-analysis/SKILL.md",
+      "skills/amazon-coupon-strategy/SKILL.md",
+      "skills/amazon-dayparting-strategy/SKILL.md",
+      "skills/amazon-deal-finder/SKILL.md",
+      "skills/amazon-display-ads/SKILL.md",
+      "skills/amazon-enhanced-brand-content/SKILL.md",
+      "skills/amazon-fba-calculator/SKILL.md",
+      "skills/amazon-fba-prep/SKILL.md",
+      "skills/amazon-global-selling/SKILL.md",
+      "skills/amazon-international-listings/SKILL.md",
+      "skills/amazon-inventory-management/SKILL.md",
+      "skills/amazon-keyword-research/SKILL.md",
+      "skills/amazon-keyword-tracker/SKILL.md",
+      "skills/amazon-listing-images/SKILL.md",
+      "skills/amazon-listing-optimization/SKILL.md",
+      "skills/amazon-negative-keywords/SKILL.md",
+      "skills/amazon-niche-finder/SKILL.md",
+      "skills/amazon-one-shot/SKILL.md",
+      "skills/amazon-ppc-campaign/SKILL.md",
+      "skills/amazon-price-tracker/SKILL.md",
+      "skills/amazon-private-label/SKILL.md",
+      "skills/amazon-product-bundling/SKILL.md",
+      "skills/amazon-product-compliance/SKILL.md",
+      "skills/amazon-product-photography/SKILL.md",
+      "skills/amazon-product-research/SKILL.md",
+      "skills/amazon-profit-analyzer/SKILL.md",
+      "skills/amazon-rank-tracker/SKILL.md",
+      "skills/amazon-repricing-strategy/SKILL.md",
+      "skills/amazon-return-reduction/SKILL.md",
+      "skills/amazon-review-analyzer/SKILL.md",
+      "skills/amazon-review-strategy/SKILL.md",
+      "skills/amazon-sales-estimator/SKILL.md",
+      "skills/amazon-search-optimization/SKILL.md",
+      "skills/amazon-seasonal-planning/SKILL.md",
+      "skills/amazon-seller-analytics/SKILL.md",
+      "skills/amazon-shipping-calculator/SKILL.md",
+      "skills/amazon-store-research/SKILL.md",
+      "skills/amazon-storefront-design/SKILL.md",
+      "skills/amazon-subscribe-save/SKILL.md",
+      "skills/amazon-suspension-appeal/SKILL.md",
+      "skills/amazon-trending-products/SKILL.md",
+      "skills/amazon-variation-strategy/SKILL.md",
+      "skills/amazon-vine-program/SKILL.md",
+      "skills/amazon-wholesale-sourcing/SKILL.md",
+      "skills/tariff-calculator-amazon/SKILL.md"
+    ],
+    "source_status": "success"
+  }
+}

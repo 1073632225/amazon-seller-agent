@@ -1,0 +1,77 @@
+{
+  "number": 108,
+  "title": "智能体技术教学站",
+  "trigger": "学习或搭建Agent技术教学课程，按框架形成可操作课程与小项目",
+  "mode": "hybrid",
+  "role": "主流程",
+  "unique_position": "Agent技术教学路线",
+  "upgrade": "每课绑定独立可运行示例、失败样例和学习验收，按概念难度递进",
+  "acceptance": "练习有可检查输出，不把阅读当掌握",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "现有编程能力、目标框架、可学习时间"
+    },
+    {
+      "id": "I02",
+      "description": "开发环境和可用免费资源"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "从官方文档核对所选框架当前版本与支持范围，选定单条学习路径"
+    },
+    {
+      "id": "S02",
+      "description": "构建从工具调用、状态管理、记忆、结构化输出、检索至评估部署的先修依赖图"
+    },
+    {
+      "id": "S03",
+      "description": "每节包含概念解释、最小示例、一个可验证练习与易错点"
+    },
+    {
+      "id": "S04",
+      "description": "以无密钥的mock工具实现前几课，真实服务需说明费用与环境条件"
+    },
+    {
+      "id": "S05",
+      "description": "V2差异化增强：每课绑定独立可运行示例、失败样例和学习验收，按概念难度递进。"
+    },
+    {
+      "id": "S06",
+      "description": "按阶段设计小型Agent项目，记录运行日志和评估指标，再安排复习及进阶资料"
+    }
+  ],
+  "outputs": [
+    "分阶段课程大纲",
+    "示例代码与练习",
+    "可运行小项目及学习进度表",
+    "差异化执行记录：Agent技术教学路线；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "代码示例对应实际框架版本"
+    },
+    {
+      "id": "C02",
+      "description": "每节习题有可验证预期输出"
+    },
+    {
+      "id": "C03",
+      "description": "课程不依赖未批准的付费服务"
+    },
+    {
+      "id": "C04",
+      "description": "V2验收：练习有可检查输出，不把阅读当掌握。"
+    }
+  ],
+  "domain": "education",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/liangdabiao.github.io",
+    "commit": "af611f8a2b98ddd82f9845f95b282d25a916b298",
+    "original_skill_paths": [],
+    "source_status": "success"
+  }
+}

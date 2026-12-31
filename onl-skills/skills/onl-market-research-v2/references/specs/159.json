@@ -1,0 +1,95 @@
+{
+  "number": 159,
+  "title": "跨平台社媒调研对话工具",
+  "trigger": "跨多平台围绕话题、品牌或账号进行社媒研究，形成引文和趋势报告",
+  "mode": "hybrid",
+  "role": "适配",
+  "unique_position": "多轮社媒调研证据工作台",
+  "upgrade": "承接22采样规则，缓存同一观察周期，只有新问题或新快照才补采；提供跨轮比较",
+  "acceptance": "旧视频与新视频分开，重复观看不计独立样本",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "研究对象、平台及市场"
+    },
+    {
+      "id": "I02",
+      "description": "时间范围、关键词和需观察指标"
+    },
+    {
+      "id": "I03",
+      "description": "公开可访问数据或用户授权导出"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "构建分平台搜索词、同义词、语言版本和账号范围，明确公开数据与私有后台边界"
+    },
+    {
+      "id": "S02",
+      "description": "按各平台实际可见性收集帖子/视频、日期、作者、URL、互动和相关评论，限定样本与时间，未授权不点赞、不发帖"
+    },
+    {
+      "id": "S03",
+      "description": "将结果按平台内容ID去重，归一化字段与时区；保持各平台点赞、播放、分享指标口径，不直接合并不等价指标"
+    },
+    {
+      "id": "S04",
+      "description": "按内容主题、用户问题、意见倾向、传播速度和独立创作者数量编码，区分媒体搬运、商业推广和真实UGC"
+    },
+    {
+      "id": "S05",
+      "description": "对重要发现从跨平台独立帖子验证；获准使用数据API前核对费用、当前端点与请求上限"
+    },
+    {
+      "id": "S06",
+      "description": "V2差异化增强：承接22采样规则，缓存同一观察周期，只有新问题或新快照才补采；提供跨轮比较。"
+    },
+    {
+      "id": "S07",
+      "description": "整理平台可观察趋势、对比矩阵、原始链接与不足，提出后续验证或内容策略，不自动发布"
+    }
+  ],
+  "outputs": [
+    "跨平台规范化数据CSV",
+    "话题趋势与情绪报告",
+    "可核引文与来源列表",
+    "平台覆盖和缺失说明",
+    "差异化执行记录：多轮社媒调研证据工作台；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "只对取得实际数据的平台报告"
+    },
+    {
+      "id": "C02",
+      "description": "传播互动不是销量或因果关系"
+    },
+    {
+      "id": "C03",
+      "description": "同一跨平台转载去重或关联，不高估独立作者"
+    },
+    {
+      "id": "C04",
+      "description": "付费API先同意，评论按最新用户要求执行"
+    },
+    {
+      "id": "C05",
+      "description": "V2验收：旧视频与新视频分开，重复观看不计独立样本。"
+    }
+  ],
+  "domain": "market-research",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/claudesdk-social-chat",
+    "commit": "940f2b9228da0ec243a17ca3e7cedd7fd7060168",
+    "original_skill_paths": [
+      ".claude/skills/citations/SKILL.md",
+      ".claude/skills/deep-research/SKILL.md",
+      ".claude/skills/research-subagent/SKILL.md",
+      ".claude/skills/tikhub-api-helper/SKILL.md"
+    ],
+    "source_status": "success"
+  }
+}

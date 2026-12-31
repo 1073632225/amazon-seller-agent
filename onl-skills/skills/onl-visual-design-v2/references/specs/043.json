@@ -1,0 +1,90 @@
+{
+  "number": 43,
+  "title": "乐高积木马赛克生成器",
+  "trigger": "将照片或原创图像变成可实际拼装的乐高积木马赛克图纸。",
+  "mode": "local-code",
+  "role": "专用",
+  "unique_position": "实体乐高马赛克",
+  "upgrade": "以实际零件库存和单块板尺寸约束优化网格，并给分区拼接顺序",
+  "acceptance": "各区块零件总数可复算，超库存单列",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "有权使用的图片"
+    },
+    {
+      "id": "I02",
+      "description": "目标板宽高（凸点数）"
+    },
+    {
+      "id": "I03",
+      "description": "真实积木色板、拥有的套装及每种颜色库存"
+    },
+    {
+      "id": "I04",
+      "description": "裁切、旋转和边框偏好"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "先裁切目标区域与构图，比对原图和低分辨率候选。"
+    },
+    {
+      "id": "S02",
+      "description": "把图像按板面格网采样，在 Lab 等感知空间计算每个格子到真实可用颜色的色差；限定实际拥有的颜色和数量。"
+    },
+    {
+      "id": "S03",
+      "description": "进行初始颜色分配，再在库存约束内交换格子颜色以降低总误差；保留面部和高对比边缘。"
+    },
+    {
+      "id": "S04",
+      "description": "输出彩色网格预览与分块视图，允许用户调整裁切和色彩；无法满足库存时说明缺件或建议新颜色，不强行假配。"
+    },
+    {
+      "id": "S05",
+      "description": "V2差异化增强：以实际零件库存和单块板尺寸约束优化网格，并给分区拼接顺序。"
+    },
+    {
+      "id": "S06",
+      "description": "生成按行列坐标标注的拼搭图，颜色映射、编号与所需数量表，并按分板顺序导出打印 PDF。"
+    }
+  ],
+  "outputs": [
+    "马赛克图像及网格预览",
+    "零件色号及数量清单",
+    "分块拼搭 PDF",
+    "库存缺口和备选方案",
+    "差异化执行记录：实体乐高马赛克；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "每格有唯一色号，总格数等于宽×高"
+    },
+    {
+      "id": "C02",
+      "description": "颜色数量不超过库存（除非明确列缺口）"
+    },
+    {
+      "id": "C03",
+      "description": "编号和颜色对应正确并可辨认"
+    },
+    {
+      "id": "C04",
+      "description": "图纸可按网格坐标核对"
+    },
+    {
+      "id": "C05",
+      "description": "V2验收：各区块零件总数可复算，超库存单列。"
+    }
+  ],
+  "domain": "visual-design",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/brickMosaic",
+    "commit": "f01d7a92fca803d61a23a9da6a5bf44c3e5fe7c6",
+    "original_skill_paths": [],
+    "source_status": "success"
+  }
+}

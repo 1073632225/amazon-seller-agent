@@ -1,0 +1,128 @@
+[
+  {
+    "number": 19,
+    "title": "短视频社媒数据接口助手",
+    "id": "tikhub-api-skill",
+    "trigger": "根据任务发现 TikHub 的正确API并在获授权后调用社媒数据接口",
+    "role": "适配",
+    "unique_position": "TikHub只读接口合同与预算",
+    "mode": "provider-required"
+  },
+  {
+    "number": 32,
+    "title": "深度智能体框架技能",
+    "id": "do-deepagents-skill",
+    "trigger": "设计、实现或调试 LangChain/LangGraph DeepAgents 智能代理项目",
+    "role": "专用",
+    "unique_position": "DeepAgents最小复现框架",
+    "mode": "local-code"
+  },
+  {
+    "number": 33,
+    "title": "轻量智能体技术栈",
+    "id": "simple-agentic-stack",
+    "trigger": "构建一个用MCP工具与技能串联、多数据源联动的轻量代理编排运行时",
+    "role": "主流程",
+    "unique_position": "最小可运行多工具编排",
+    "mode": "local-code"
+  },
+  {
+    "number": 47,
+    "title": "智能游戏开发助手",
+    "id": "godogen",
+    "trigger": "从游戏想法生成可实际运行的 Godot 4 项目，迭代代码、资源及可视化测试。",
+    "role": "专用",
+    "unique_position": "Godot垂直切片游戏开发",
+    "mode": "local-code"
+  },
+  {
+    "number": 52,
+    "title": "全能数据获取技能工具箱",
+    "id": "fetch-everything",
+    "trigger": "需要可靠提取公开网页、用户文档、电商页面或已授权 API 数据，并以结构化文件输出。",
+    "role": "适配",
+    "unique_position": "最小数据获取工具选择",
+    "mode": "hybrid"
+  },
+  {
+    "number": 55,
+    "title": "智能体框架开发技能",
+    "id": "flue-framework-skill",
+    "trigger": "用户要理解、比较或开发 Flue Agent 工具、Agent 路由、流式服务及生产环境。",
+    "role": "专用",
+    "unique_position": "Flue框架具体实现",
+    "mode": "local-code"
+  },
+  {
+    "number": 56,
+    "title": "智能体开发套件技能",
+    "id": "claudesdk-skill",
+    "trigger": "把现有 Skill 封装为可被 Web UI/外部程序使用的 Claude Agent SDK 应用。",
+    "role": "专用",
+    "unique_position": "智能体SDK接入与能力边界",
+    "mode": "local-code"
+  },
+  {
+    "number": 69,
+    "title": "多模型创作技能",
+    "id": "apiz-skill",
+    "trigger": "使用经授权的APIZ网关规划或执行图像、视频、语音等多模型创作及电商素材工作流。",
+    "role": "适配",
+    "unique_position": "多模型创作能力路由",
+    "mode": "provider-required"
+  },
+  {
+    "number": 70,
+    "title": "静态加密技能",
+    "id": "staticshield-skill",
+    "trigger": "为本地HTML或静态网站制作密码保护的离线可解密页面与ZIP包。",
+    "role": "专用",
+    "unique_position": "静态文件加密与威胁模型",
+    "mode": "local-code"
+  },
+  {
+    "number": 84,
+    "title": "桌游开发技能",
+    "id": "boardgame-io-skill",
+    "trigger": "用boardgame.io构建和调试可测试的回合制、隐藏信息或多人棋盘游戏。",
+    "role": "专用",
+    "unique_position": "桌游规则引擎",
+    "mode": "local-code"
+  },
+  {
+    "number": 93,
+    "title": "深度求索插件开发技能",
+    "id": "dsh-plugin-developer-skill",
+    "trigger": "按DeepSeek Harness支持的插件规范开发Provider、Interceptor、Tool或AgentLoop插件。",
+    "role": "专用",
+    "unique_position": "深度求索开发插件工程",
+    "mode": "local-code"
+  },
+  {
+    "number": 115,
+    "title": "后端轻量智能体框架",
+    "id": "simple-ai-toolset",
+    "trigger": "为后端开发者设计轻量AI服务工具箱，按需求接入检索、Agent、RPA、多模态和数据持久化",
+    "role": "主流程",
+    "unique_position": "轻量工作流API执行底座",
+    "mode": "local-code"
+  },
+  {
+    "number": 116,
+    "title": "技能转网络接口运行时",
+    "id": "langgraph-runtime-skill-agent",
+    "trigger": "将用户本地Skill设计并包装成受控的HTTP/SSE服务，让其他程序安全调用",
+    "role": "专用",
+    "unique_position": "技能受限HTTP运行时",
+    "mode": "local-code"
+  },
+  {
+    "number": 136,
+    "title": "红狐数据接口技能",
+    "id": "redfox_api_skill",
+    "trigger": "查找红狐 RedFoxHub 数据接口、参数及状态码，按授权做小样本调用",
+    "role": "适配",
+    "unique_position": "RedFoxHub接口参数与错误分类",
+    "mode": "provider-required"
+  }
+]

@@ -1,0 +1,96 @@
+{
+  "number": 63,
+  "title": "播客短视频生成器",
+  "trigger": "将用户授权的播客、讲解音频或配音稿变成有动态排版和中文字幕的竖屏视频。",
+  "mode": "local-code",
+  "role": "专用",
+  "unique_position": "已有播客音频切片制作",
+  "upgrade": "按音频实际时间选择完整语意片段，建立字幕、视觉节奏与引导独立信息",
+  "acceptance": "无剪断关键信息，字幕和语音一致",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "音频/授权稿、讲者信息"
+    },
+    {
+      "id": "I02",
+      "description": "目标时长、比例（默认9:16）、风格"
+    },
+    {
+      "id": "I03",
+      "description": "是否保留整段/选高光"
+    },
+    {
+      "id": "I04",
+      "description": "允许的本地字体素材"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "检查声音清晰度和授权，保留用户音频内容；优先本地转录并输出逐句带时间戳文本。"
+    },
+    {
+      "id": "S02",
+      "description": "若剪成高光，依据观点完整性选段，修剪首尾停顿而不歪曲原意。"
+    },
+    {
+      "id": "S03",
+      "description": "将文本拆为主题开场、列表、数据、对比、结尾等场景，根据时间戳标注每条字幕；中文按视觉宽度约20字符、英文用实际渲染宽度换行。"
+    },
+    {
+      "id": "S04",
+      "description": "建立 1080×1920 composition，按音频秒数×fps计算时长；添加主题色、字幕动态、高亮词及底部进度组件，使用用户授权图像。"
+    },
+    {
+      "id": "S05",
+      "description": "先用短段或540×960预览检查汉字、布局、字幕断句、语音同步，再渲染完整视频；如只允许本地工具则不自动上传或付费转录。"
+    },
+    {
+      "id": "S06",
+      "description": "V2差异化增强：按音频实际时间选择完整语意片段，建立字幕、视觉节奏与引导独立信息。"
+    },
+    {
+      "id": "S07",
+      "description": "交付 MP4、字幕 SRT、分镜和可重复渲染的 Remotion 工程。"
+    }
+  ],
+  "outputs": [
+    "逐句转录与SRT",
+    "场景/字幕时间轴",
+    "Remotion 工程及预览",
+    "完整竖屏 MP4（环境可用）",
+    "差异化执行记录：已有播客音频切片制作；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "字幕时间戳与真实语音同步"
+    },
+    {
+      "id": "C02",
+      "description": "画面安全区、中文宽度、进度条正确"
+    },
+    {
+      "id": "C03",
+      "description": "不添加未授权音乐或图片"
+    },
+    {
+      "id": "C04",
+      "description": "最终时长与音频一致"
+    },
+    {
+      "id": "C05",
+      "description": "V2验收：无剪断关键信息，字幕和语音一致。"
+    }
+  ],
+  "domain": "video-production",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/podcast-shorts-remotion",
+    "commit": "6a12d0b0f2642036f3ed45086e7ef5a2b65501fa",
+    "original_skill_paths": [
+      "SKILL.md"
+    ],
+    "source_status": "success"
+  }
+}

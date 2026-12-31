@@ -1,0 +1,109 @@
+{
+  "number": 53,
+  "title": "亚马逊选品全维度分析工具",
+  "trigger": "用 Sorftime、卖家精灵、西柚或 Sif（明确授权时）开展亚马逊全品类/Listing/关键词/评论/1688深度选品研究。",
+  "mode": "hybrid",
+  "role": "主流程",
+  "unique_position": "高证据全链路深度选品",
+  "upgrade": "对44筛过的候选做多源交叉、90天趋势、20竞品和差评；从功能/组合/尺寸三个独立方案反推采购上限，按实际成本验证",
+  "acceptance": "每个方案计算保守/基准利润、子体身份、专利与样品测试，分数不覆盖硬闸",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "ASIN、类目或关键词及站点"
+    },
+    {
+      "id": "I02",
+      "description": "研究模式、变体和时间区间"
+    },
+    {
+      "id": "I03",
+      "description": "实际成本、包装重量尺寸、期望售价"
+    },
+    {
+      "id": "I04",
+      "description": "可选已授权 MCP 及调用费用限制"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "依据任务分流：Listing 穿透、品类分层、关键词、差评、跨平台新品或供应链；先检查授权与数据可用性，默认免费公共源，绝不先调用收费 MCP。"
+    },
+    {
+      "id": "S02",
+      "description": "若用户允许已连接 MCP，先发现 tools/list 与当前参数/schema、剩余额度，按明确站点和批量限制执行最少调用；保存来源、时间及数据口径。"
+    },
+    {
+      "id": "S03",
+      "description": "品类取可访问的自然竞品样本（目标前100，有多少披露多少），按子体拆价格、销量估算、评论量、品牌集中度、新品、生存周期和市场趋势。"
+    },
+    {
+      "id": "S04",
+      "description": "独立评估规模20、增长25、竞争20、壁垒20、利润15 五维100分，提供每维证据及未知项；增长用实际趋势，不单拿自营份额作代理。"
+    },
+    {
+      "id": "S05",
+      "description": "Listing/关键词分支构建反查词与搜索意图、竞品价格评论对比、差评主题和机会；TikTok 同款必须外形和规格一致，视频热度不能算成交。"
+    },
+    {
+      "id": "S06",
+      "description": "1688核对实物结构、MOQ、交期及真实可用报价；按官方 FBA 费、头程、佣金、退储和 ACoS30% 算利润，默认门槛净利≥20%、子体月销≥50、目标价$20–30、包装≤38cm/2kg。"
+    },
+    {
+      "id": "S07",
+      "description": "V2差异化增强：对44筛过的候选做多源交叉、90天趋势、20竞品和差评；从功能/组合/尺寸三个独立方案反推采购上限，按实际成本验证。"
+    },
+    {
+      "id": "S08",
+      "description": "做专利/认证/运输与利润压力测试，输出订单决策和待验证项及表格；不向供货商发询盘或提交 Listing 除非另获授权。"
+    }
+  ],
+  "outputs": [
+    "带数据口径和完整来源的市场/Listing分析",
+    "竞品与关键词/差评表",
+    "五维评分及实际利润/采购上限",
+    "Excel/Markdown/HTML 报告与进入结论",
+    "差异化执行记录：高证据全链路深度选品；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "确认 MCP 实际工具与参数，不猜接口名或使用仓库密钥"
+    },
+    {
+      "id": "C02",
+      "description": "估计销量、公开购买标记和后台实际订单分开"
+    },
+    {
+      "id": "C03",
+      "description": "评分缺项列为缺失，绝不伪造数据"
+    },
+    {
+      "id": "C04",
+      "description": "任何付费额度消耗必须先确认"
+    },
+    {
+      "id": "C05",
+      "description": "V2验收：每个方案计算保守/基准利润、子体身份、专利与样品测试，分数不覆盖硬闸。"
+    }
+  ],
+  "domain": "ecommerce-selection",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/amazon-sorftime-research-MCP-skill",
+    "commit": "9c1ab9b6260174e86dbfd608261ba2bac4d68d2c",
+    "original_skill_paths": [
+      "SKILLS/skills/1688-xuanpin-sourcing/SKILL.md",
+      "SKILLS/skills/amazon-analyse/SKILL.md",
+      "SKILLS/skills/amazon-listing-builder/skill.md",
+      "SKILLS/skills/category-selection/SKILL.md",
+      "SKILLS/skills/keyword-research/SKILL.md",
+      "SKILLS/skills/product-research/SKILL.md",
+      "SKILLS/skills/review-analysis/SKILL.md",
+      "SKILLS/skills/sellersprite-amazon-research/skill.md",
+      "SKILLS/skills/sif-amazon-research/SKILL.md",
+      "SKILLS/skills/xiyou-insight/SKILL.md"
+    ],
+    "source_status": "success"
+  }
+}

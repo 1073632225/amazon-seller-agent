@@ -1,0 +1,94 @@
+{
+  "number": 36,
+  "title": "多模态检索增强生成系统",
+  "trigger": "用户有图表、扫描件或复杂版式 PDF，要求基于页面内容问答、搭建图像级 RAG 时使用。",
+  "mode": "hybrid",
+  "role": "专用",
+  "unique_position": "扫描PDF页面级RAG",
+  "upgrade": "增加页级哈希和OCR/视觉双索引，答案返回页号与局部坐标",
+  "acceptance": "用跨页表格和扫描页问题查证定位一致",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "授权 PDF 文档及文档ID"
+    },
+    {
+      "id": "I02",
+      "description": "提问、可检索范围及返回页数"
+    },
+    {
+      "id": "I03",
+      "description": "本地或已授权的视觉嵌入和视觉模型"
+    },
+    {
+      "id": "I04",
+      "description": "存储与访问范围"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "验证 PDF 可读性，给文件哈希生成版本号，将页面按适合视觉模型的 DPI 渲染为图像；保留文档ID、页码、缩略图路径。"
+    },
+    {
+      "id": "S02",
+      "description": "使用同一具备跨模态能力的编码器向量化页面和文本问题，记录模型、维度与归一化方式；仅在已有付费授权时写入云向量库，否则使用本地索引或逐页视觉检索。"
+    },
+    {
+      "id": "S03",
+      "description": "检索相似页面，按文档访问规则过滤，再重新排名，必要时带入相邻页或局部高清裁切。"
+    },
+    {
+      "id": "S04",
+      "description": "把问题和选定图片交给允许的视觉模型，仅根据可见证据回答，注明页码与引文区域。"
+    },
+    {
+      "id": "S05",
+      "description": "提供入库、搜索、问答和索引状态接口；模型变更建新索引而非混写向量；删除须用户明确授权。"
+    },
+    {
+      "id": "S06",
+      "description": "V2差异化增强：增加页级哈希和OCR/视觉双索引，答案返回页号与局部坐标。"
+    },
+    {
+      "id": "S07",
+      "description": "用跨页表格、图例、扫描文字和无答案样题测试，记录召回和引用准确性。"
+    }
+  ],
+  "outputs": [
+    "索引清单与模型元数据",
+    "带页码证据的答案",
+    "可选本地检索服务或 API 示例",
+    "检索质量测试",
+    "差异化执行记录：扫描PDF页面级RAG；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "问题和页面向量模型、维度兼容"
+    },
+    {
+      "id": "C02",
+      "description": "引用页确实支持结论"
+    },
+    {
+      "id": "C03",
+      "description": "文档隔离，无权限的页面不返回"
+    },
+    {
+      "id": "C04",
+      "description": "无授权不执行删除或云端上传"
+    },
+    {
+      "id": "C05",
+      "description": "V2验收：用跨页表格和扫描页问题查证定位一致。"
+    }
+  ],
+  "domain": "research-knowledge",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/Multimodal-RAG",
+    "commit": "1b265fd2a9f5021b91571933749a0630d002a8cd",
+    "original_skill_paths": [],
+    "source_status": "success"
+  }
+}

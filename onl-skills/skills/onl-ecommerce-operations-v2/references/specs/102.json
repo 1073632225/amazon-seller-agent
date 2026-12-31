@@ -1,0 +1,83 @@
+{
+  "number": 102,
+  "title": "电商评论客户之声分析工具",
+  "trigger": "把电商评论表转成结构化VOC标签、用户画像和竞品差异化报告",
+  "mode": "local-code",
+  "role": "专用",
+  "unique_position": "通用电商跨平台评论聚类",
+  "upgrade": "在5的Amazon SKU细分之外，统一不同平台星级与语言，不混用分母；给跨渠道痛点一致性",
+  "acceptance": "各渠道占比和场景独立，引用匿名行ID",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "评论CSV（文本与评分必需）；可选时间、标题、SKU、站点"
+    },
+    {
+      "id": "I02",
+      "description": "目标产品/竞品标记与采样数量"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "识别编码和字段，保留评论ID、原文、评分与SKU，去除重复并记录缺失"
+    },
+    {
+      "id": "S02",
+      "description": "建立22项字段：性别年龄职业购买角色、使用环境、功能满意度与具体功能、材质做工耐用、配送包装客服退换保修、舒适便利外观价格、竞品复购和总体情感；未提及写未知"
+    },
+    {
+      "id": "S03",
+      "description": "按小批量依原文打标，另存证据短句及置信度，允许同条多项痛点"
+    },
+    {
+      "id": "S04",
+      "description": "按SKU/时间/分数切片，统计主题提及率和情感比例并标明分母"
+    },
+    {
+      "id": "S05",
+      "description": "从明确的场景与需求归纳3–4类用户，引用脱敏例句并对竞品同口径比较"
+    },
+    {
+      "id": "S06",
+      "description": "V2差异化增强：在5的Amazon SKU细分之外，统一不同平台星级与语言，不混用分母；给跨渠道痛点一致性。"
+    },
+    {
+      "id": "S07",
+      "description": "导出打标CSV、改进机会优先级与离线HTML图表，包含样本局限"
+    }
+  ],
+  "outputs": [
+    "带标签与证据的CSV",
+    "VOC洞察Markdown",
+    "HTML交互图表（情感、主题、画像、评分、趋势、竞品）",
+    "差异化执行记录：通用电商跨平台评论聚类；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "抽查标签回指原评论；不按昵称猜测性别等属性"
+    },
+    {
+      "id": "C02",
+      "description": "计数分母与原表匹配，多标签比例可超过100%"
+    },
+    {
+      "id": "C03",
+      "description": "区分真实需求和竞品间采样偏差"
+    },
+    {
+      "id": "C04",
+      "description": "V2验收：各渠道占比和场景独立，引用匿名行ID。"
+    }
+  ],
+  "domain": "ecommerce-operations",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/simple-review-analyzer",
+    "commit": "2694cb8b032c988fbf1c2356ccd2083e2d55530f",
+    "original_skill_paths": [
+      "SKILL.md"
+    ],
+    "source_status": "success"
+  }
+}

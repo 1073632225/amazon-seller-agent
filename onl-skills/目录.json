@@ -1,0 +1,1164 @@
+[
+  {
+    "id": 1,
+    "name": "智能定格动画生成器",
+    "domain": "video-production",
+    "path": "skills/onl-video-production-v2/references/specs/001.json",
+    "original_source": "https://github.com/liangdabiao/ai-make-face-meme"
+  },
+  {
+    "id": 2,
+    "name": "智能数据分析助手",
+    "domain": "data-analytics",
+    "path": "skills/onl-data-analytics-v2/references/specs/002.json",
+    "original_source": "https://github.com/liangdabiao/claude-data-analysis"
+  },
+  {
+    "id": 3,
+    "name": "股票智能分析系统",
+    "domain": "financial-research",
+    "path": "skills/onl-financial-research-v2/references/specs/003.json",
+    "original_source": "https://github.com/liangdabiao/easy_investment_Agent_crewai"
+  },
+  {
+    "id": 4,
+    "name": "商业创意验证器",
+    "domain": "market-research",
+    "path": "skills/onl-market-research-v2/references/specs/004.json",
+    "original_source": "https://github.com/liangdabiao/Business_Idea_Validator"
+  },
+  {
+    "id": 5,
+    "name": "亚马逊商品评论分析系统",
+    "domain": "ecommerce-operations",
+    "path": "skills/onl-ecommerce-operations-v2/references/specs/005.json",
+    "original_source": "https://github.com/liangdabiao/easy-amazon-voc"
+  },
+  {
+    "id": 6,
+    "name": "智能数据枢纽",
+    "domain": "data-analytics",
+    "path": "skills/onl-data-analytics-v2/references/specs/006.json",
+    "original_source": "https://github.com/liangdabiao/AI_data_hub"
+  },
+  {
+    "id": 7,
+    "name": "英语播客视频生成器",
+    "domain": "video-production",
+    "path": "skills/onl-video-production-v2/references/specs/007.json",
+    "original_source": "https://github.com/liangdabiao/AI-generated-English-podcast-videos"
+  },
+  {
+    "id": 8,
+    "name": "多智能体检索客服系统",
+    "domain": "enterprise-operations",
+    "path": "skills/onl-enterprise-operations-v2/references/specs/008.json",
+    "original_source": "https://github.com/liangdabiao/langgraph_multi-agent-rag-customer-support"
+  },
+  {
+    "id": 9,
+    "name": "智能简历筛选系统",
+    "domain": "career-hr",
+    "path": "skills/onl-career-hr-v2/references/specs/009.json",
+    "original_source": "https://github.com/liangdabiao/LLM-Agent-Resume"
+  },
+  {
+    "id": 10,
+    "name": "简历匹配器",
+    "domain": "career-hr",
+    "path": "skills/onl-career-hr-v2/references/specs/010.json",
+    "original_source": "https://github.com/liangdabiao/resume-matcher-agent-cn"
+  },
+  {
+    "id": 11,
+    "name": "脸书广告分析器",
+    "domain": "ecommerce-operations",
+    "path": "skills/onl-ecommerce-operations-v2/references/specs/011.json",
+    "original_source": "https://github.com/liangdabiao/facebook-ads-analyzer"
+  },
+  {
+    "id": 12,
+    "name": "百炼智能聊天框",
+    "domain": "enterprise-operations",
+    "path": "skills/onl-enterprise-operations-v2/references/specs/012.json",
+    "original_source": "https://github.com/liangdabiao/bailian_ai_chatbox"
+  },
+  {
+    "id": 13,
+    "name": "股票深度研究智能体",
+    "domain": "financial-research",
+    "path": "skills/onl-financial-research-v2/references/specs/013.json",
+    "original_source": "https://github.com/liangdabiao/Claude-Code-Stock-Deep-Research-Agent"
+  },
+  {
+    "id": 14,
+    "name": "小红书商业创意验证器",
+    "domain": "market-research",
+    "path": "skills/onl-market-research-v2/references/specs/014.json",
+    "original_source": "https://github.com/liangdabiao/XHS_Business_Idea_Validator"
+  },
+  {
+    "id": 15,
+    "name": "数据分析终极版",
+    "domain": "data-analytics",
+    "path": "skills/onl-data-analytics-v2/references/specs/015.json",
+    "original_source": "https://github.com/liangdabiao/claude-data-analysis-ultra-main"
+  },
+  {
+    "id": 16,
+    "name": "深度研究智能体",
+    "domain": "research-knowledge",
+    "path": "skills/onl-research-knowledge-v2/references/specs/016.json",
+    "original_source": "https://github.com/liangdabiao/Claude-Code-Deep-Research-main"
+  },
+  {
+    "id": 17,
+    "name": "轻量深度研究智能体",
+    "domain": "research-knowledge",
+    "path": "skills/onl-research-knowledge-v2/references/specs/017.json",
+    "original_source": "https://github.com/liangdabiao/simple_claude_deep_research_agent"
+  },
+  {
+    "id": 18,
+    "name": "红迪商业创意验证器",
+    "domain": "market-research",
+    "path": "skills/onl-market-research-v2/references/specs/018.json",
+    "original_source": "https://github.com/liangdabiao/Reddit_Business_Idea_Validator"
+  },
+  {
+    "id": 19,
+    "name": "短视频社媒数据接口助手",
+    "domain": "software-engineering",
+    "path": "skills/onl-software-engineering-v2/references/specs/019.json",
+    "original_source": "https://github.com/liangdabiao/tikhub_api_skill"
+  },
+  {
+    "id": 20,
+    "name": "智能提示词对话工具",
+    "domain": "writing-marketing",
+    "path": "skills/onl-writing-marketing-v2/references/specs/020.json",
+    "original_source": "https://agents.liangdabiao.com/prompt-chat.html"
+  },
+  {
+    "id": 21,
+    "name": "提示词生成技能",
+    "domain": "writing-marketing",
+    "path": "skills/onl-writing-marketing-v2/references/specs/021.json",
+    "original_source": "https://github.com/liangdabiao/skill-ten-prompt-generator"
+  },
+  {
+    "id": 22,
+    "name": "社媒调研智能体",
+    "domain": "market-research",
+    "path": "skills/onl-market-research-v2/references/specs/022.json",
+    "original_source": "https://github.com/liangdabiao/social_research_agent"
+  },
+  {
+    "id": 23,
+    "name": "亮数据深度调研工具",
+    "domain": "market-research",
+    "path": "skills/onl-market-research-v2/references/specs/023.json",
+    "original_source": "https://github.com/liangdabiao/Bright-Data-MCP-Claude-Skill-deep-research"
+  },
+  {
+    "id": 24,
+    "name": "市场洞察技能",
+    "domain": "market-research",
+    "path": "skills/onl-market-research-v2/references/specs/024.json",
+    "original_source": "https://github.com/liangdabiao/market-insight-claude-skill"
+  },
+  {
+    "id": 25,
+    "name": "语义搜索企业与市场研究工具",
+    "domain": "market-research",
+    "path": "skills/onl-market-research-v2/references/specs/025.json",
+    "original_source": "https://github.com/liangdabiao/exa-research-mcp-skill"
+  },
+  {
+    "id": 26,
+    "name": "个人客户关系管理技能",
+    "domain": "enterprise-operations",
+    "path": "skills/onl-enterprise-operations-v2/references/specs/026.json",
+    "original_source": "https://github.com/liangdabiao/monica-crm-claude-skill"
+  },
+  {
+    "id": 27,
+    "name": "乐高积木拼搭手册",
+    "domain": "education",
+    "path": "skills/onl-education-v2/references/specs/027.json",
+    "original_source": "https://agents.liangdabiao.com/docs/docs/lego-ai-handbook.html"
+  },
+  {
+    "id": 28,
+    "name": "全网商机发现工具",
+    "domain": "market-research",
+    "path": "skills/onl-market-research-v2/references/specs/028.json",
+    "original_source": "https://github.com/liangdabiao/SeekMoney-ai"
+  },
+  {
+    "id": 29,
+    "name": "字节视频模型分镜提示词对话助手",
+    "domain": "video-production",
+    "path": "skills/onl-video-production-v2/references/specs/029.json",
+    "original_source": "https://agents.liangdabiao.com/seedance-prompt-chat.html"
+  },
+  {
+    "id": 30,
+    "name": "故事转视频分镜工作流",
+    "domain": "video-production",
+    "path": "skills/onl-video-production-v2/references/specs/030.json",
+    "original_source": "https://github.com/liangdabiao/Seedance2-Storyboard-Generator"
+  },
+  {
+    "id": 31,
+    "name": "智能拼豆底稿生成器",
+    "domain": "visual-design",
+    "path": "skills/onl-visual-design-v2/references/specs/031.json",
+    "original_source": "https://github.com/liangdabiao/perler-beads-ai"
+  },
+  {
+    "id": 32,
+    "name": "深度智能体框架技能",
+    "domain": "software-engineering",
+    "path": "skills/onl-software-engineering-v2/references/specs/032.json",
+    "original_source": "https://github.com/liangdabiao/do-deepagents-skill"
+  },
+  {
+    "id": 33,
+    "name": "轻量智能体技术栈",
+    "domain": "software-engineering",
+    "path": "skills/onl-software-engineering-v2/references/specs/033.json",
+    "original_source": "https://github.com/liangdabiao/Simple-Agentic-Stack"
+  },
+  {
+    "id": 34,
+    "name": "智能客服技能系统",
+    "domain": "enterprise-operations",
+    "path": "skills/onl-enterprise-operations-v2/references/specs/034.json",
+    "original_source": "https://github.com/liangdabiao/SKILL-kefu"
+  },
+  {
+    "id": 35,
+    "name": "电商视觉创作技能",
+    "domain": "visual-design",
+    "path": "skills/onl-visual-design-v2/references/specs/035.json",
+    "original_source": "https://github.com/liangdabiao/ecom-details-image"
+  },
+  {
+    "id": 36,
+    "name": "多模态检索增强生成系统",
+    "domain": "research-knowledge",
+    "path": "skills/onl-research-knowledge-v2/references/specs/036.json",
+    "original_source": "https://github.com/liangdabiao/Multimodal-RAG"
+  },
+  {
+    "id": 37,
+    "name": "生成式搜索内容优化工具",
+    "domain": "writing-marketing",
+    "path": "skills/onl-writing-marketing-v2/references/specs/037.json",
+    "original_source": "https://github.com/liangdabiao/GEO-Content-Optimizer-Skill"
+  },
+  {
+    "id": 38,
+    "name": "超帧视频修复工具",
+    "domain": "video-production",
+    "path": "skills/onl-video-production-v2/references/specs/038.json",
+    "original_source": "https://github.com/liangdabiao/hyperframes-fix"
+  },
+  {
+    "id": 39,
+    "name": "电商智能生图爆款流水线",
+    "domain": "visual-design",
+    "path": "skills/onl-visual-design-v2/references/specs/039.json",
+    "original_source": "https://github.com/liangdabiao/Fashion-AI"
+  },
+  {
+    "id": 40,
+    "name": "大模型知识库",
+    "domain": "research-knowledge",
+    "path": "skills/onl-research-knowledge-v2/references/specs/040.json",
+    "original_source": "https://github.com/liangdabiao/llm-wiki"
+  },
+  {
+    "id": 41,
+    "name": "智能体检索知识库",
+    "domain": "research-knowledge",
+    "path": "skills/onl-research-knowledge-v2/references/specs/041.json",
+    "original_source": "https://github.com/liangdabiao/llm-wiki-claude-agent-sdk-agentic-rag"
+  },
+  {
+    "id": 42,
+    "name": "乐高积木知识库",
+    "domain": "education",
+    "path": "skills/onl-education-v2/references/specs/042.json",
+    "original_source": "https://github.com/liangdabiao/legowiki"
+  },
+  {
+    "id": 43,
+    "name": "乐高积木马赛克生成器",
+    "domain": "visual-design",
+    "path": "skills/onl-visual-design-v2/references/specs/043.json",
+    "original_source": "https://github.com/liangdabiao/brickMosaic"
+  },
+  {
+    "id": 44,
+    "name": "亚马逊深度分析技能",
+    "domain": "ecommerce-selection",
+    "path": "skills/onl-ecommerce-selection-v2/references/specs/044.json",
+    "original_source": "https://github.com/liangdabiao/Amazon-Skills-Liang"
+  },
+  {
+    "id": 45,
+    "name": "拼豆像素画小程序",
+    "domain": "visual-design",
+    "path": "skills/onl-visual-design-v2/references/specs/045.json",
+    "original_source": "https://github.com/liangdabiao/perlerBeadsApplet"
+  },
+  {
+    "id": 46,
+    "name": "游戏精灵图生成器",
+    "domain": "visual-design",
+    "path": "skills/onl-visual-design-v2/references/specs/046.json",
+    "original_source": "https://github.com/liangdabiao/302Sprite"
+  },
+  {
+    "id": 47,
+    "name": "智能游戏开发助手",
+    "domain": "software-engineering",
+    "path": "skills/onl-software-engineering-v2/references/specs/047.json",
+    "original_source": "https://github.com/liangdabiao/Godogen"
+  },
+  {
+    "id": 48,
+    "name": "飞书智能效率系统",
+    "domain": "enterprise-operations",
+    "path": "skills/onl-enterprise-operations-v2/references/specs/048.json",
+    "original_source": "https://github.com/liangdabiao/lark-workflow-feishu-cli"
+  },
+  {
+    "id": 49,
+    "name": "跨境电商智能知识库",
+    "domain": "ecommerce-selection",
+    "path": "skills/onl-ecommerce-selection-v2/references/specs/049.json",
+    "original_source": "https://github.com/liangdabiao/kj-llm-wiki"
+  },
+  {
+    "id": 50,
+    "name": "钉钉智能效率系统",
+    "domain": "enterprise-operations",
+    "path": "skills/onl-enterprise-operations-v2/references/specs/050.json",
+    "original_source": "https://github.com/liangdabiao/dingtalk-cli-workflow"
+  },
+  {
+    "id": 51,
+    "name": "企业微信智能体工作台",
+    "domain": "enterprise-operations",
+    "path": "skills/onl-enterprise-operations-v2/references/specs/051.json",
+    "original_source": "https://github.com/liangdabiao/wecomcli_crm"
+  },
+  {
+    "id": 52,
+    "name": "全能数据获取技能工具箱",
+    "domain": "software-engineering",
+    "path": "skills/onl-software-engineering-v2/references/specs/052.json",
+    "original_source": "https://github.com/liangdabiao/fetch-everything"
+  },
+  {
+    "id": 53,
+    "name": "亚马逊选品全维度分析工具",
+    "domain": "ecommerce-selection",
+    "path": "skills/onl-ecommerce-selection-v2/references/specs/053.json",
+    "original_source": "https://github.com/liangdabiao/amazon-sorftime-research-MCP-skill"
+  },
+  {
+    "id": 54,
+    "name": "亚马逊流量与关键词研究平台",
+    "domain": "ecommerce-operations",
+    "path": "skills/onl-ecommerce-operations-v2/references/specs/054.json",
+    "original_source": "https://github.com/liangdabiao/sif-amazon-research"
+  },
+  {
+    "id": 55,
+    "name": "智能体框架开发技能",
+    "domain": "software-engineering",
+    "path": "skills/onl-software-engineering-v2/references/specs/055.json",
+    "original_source": "https://github.com/liangdabiao/flue-framework-skill"
+  },
+  {
+    "id": 56,
+    "name": "智能体开发套件技能",
+    "domain": "software-engineering",
+    "path": "skills/onl-software-engineering-v2/references/specs/056.json",
+    "original_source": "https://github.com/liangdabiao/claudesdk-skill"
+  },
+  {
+    "id": 57,
+    "name": "电商图片对话工具",
+    "domain": "visual-design",
+    "path": "skills/onl-visual-design-v2/references/specs/057.json",
+    "original_source": "https://github.com/liangdabiao/claudesdk-ecom-image-chat"
+  },
+  {
+    "id": 58,
+    "name": "电商详情图操作界面",
+    "domain": "visual-design",
+    "path": "skills/onl-visual-design-v2/references/specs/058.json",
+    "original_source": "https://github.com/liangdabiao/ecom-details-image-ui"
+  },
+  {
+    "id": 59,
+    "name": "智能投研助手",
+    "domain": "financial-research",
+    "path": "skills/onl-financial-research-v2/references/specs/059.json",
+    "original_source": "https://github.com/liangdabiao/ai-investor"
+  },
+  {
+    "id": 60,
+    "name": "周末城市旅行规划",
+    "domain": "personal-travel",
+    "path": "skills/onl-personal-travel-v2/references/specs/060.json",
+    "original_source": "https://github.com/liangdabiao/weekend-city-trip"
+  },
+  {
+    "id": 61,
+    "name": "亚马逊商品详情页语音搜索优化检查器",
+    "domain": "ecommerce-operations",
+    "path": "skills/onl-ecommerce-operations-v2/references/specs/061.json",
+    "original_source": "https://github.com/liangdabiao/amazon-listing-alexa-optimizer"
+  },
+  {
+    "id": 62,
+    "name": "生成式搜索全流程平台",
+    "domain": "writing-marketing",
+    "path": "skills/onl-writing-marketing-v2/references/specs/062.json",
+    "original_source": "https://github.com/liangdabiao/geolook"
+  },
+  {
+    "id": 63,
+    "name": "播客短视频生成器",
+    "domain": "video-production",
+    "path": "skills/onl-video-production-v2/references/specs/063.json",
+    "original_source": "https://github.com/liangdabiao/podcast-shorts-remotion"
+  },
+  {
+    "id": 64,
+    "name": "手绘日记漫画视频生成器",
+    "domain": "video-production",
+    "path": "skills/onl-video-production-v2/references/specs/064.json",
+    "original_source": "https://github.com/liangdabiao/story-handdrawn-remotion"
+  },
+  {
+    "id": 65,
+    "name": "公众号文章视频生成器",
+    "domain": "video-production",
+    "path": "skills/onl-video-production-v2/references/specs/065.json",
+    "original_source": "https://github.com/liangdabiao/wechat-article-remotion"
+  },
+  {
+    "id": 66,
+    "name": "数学证明动画生成器",
+    "domain": "education",
+    "path": "skills/onl-education-v2/references/specs/066.json",
+    "original_source": "https://github.com/liangdabiao/geometry-math-proof-remotion"
+  },
+  {
+    "id": 67,
+    "name": "剪纸分层动画生成器",
+    "domain": "video-production",
+    "path": "skills/onl-video-production-v2/references/specs/067.json",
+    "original_source": "https://github.com/liangdabiao/paper-cutout-remotion"
+  },
+  {
+    "id": 68,
+    "name": "互动教学技能套件",
+    "domain": "education",
+    "path": "skills/onl-education-v2/references/specs/068.json",
+    "original_source": "https://github.com/liangdabiao/edulab"
+  },
+  {
+    "id": 69,
+    "name": "多模型创作技能",
+    "domain": "software-engineering",
+    "path": "skills/onl-software-engineering-v2/references/specs/069.json",
+    "original_source": "https://github.com/liangdabiao/apiz-skill"
+  },
+  {
+    "id": 70,
+    "name": "静态加密技能",
+    "domain": "software-engineering",
+    "path": "skills/onl-software-engineering-v2/references/specs/070.json",
+    "original_source": "https://github.com/liangdabiao/staticshield-skill"
+  },
+  {
+    "id": 71,
+    "name": "几何绘图对话助手",
+    "domain": "education",
+    "path": "skills/onl-education-v2/references/specs/071.json",
+    "original_source": "https://github.com/liangdabiao/Geogebra-WebChat"
+  },
+  {
+    "id": 72,
+    "name": "互动数学教科书",
+    "domain": "education",
+    "path": "skills/onl-education-v2/references/specs/072.json",
+    "original_source": "https://github.com/liangdabiao/textbooks"
+  },
+  {
+    "id": 73,
+    "name": "视频技能工具包",
+    "domain": "video-production",
+    "path": "skills/onl-video-production-v2/references/specs/073.json",
+    "original_source": "https://github.com/liangdabiao/video-skills-toolkit"
+  },
+  {
+    "id": 74,
+    "name": "课程网站制作技能",
+    "domain": "education",
+    "path": "skills/onl-education-v2/references/specs/074.json",
+    "original_source": "https://github.com/liangdabiao/course-site-skill"
+  },
+  {
+    "id": 75,
+    "name": "科学技术工程数学插图生成技能",
+    "domain": "education",
+    "path": "skills/onl-education-v2/references/specs/075.json",
+    "original_source": "https://github.com/liangdabiao/stem-illustration-skill"
+  },
+  {
+    "id": 76,
+    "name": "跨境短视频商城数据分析技能",
+    "domain": "ecommerce-selection",
+    "path": "skills/onl-ecommerce-selection-v2/references/specs/076.json",
+    "original_source": "https://github.com/liangdabiao/fastmoss-rpa-skills"
+  },
+  {
+    "id": 77,
+    "name": "多语言翻译技能合集",
+    "domain": "writing-marketing",
+    "path": "skills/onl-writing-marketing-v2/references/specs/077.json",
+    "original_source": "https://github.com/liangdabiao/i18n-helper-skills"
+  },
+  {
+    "id": 78,
+    "name": "双风格长文写作技能集",
+    "domain": "writing-marketing",
+    "path": "skills/onl-writing-marketing-v2/references/specs/078.json",
+    "original_source": "https://github.com/liangdabiao/liurun-bookwriter-skills"
+  },
+  {
+    "id": 79,
+    "name": "卖家精灵亚马逊工具集",
+    "domain": "ecommerce-selection",
+    "path": "skills/onl-ecommerce-selection-v2/references/specs/079.json",
+    "original_source": "https://github.com/liangdabiao/sellersprite-rpa-skills"
+  },
+  {
+    "id": 80,
+    "name": "亚马逊第三方选品工具集",
+    "domain": "ecommerce-selection",
+    "path": "skills/onl-ecommerce-selection-v2/references/specs/080.json",
+    "original_source": "https://github.com/liangdabiao/sorftime-rpa-skills"
+  },
+  {
+    "id": 81,
+    "name": "字节视频模型广告制作助手",
+    "domain": "video-production",
+    "path": "skills/onl-video-production-v2/references/specs/081.json",
+    "original_source": "https://agents.liangdabiao.com/seedance-prompt-ads.html"
+  },
+  {
+    "id": 82,
+    "name": "故事手绘视频生成器",
+    "domain": "video-production",
+    "path": "skills/onl-video-production-v2/references/specs/082.json",
+    "original_source": "https://github.com/liangdabiao/story-handdrawn-video"
+  },
+  {
+    "id": 83,
+    "name": "拼豆图纸生成技能",
+    "domain": "visual-design",
+    "path": "skills/onl-visual-design-v2/references/specs/083.json",
+    "original_source": "https://github.com/liangdabiao/perler-beads-skill"
+  },
+  {
+    "id": 84,
+    "name": "桌游开发技能",
+    "domain": "software-engineering",
+    "path": "skills/onl-software-engineering-v2/references/specs/084.json",
+    "original_source": "https://github.com/liangdabiao/boardgame-io-skill"
+  },
+  {
+    "id": 85,
+    "name": "简历批评家",
+    "domain": "career-hr",
+    "path": "skills/onl-career-hr-v2/references/specs/085.json",
+    "original_source": "https://github.com/liangdabiao/resume-matcher-skill"
+  },
+  {
+    "id": 86,
+    "name": "小红书业务创意验证技能",
+    "domain": "market-research",
+    "path": "skills/onl-market-research-v2/references/specs/086.json",
+    "original_source": "https://github.com/liangdabiao/xhs-business-validator-skill"
+  },
+  {
+    "id": 87,
+    "name": "深度求索视频视觉问答",
+    "domain": "research-knowledge",
+    "path": "skills/onl-research-knowledge-v2/references/specs/087.json",
+    "original_source": "https://github.com/liangdabiao/deepseek-v4-flash-vision-video-rag"
+  },
+  {
+    "id": 88,
+    "name": "上美影风格短剧生成器",
+    "domain": "video-production",
+    "path": "skills/onl-video-production-v2/references/specs/088.json",
+    "original_source": "https://github.com/liangdabiao/smy-seedance-storyboard"
+  },
+  {
+    "id": 89,
+    "name": "带货爆款视频复刻器",
+    "domain": "video-production",
+    "path": "skills/onl-video-production-v2/references/specs/089.json",
+    "original_source": "https://github.com/liangdabiao/ecom-video-seedance-prompt"
+  },
+  {
+    "id": 90,
+    "name": "数学概念短片生成器",
+    "domain": "education",
+    "path": "skills/onl-education-v2/references/specs/090.json",
+    "original_source": "https://github.com/liangdabiao/math-concept-film"
+  },
+  {
+    "id": 91,
+    "name": "智谱视觉检索技能集",
+    "domain": "research-knowledge",
+    "path": "skills/onl-research-knowledge-v2/references/specs/091.json",
+    "original_source": "https://github.com/liangdabiao/glm-5.3-flash-vision-rag"
+  },
+  {
+    "id": 92,
+    "name": "深度求索视觉检索问答系统",
+    "domain": "research-knowledge",
+    "path": "skills/onl-research-knowledge-v2/references/specs/092.json",
+    "original_source": "https://github.com/liangdabiao/deepseek-v4-flash-vision-rag"
+  },
+  {
+    "id": 93,
+    "name": "深度求索插件开发技能",
+    "domain": "software-engineering",
+    "path": "skills/onl-software-engineering-v2/references/specs/093.json",
+    "original_source": "https://github.com/liangdabiao/dsh-plugin-developer-skill"
+  },
+  {
+    "id": 94,
+    "name": "生词捕获工具",
+    "domain": "education",
+    "path": "skills/onl-education-v2/references/specs/094.json",
+    "original_source": "https://github.com/liangdabiao/SeekWord"
+  },
+  {
+    "id": 95,
+    "name": "白板讲解动画",
+    "domain": "video-production",
+    "path": "skills/onl-video-production-v2/references/specs/095.json",
+    "original_source": "https://github.com/liangdabiao/whiteboard-explainer"
+  },
+  {
+    "id": 96,
+    "name": "字节视频模型分镜提示词助手",
+    "domain": "video-production",
+    "path": "skills/onl-video-production-v2/references/specs/096.json",
+    "original_source": "https://github.com/liangdabiao/make-prompt-seedance2"
+  },
+  {
+    "id": 97,
+    "name": "多智能体股票分析系统",
+    "domain": "financial-research",
+    "path": "skills/onl-financial-research-v2/references/specs/097.json",
+    "original_source": "https://github.com/liangdabiao/crewai_stock_analysis_system"
+  },
+  {
+    "id": 98,
+    "name": "企业级智能金融分析系统",
+    "domain": "financial-research",
+    "path": "skills/onl-financial-research-v2/references/specs/098.json",
+    "original_source": "https://github.com/liangdabiao/autogen-financial-analysis"
+  },
+  {
+    "id": 99,
+    "name": "轻量视频复刻工具",
+    "domain": "video-production",
+    "path": "skills/onl-video-production-v2/references/specs/099.json",
+    "original_source": "https://github.com/liangdabiao/video-clone-lite"
+  },
+  {
+    "id": 100,
+    "name": "网站智能客服",
+    "domain": "enterprise-operations",
+    "path": "skills/onl-enterprise-operations-v2/references/specs/100.json",
+    "original_source": "https://github.com/liangdabiao/wordpress_kefu_ai_agent"
+  },
+  {
+    "id": 101,
+    "name": "多智能体股票投研系统",
+    "domain": "financial-research",
+    "path": "skills/onl-financial-research-v2/references/specs/101.json",
+    "original_source": "https://github.com/liangdabiao/investment_Agent_langgraph_crewai"
+  },
+  {
+    "id": 102,
+    "name": "电商评论客户之声分析工具",
+    "domain": "ecommerce-operations",
+    "path": "skills/onl-ecommerce-operations-v2/references/specs/102.json",
+    "original_source": "https://github.com/liangdabiao/simple-review-analyzer"
+  },
+  {
+    "id": 103,
+    "name": "亚马逊五十四技能智能助手",
+    "domain": "ecommerce-selection",
+    "path": "skills/onl-ecommerce-selection-v2/references/specs/103.json",
+    "original_source": "https://github.com/liangdabiao/claudesdk-amazon-skills-chat"
+  },
+  {
+    "id": 104,
+    "name": "双智能体写作方案",
+    "domain": "writing-marketing",
+    "path": "skills/onl-writing-marketing-v2/references/specs/104.json",
+    "original_source": "https://github.com/liangdabiao/deep_search_write"
+  },
+  {
+    "id": 105,
+    "name": "字节视频模型脚本分镜对话应用",
+    "domain": "video-production",
+    "path": "skills/onl-video-production-v2/references/specs/105.json",
+    "original_source": "https://github.com/liangdabiao/claudesdk-seedance-chat"
+  },
+  {
+    "id": 106,
+    "name": "恒生科技年度智能全景报告",
+    "domain": "financial-research",
+    "path": "skills/onl-financial-research-v2/references/specs/106.json",
+    "original_source": "https://github.com/liangdabiao/HSTECH_2026_AI_SUMMARY"
+  },
+  {
+    "id": 107,
+    "name": "产品动图生成器",
+    "domain": "visual-design",
+    "path": "skills/onl-visual-design-v2/references/specs/107.json",
+    "original_source": "https://github.com/liangdabiao/product-motion-gif"
+  },
+  {
+    "id": 108,
+    "name": "智能体技术教学站",
+    "domain": "education",
+    "path": "skills/onl-education-v2/references/specs/108.json",
+    "original_source": "https://github.com/liangdabiao/liangdabiao.github.io"
+  },
+  {
+    "id": 109,
+    "name": "股票财经图表对话助手",
+    "domain": "financial-research",
+    "path": "skills/onl-financial-research-v2/references/specs/109.json",
+    "original_source": "https://github.com/liangdabiao/claudesdk-financial-chart-chat"
+  },
+  {
+    "id": 110,
+    "name": "用户需求洞察对话平台",
+    "domain": "market-research",
+    "path": "skills/onl-market-research-v2/references/specs/110.json",
+    "original_source": "https://github.com/liangdabiao/claudesdk-market-insight-chat"
+  },
+  {
+    "id": 111,
+    "name": "语义搜索对话调研平台",
+    "domain": "market-research",
+    "path": "skills/onl-market-research-v2/references/specs/111.json",
+    "original_source": "https://github.com/liangdabiao/claudesdk-exa-chat"
+  },
+  {
+    "id": 112,
+    "name": "亚马逊竞品详情页穿透分析",
+    "domain": "ecommerce-operations",
+    "path": "skills/onl-ecommerce-operations-v2/references/specs/112.json",
+    "original_source": "https://github.com/liangdabiao/claudesdk-amazon-chat"
+  },
+  {
+    "id": 113,
+    "name": "深度求索电商图片插件",
+    "domain": "visual-design",
+    "path": "skills/onl-visual-design-v2/references/specs/113.json",
+    "original_source": "https://github.com/liangdabiao/ecom-details-image-plugin"
+  },
+  {
+    "id": 114,
+    "name": "乐高积木动画制片技能",
+    "domain": "video-production",
+    "path": "skills/onl-video-production-v2/references/specs/114.json",
+    "original_source": "https://github.com/liangdabiao/lego-cinematic-remix"
+  },
+  {
+    "id": 115,
+    "name": "后端轻量智能体框架",
+    "domain": "software-engineering",
+    "path": "skills/onl-software-engineering-v2/references/specs/115.json",
+    "original_source": "https://github.com/liangdabiao/simple_ai_toolset"
+  },
+  {
+    "id": 116,
+    "name": "技能转网络接口运行时",
+    "domain": "software-engineering",
+    "path": "skills/onl-software-engineering-v2/references/specs/116.json",
+    "original_source": "https://github.com/liangdabiao/langgraph-runtime-skill-agent"
+  },
+  {
+    "id": 117,
+    "name": "飞书多维表格客户管理",
+    "domain": "enterprise-operations",
+    "path": "skills/onl-enterprise-operations-v2/references/specs/117.json",
+    "original_source": "https://github.com/liangdabiao/lark-crm-feishu-cli"
+  },
+  {
+    "id": 118,
+    "name": "小黑动画视频导演",
+    "domain": "video-production",
+    "path": "skills/onl-video-production-v2/references/specs/118.json",
+    "original_source": "https://github.com/liangdabiao/directing-xiaohei-videos"
+  },
+  {
+    "id": 119,
+    "name": "股票尽调一体化引擎",
+    "domain": "financial-research",
+    "path": "skills/onl-financial-research-v2/references/specs/119.json",
+    "original_source": "https://github.com/liangdabiao/stock-deep-research-skill"
+  },
+  {
+    "id": 120,
+    "name": "深度研究报告生成器",
+    "domain": "research-knowledge",
+    "path": "skills/onl-research-knowledge-v2/references/specs/120.json",
+    "original_source": "https://github.com/liangdabiao/deep-research-agent-skill"
+  },
+  {
+    "id": 121,
+    "name": "数据分析实战教程",
+    "domain": "data-analytics",
+    "path": "skills/onl-data-analytics-v2/references/specs/121.json",
+    "original_source": "https://github.com/liangdabiao/datalogic"
+  },
+  {
+    "id": 122,
+    "name": "智能工程从零学教程",
+    "domain": "education",
+    "path": "skills/onl-education-v2/references/specs/122.json",
+    "original_source": "https://github.com/liangdabiao/ai-engineering-from-scratch"
+  },
+  {
+    "id": 123,
+    "name": "红迪公开调研方法论",
+    "domain": "market-research",
+    "path": "skills/onl-market-research-v2/references/specs/123.json",
+    "original_source": "https://github.com/liangdabiao/reddit-research"
+  },
+  {
+    "id": 124,
+    "name": "新概念英语在线点读",
+    "domain": "education",
+    "path": "skills/onl-education-v2/references/specs/124.json",
+    "original_source": "https://github.com/liangdabiao/NCE-Flow"
+  },
+  {
+    "id": 125,
+    "name": "科学技术工程数学概念动画",
+    "domain": "education",
+    "path": "skills/onl-education-v2/references/specs/125.json",
+    "original_source": "https://github.com/liangdabiao/STEMViz"
+  },
+  {
+    "id": 126,
+    "name": "手绘讲解动画视频",
+    "domain": "video-production",
+    "path": "skills/onl-video-production-v2/references/specs/126.json",
+    "original_source": "https://github.com/liangdabiao/whiteboard-teacher-video"
+  },
+  {
+    "id": 127,
+    "name": "真人实拍短剧分镜器",
+    "domain": "video-production",
+    "path": "skills/onl-video-production-v2/references/specs/127.json",
+    "original_source": "https://github.com/liangdabiao/seedance-storyboard-generator-realman"
+  },
+  {
+    "id": 128,
+    "name": "图片理解与风格复刻技能",
+    "domain": "visual-design",
+    "path": "skills/onl-visual-design-v2/references/specs/128.json",
+    "original_source": "https://github.com/liangdabiao/glm-image-skills"
+  },
+  {
+    "id": 129,
+    "name": "个人接单经营管理技能",
+    "domain": "enterprise-operations",
+    "path": "skills/onl-enterprise-operations-v2/references/specs/129.json",
+    "original_source": "https://github.com/liangdabiao/opc-ops-skill"
+  },
+  {
+    "id": 130,
+    "name": "漫画故事视频工具",
+    "domain": "video-production",
+    "path": "skills/onl-video-production-v2/references/specs/130.json",
+    "original_source": "https://github.com/liangdabiao/comic-story-video"
+  },
+  {
+    "id": 131,
+    "name": "真人感肖像视频",
+    "domain": "video-production",
+    "path": "skills/onl-video-production-v2/references/specs/131.json",
+    "original_source": "https://github.com/liangdabiao/realistic-portrait-video"
+  },
+  {
+    "id": 132,
+    "name": "手绘讲解微动效视频",
+    "domain": "video-production",
+    "path": "skills/onl-video-production-v2/references/specs/132.json",
+    "original_source": "https://github.com/liangdabiao/whiteboard-teacher-video-motion"
+  },
+  {
+    "id": 133,
+    "name": "小红书副业机会研究",
+    "domain": "market-research",
+    "path": "skills/onl-market-research-v2/references/specs/133.json",
+    "original_source": "https://github.com/liangdabiao/xhs-tool-sidehustle"
+  },
+  {
+    "id": 134,
+    "name": "生图提示词工作室",
+    "domain": "visual-design",
+    "path": "skills/onl-visual-design-v2/references/specs/134.json",
+    "original_source": "https://github.com/liangdabiao/image-prompt-studio"
+  },
+  {
+    "id": 135,
+    "name": "闲鱼卖家助手",
+    "domain": "ecommerce-operations",
+    "path": "skills/onl-ecommerce-operations-v2/references/specs/135.json",
+    "original_source": "https://github.com/liangdabiao/xianyu-assistant"
+  },
+  {
+    "id": 136,
+    "name": "红狐数据接口技能",
+    "domain": "software-engineering",
+    "path": "skills/onl-software-engineering-v2/references/specs/136.json",
+    "original_source": "https://github.com/liangdabiao/redfox_api_skill"
+  },
+  {
+    "id": 137,
+    "name": "抖音商业创意验证器",
+    "domain": "market-research",
+    "path": "skills/onl-market-research-v2/references/specs/137.json",
+    "original_source": "https://github.com/liangdabiao/douyin-business-validator"
+  },
+  {
+    "id": 138,
+    "name": "科学技术工程数学科普视频",
+    "domain": "education",
+    "path": "skills/onl-education-v2/references/specs/138.json",
+    "original_source": "https://github.com/liangdabiao/stem-explainer-video"
+  },
+  {
+    "id": 139,
+    "name": "三维实验课件",
+    "domain": "education",
+    "path": "skills/onl-education-v2/references/specs/139.json",
+    "original_source": "https://github.com/liangdabiao/3d-courseware"
+  },
+  {
+    "id": 140,
+    "name": "招聘线索客户开发",
+    "domain": "market-research",
+    "path": "skills/onl-market-research-v2/references/specs/140.json",
+    "original_source": "https://github.com/liangdabiao/hiring-signal-leadgen"
+  },
+  {
+    "id": 141,
+    "name": "独立工具副业研究",
+    "domain": "market-research",
+    "path": "skills/onl-market-research-v2/references/specs/141.json",
+    "original_source": "https://github.com/liangdabiao/tool-sidehustle"
+  },
+  {
+    "id": 142,
+    "name": "汉风工笔动画分镜器",
+    "domain": "video-production",
+    "path": "skills/onl-video-production-v2/references/specs/142.json",
+    "original_source": "https://github.com/liangdabiao/han-gongbi-seedance-storyboard"
+  },
+  {
+    "id": 143,
+    "name": "品牌商业短片制作",
+    "domain": "video-production",
+    "path": "skills/onl-video-production-v2/references/specs/143.json",
+    "original_source": "https://github.com/liangdabiao/tvc-ad"
+  },
+  {
+    "id": 144,
+    "name": "可灵极端表演分镜技能",
+    "domain": "video-production",
+    "path": "skills/onl-video-production-v2/references/specs/144.json",
+    "original_source": "https://github.com/liangdabiao/kling-extreme-performance"
+  },
+  {
+    "id": 145,
+    "name": "真人口播风格视频",
+    "domain": "video-production",
+    "path": "skills/onl-video-production-v2/references/specs/145.json",
+    "original_source": "https://github.com/liangdabiao/liang-ugc-video"
+  },
+  {
+    "id": 146,
+    "name": "亚马逊运营智能助手",
+    "domain": "ecommerce-selection",
+    "path": "skills/onl-ecommerce-selection-v2/references/specs/146.json",
+    "original_source": "https://github.com/liangdabiao/amazon-ecom-agent"
+  },
+  {
+    "id": 147,
+    "name": "智能商业广告片制作",
+    "domain": "video-production",
+    "path": "skills/onl-video-production-v2/references/specs/147.json",
+    "original_source": "https://github.com/liangdabiao/ai-ad-film"
+  },
+  {
+    "id": 148,
+    "name": "复古掌机游戏开发",
+    "domain": "hardware",
+    "path": "skills/onl-hardware-v2/references/specs/148.json",
+    "original_source": "https://github.com/liangdabiao/r36s-godot-dev"
+  },
+  {
+    "id": 149,
+    "name": "智能编程桌面宠物",
+    "domain": "hardware",
+    "path": "skills/onl-hardware-v2/references/specs/149.json",
+    "original_source": "https://github.com/liangdabiao/esp-mosaico-HachimoDock"
+  },
+  {
+    "id": 150,
+    "name": "三键纯音乐网络电台",
+    "domain": "hardware",
+    "path": "skills/onl-hardware-v2/references/specs/150.json",
+    "original_source": "https://github.com/liangdabiao/ai-passport-music-radio"
+  },
+  {
+    "id": 151,
+    "name": "央广网络电台",
+    "domain": "hardware",
+    "path": "skills/onl-hardware-v2/references/specs/151.json",
+    "original_source": "https://github.com/liangdabiao/ai-passport-cnr-radio"
+  },
+  {
+    "id": 152,
+    "name": "全球网络电台浏览器",
+    "domain": "hardware",
+    "path": "skills/onl-hardware-v2/references/specs/152.json",
+    "original_source": "https://github.com/liangdabiao/ai-passport-radio-browser"
+  },
+  {
+    "id": 153,
+    "name": "微型设备应用开发技能",
+    "domain": "hardware",
+    "path": "skills/onl-hardware-v2/references/specs/153.json",
+    "original_source": "https://github.com/liangdabiao/esp-mosaico-app-development-skill"
+  },
+  {
+    "id": 154,
+    "name": "赫尔墨斯智能体终端适配",
+    "domain": "hardware",
+    "path": "skills/onl-hardware-v2/references/specs/154.json",
+    "original_source": "https://github.com/liangdabiao/hermes-passport"
+  },
+  {
+    "id": 155,
+    "name": "自托管语音智能终端",
+    "domain": "hardware",
+    "path": "skills/onl-hardware-v2/references/specs/155.json",
+    "original_source": "https://github.com/liangdabiao/octop-passport"
+  },
+  {
+    "id": 156,
+    "name": "生成式搜索优化对话工具",
+    "domain": "writing-marketing",
+    "path": "skills/onl-writing-marketing-v2/references/specs/156.json",
+    "original_source": "https://github.com/liangdabiao/claudesdk-geo-chat"
+  },
+  {
+    "id": 157,
+    "name": "多智能体网页研究平台",
+    "domain": "research-knowledge",
+    "path": "skills/onl-research-knowledge-v2/references/specs/157.json",
+    "original_source": "https://github.com/liangdabiao/claudesdk-research-chat"
+  },
+  {
+    "id": 158,
+    "name": "电商评论画像与看板",
+    "domain": "ecommerce-operations",
+    "path": "skills/onl-ecommerce-operations-v2/references/specs/158.json",
+    "original_source": "https://github.com/liangdabiao/claudesdk-review-chat"
+  },
+  {
+    "id": 159,
+    "name": "跨平台社媒调研对话工具",
+    "domain": "market-research",
+    "path": "skills/onl-market-research-v2/references/specs/159.json",
+    "original_source": "https://github.com/liangdabiao/claudesdk-social-chat"
+  },
+  {
+    "id": 160,
+    "name": "八阶段股票尽调对话工具",
+    "domain": "financial-research",
+    "path": "skills/onl-financial-research-v2/references/specs/160.json",
+    "original_source": "https://github.com/liangdabiao/claudesdk-stock-chat"
+  },
+  {
+    "id": 161,
+    "name": "多智能体深度研究流水线",
+    "domain": "research-knowledge",
+    "path": "skills/onl-research-knowledge-v2/references/specs/161.json",
+    "original_source": "https://github.com/liangdabiao/claudesdk-deep-research-chat"
+  },
+  {
+    "id": 162,
+    "name": "表格数据分析对话工具",
+    "domain": "data-analytics",
+    "path": "skills/onl-data-analytics-v2/references/specs/162.json",
+    "original_source": "https://github.com/liangdabiao/claudesdk-data-chat"
+  },
+  {
+    "id": 163,
+    "name": "动作片提示词专家",
+    "domain": "video-production",
+    "path": "skills/onl-video-production-v2/references/specs/163.json",
+    "original_source": "https://github.com/liangdabiao/anime-action-sakuga"
+  },
+  {
+    "id": 164,
+    "name": "打斗设计引擎",
+    "domain": "video-production",
+    "path": "skills/onl-video-production-v2/references/specs/164.json",
+    "original_source": "https://github.com/liangdabiao/fight-design-engine"
+  },
+  {
+    "id": 165,
+    "name": "海外社交媒体调研",
+    "domain": "market-research",
+    "path": "skills/onl-market-research-v2/references/specs/165.json",
+    "original_source": "https://github.com/liangdabiao/overseas-social-research-skill"
+  },
+  {
+    "id": 166,
+    "name": "复古水彩分镜器",
+    "domain": "video-production",
+    "path": "skills/onl-video-production-v2/references/specs/166.json",
+    "original_source": "https://github.com/liangdabiao/seedance-storyboard-generator-retro-watercolor"
+  }
+]

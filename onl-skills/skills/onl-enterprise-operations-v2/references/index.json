@@ -1,0 +1,92 @@
+[
+  {
+    "number": 8,
+    "title": "多智能体检索客服系统",
+    "id": "langgraph-multi-agent-rag-customer-support",
+    "trigger": "开发有知识库、意图路由及人工审核的跨旅行/电商客服工作流",
+    "role": "主流程",
+    "unique_position": "有审批状态机的多场景客服",
+    "mode": "local-code"
+  },
+  {
+    "number": 12,
+    "title": "百炼智能聊天框",
+    "id": "bailian-ai-chatbox",
+    "trigger": "开发使用阿里云百炼或本地模拟模型的轻量多轮聊天网页",
+    "role": "适配",
+    "unique_position": "轻量百炼或本地聊天界面",
+    "mode": "local-code"
+  },
+  {
+    "number": 26,
+    "title": "个人客户关系管理技能",
+    "id": "monica-crm-claude-skill",
+    "trigger": "通过对话新增或更新经授权的客户联系人、跟进事项、标签或提醒",
+    "role": "专用",
+    "unique_position": "个人CRM关系与跟进管理",
+    "mode": "hybrid"
+  },
+  {
+    "number": 34,
+    "title": "智能客服技能系统",
+    "id": "skill-kefu",
+    "trigger": "搭建有意图分类、RAG、工单、客服转人工及评估的智能客服系统",
+    "role": "专用",
+    "unique_position": "RAG客服知识及工单",
+    "mode": "local-code"
+  },
+  {
+    "number": 48,
+    "title": "飞书智能效率系统",
+    "id": "lark-workflow",
+    "trigger": "在已授权飞书工作区处理 CRM、会议待办、文档、表格/库存、简报和流程协作。",
+    "role": "适配",
+    "unique_position": "飞书统一办公入口",
+    "mode": "hybrid"
+  },
+  {
+    "number": 50,
+    "title": "钉钉智能效率系统",
+    "id": "dingtalk-workflow",
+    "trigger": "使用已授权钉钉资料整理晨报、会议待办、个人 CRM、知识库、审批和日程。",
+    "role": "适配",
+    "unique_position": "钉钉办公数据适配",
+    "mode": "hybrid"
+  },
+  {
+    "number": 51,
+    "title": "企业微信智能体工作台",
+    "id": "wecomcli-crm",
+    "trigger": "在已授权企业微信中整理客户、会话跟进、会议待办、工单和团队经营看板。",
+    "role": "适配",
+    "unique_position": "企业微信客户协作接入",
+    "mode": "hybrid"
+  },
+  {
+    "number": 100,
+    "title": "网站智能客服",
+    "id": "wordpress-kefu-ai-agent",
+    "trigger": "为WordPress或独立站开发由自有知识库驱动、可转人工的智能客服聊天组件。",
+    "role": "专用",
+    "unique_position": "网站客服组件与知识接入",
+    "mode": "hybrid"
+  },
+  {
+    "number": 117,
+    "title": "飞书多维表格客户管理",
+    "id": "lark-crm-feishu-cli",
+    "trigger": "把飞书多维表格用于客户、商机、跟进、合同、销售组织与统计管理",
+    "role": "专用",
+    "unique_position": "飞书多维表格CRM运营",
+    "mode": "hybrid"
+  },
+  {
+    "number": 129,
+    "title": "个人接单经营管理技能",
+    "id": "opc-ops-skill",
+    "trigger": "为自由职业者、一人公司小项目制定筛客、报价、合同交付、验收和应收款管理动作",
+    "role": "主流程",
+    "unique_position": "自由职业经营台账与验收",
+    "mode": "native-workflow"
+  }
+]

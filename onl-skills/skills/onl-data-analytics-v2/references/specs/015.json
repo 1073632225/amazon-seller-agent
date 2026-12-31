@@ -1,0 +1,110 @@
+{
+  "number": 15,
+  "title": "数据分析终极版",
+  "trigger": "为互联网业务做增长、留存、漏斗、RFM、LTV和A/B测试的综合分析",
+  "mode": "local-code",
+  "role": "主流程",
+  "unique_position": "增长、留存、漏斗与LTV联动",
+  "upgrade": "建立同期cohort，核对指标分母；按生命周期环节列最有影响的增量试验",
+  "acceptance": "留存、漏斗去重规则可复算，A/B数据独立",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "事件日志或交易/用户表"
+    },
+    {
+      "id": "I02",
+      "description": "用户ID、时间与事件字典"
+    },
+    {
+      "id": "I03",
+      "description": "业务窗口、币种、实验分组与目标"
+    },
+    {
+      "id": "I04",
+      "description": "隐私边界"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "定义新用户、活跃、首购、回访、留存、复购及漏斗各阶段，统一时区和分母"
+    },
+    {
+      "id": "S02",
+      "description": "清洗事件并按用户去重；构建获客渠道分组、行为序列和首日 cohort；检查右截断"
+    },
+    {
+      "id": "S03",
+      "description": "按请求选模块：RFM按最近交易/频次/金额，留存按 cohort，漏斗按顺序，LTV按成熟期和成本，推荐按用户商品交互"
+    },
+    {
+      "id": "S04",
+      "description": "实验分析验证分组随机性、曝光污染和样本比例；确定主指标、护栏指标及区间，避免多次窥视"
+    },
+    {
+      "id": "S05",
+      "description": "把机会映射到增长环节，量化基线、预期改善、资源和验证条件"
+    },
+    {
+      "id": "S06",
+      "description": "V2差异化增强：建立同期cohort，核对指标分母；按生命周期环节列最有影响的增量试验。"
+    },
+    {
+      "id": "S07",
+      "description": "产出指标脚本、图表和综合报告；复算关键汇总并安排三个可选复核节点：数据定义、初步发现、结论决策"
+    }
+  ],
+  "outputs": [
+    "标准化分析表与指标字典",
+    "留存/漏斗/RFM等所需图表",
+    "A/B实验或LTV说明",
+    "增长机会清单和代码",
+    "差异化执行记录：增长、留存、漏斗与LTV联动；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "留存分母/观察窗口与 cohort 正确"
+    },
+    {
+      "id": "C02",
+      "description": "A/B 无足够样本不给确定结论"
+    },
+    {
+      "id": "C03",
+      "description": "不混用预测LTV与历史实际营收"
+    },
+    {
+      "id": "C04",
+      "description": "V2验收：留存、漏斗去重规则可复算，A/B数据独立。"
+    }
+  ],
+  "domain": "data-analytics",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/claude-data-analysis-ultra-main",
+    "commit": "6b528568488b092a618a78710312420b12851ec4",
+    "original_skill_paths": [
+      ".claude/skills/ab-testing-analyzer/SKILL.md",
+      ".claude/skills/attribution-analysis-modeling/SKILL.md",
+      ".claude/skills/code-generator/SKILL.md",
+      ".claude/skills/content-analysis/SKILL.md",
+      ".claude/skills/data-analysis/SKILL.md",
+      ".claude/skills/data-exploration-visualization/SKILL.md",
+      ".claude/skills/data-explorer/SKILL.md",
+      ".claude/skills/funnel-analysis/SKILL.md",
+      ".claude/skills/growth-model-analyzer/SKILL.md",
+      ".claude/skills/hypothesis-generator/SKILL.md",
+      ".claude/skills/internet-data-analysis/SKILL.md",
+      ".claude/skills/ltv-predictor/SKILL.md",
+      ".claude/skills/quality-assurance/SKILL.md",
+      ".claude/skills/recommender-system/SKILL.md",
+      ".claude/skills/regression-analysis-modeling/SKILL.md",
+      ".claude/skills/report-writer/SKILL.md",
+      ".claude/skills/retention-analysis/SKILL.md",
+      ".claude/skills/rfm-customer-segmentation/SKILL.md",
+      ".claude/skills/visualization-specialist/SKILL.md"
+    ],
+    "source_status": "success"
+  }
+}

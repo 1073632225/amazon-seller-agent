@@ -1,0 +1,81 @@
+{
+  "number": 124,
+  "title": "新概念英语在线点读",
+  "trigger": "为用户自有或明确许可的英语音频、双语文本构建可点句连读的离线学习网页",
+  "mode": "local-code",
+  "role": "专用",
+  "unique_position": "授权英语学习素材点读",
+  "upgrade": "按实际合法音频配逐句时码、翻译和跟读进度，核验超时码/漏句",
+  "acceptance": "点击每句只播放对应片段，原音频不重建",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "英语音频和合法取得的LRC/转录文本"
+    },
+    {
+      "id": "I02",
+      "description": "可选中文翻译、章节名与播放需求"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "确认教材、音频及翻译有使用权限，不下载或重建受保护作品；标准化音频与文本文件名"
+    },
+    {
+      "id": "S02",
+      "description": "解析LRC时间戳和同一时间中英对应行，整理成按时间排序的句子数组"
+    },
+    {
+      "id": "S03",
+      "description": "用纯静态HTML/CSS/JS实现播放器，点击句子seek，播放进度触发对应高亮与滚动"
+    },
+    {
+      "id": "S04",
+      "description": "添加英文、双语、中文三模式切换，使用localStorage记忆偏好并提供键盘操作"
+    },
+    {
+      "id": "S05",
+      "description": "检测缺失翻译和超时戳，有权翻译时仅补用户提供文本；准备本地离线资源清单"
+    },
+    {
+      "id": "S06",
+      "description": "V2差异化增强：按实际合法音频配逐句时码、翻译和跟读进度，核验超时码/漏句。"
+    },
+    {
+      "id": "S07",
+      "description": "验证从第一句、任意句、最后一句开始播放及暂停后恢复，不未经授权发布课程内容"
+    }
+  ],
+  "outputs": [
+    "离线静态学习页",
+    "合法音频/字幕清单及LRC转换脚本",
+    "功能测试记录",
+    "差异化执行记录：授权英语学习素材点读；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "每句切换时间与音频实测匹配"
+    },
+    {
+      "id": "C02",
+      "description": "双语配对无重复或漏行"
+    },
+    {
+      "id": "C03",
+      "description": "本地无网可用，用户未授权的教材不内嵌"
+    },
+    {
+      "id": "C04",
+      "description": "V2验收：点击每句只播放对应片段，原音频不重建。"
+    }
+  ],
+  "domain": "education",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/NCE-Flow",
+    "commit": "7d8993891235c860c8c9da1aaadeebf85cf3fbfa",
+    "original_skill_paths": [],
+    "source_status": "success"
+  }
+}

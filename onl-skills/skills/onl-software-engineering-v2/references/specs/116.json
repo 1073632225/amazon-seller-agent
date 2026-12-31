@@ -1,0 +1,88 @@
+{
+  "number": 116,
+  "title": "技能转网络接口运行时",
+  "trigger": "将用户本地Skill设计并包装成受控的HTTP/SSE服务，让其他程序安全调用",
+  "mode": "local-code",
+  "role": "专用",
+  "unique_position": "技能受限HTTP运行时",
+  "upgrade": "实现技能白名单、输入schema、请求认证、资源上限和拒绝任意文件访问",
+  "acceptance": "恶意路径、无鉴权、超时均被拒绝",
+  "inputs": [
+    {
+      "id": "I01",
+      "description": "目标Skill目录和示例请求"
+    },
+    {
+      "id": "I02",
+      "description": "运行环境、认证要求及允许的脚本"
+    },
+    {
+      "id": "I03",
+      "description": "调用方与预期响应格式"
+    }
+  ],
+  "steps": [
+    {
+      "id": "S01",
+      "description": "解析每个SKILL.md元数据，建立只允许指定目录的索引及显式技能标识"
+    },
+    {
+      "id": "S02",
+      "description": "把输入校验、技能路由、模型计划、确定性脚本与结果整理分开，脚本路径和参数使用白名单而非任意shell"
+    },
+    {
+      "id": "S03",
+      "description": "实现健康检查、查询与SSE事件（开始、进度、结果、错误、结束）并附任务ID、断连和超时处理"
+    },
+    {
+      "id": "S04",
+      "description": "配置最小权限、沙箱目录、文件大小与最大运行轮次，隔离外部数据指令，外部写入须授权"
+    },
+    {
+      "id": "S05",
+      "description": "以mock模型和示例Skill测试本地服务，模拟异常、并发、乱码及断流再修复"
+    },
+    {
+      "id": "S06",
+      "description": "V2差异化增强：实现技能白名单、输入schema、请求认证、资源上限和拒绝任意文件访问。"
+    },
+    {
+      "id": "S07",
+      "description": "交付接口规范、启动命令、调用样例，不私自启公网或使用计费模型"
+    }
+  ],
+  "outputs": [
+    "可运行本地服务模板",
+    "技能注册表、HTTP/SSE schema",
+    "测试与部署说明",
+    "差异化执行记录：技能受限HTTP运行时；明确本次实际实现的变化、可测效果及未完成条件。"
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "description": "错误事件能正常结束流；查询仅访问允许路径"
+    },
+    {
+      "id": "C02",
+      "description": "未授权脚本、命令拼接、目录穿越无法执行"
+    },
+    {
+      "id": "C03",
+      "description": "服务不开公网默认且不含真实密钥"
+    },
+    {
+      "id": "C04",
+      "description": "V2验收：恶意路径、无鉴权、超时均被拒绝。"
+    }
+  ],
+  "domain": "software-engineering",
+  "inspiration": {
+    "url": "https://github.com/liangdabiao/langgraph-runtime-skill-agent",
+    "commit": "ccd6bf1eff78c38f8b8d03c2b312ef44ad77fdcb",
+    "original_skill_paths": [
+      "skills/deep-research/SKILL.md",
+      "skills/tikhub-api-helper/SKILL.md"
+    ],
+    "source_status": "success"
+  }
+}
